@@ -92,6 +92,12 @@ model, so they carry the same header, tax block, table, totals, rates line, disc
 HTML (`quote-report.js`) copies the PDF's A4 layout and prints like it, with the logo and QR written
 in, no scripts and no linked files. Open in Files always sends the PDF.
 
+## Dependencies per platform
+
+Use: any current browser, nothing to install. Preview locally with `python3 -m http.server` in this folder.
+Tests: Node.js 20+, `node --test tests/*.test.js`, no browser (Fedora `sudo dnf install nodejs`,
+Debian/Ubuntu `sudo apt install nodejs`, Mac `brew install node`, Windows `winget install --id OpenJS.NodeJS.LTS`).
+
 ## Licensing
 
 **Mine — GNU Affero General Public License v3.0 or later.** Everything in this
