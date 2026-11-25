@@ -12,6 +12,15 @@ Infraestructura lines, also reachable as `?catalog=retina|pacs|infra`), **My cat
 **published catalog**. Categories can be hidden from the browser; *DICOM & Medical Imaging* is hidden by
 default.
 
+**Carino shop** (`?catalog=shop`): Carino's licences, support plans, services and support hours as the
+[Carino shop](https://shop.carino.systems) sells them, read from `https://shop.carino.systems/catalog.json`. Prices
+are kept once, in the shop, and each item links to its page there. Quote reads it when it opens, when the tab
+regains focus and every 5 minutes, and keeps the last good copy if the shop can't be reached; items already on a
+quote never change. Its QR option **Buy online (Carino shop)** prints a link that fills a cart in the shop with the
+quote's shop items and quantities (`/cart?add=…`): the customer pays there, at the shop's prices. A licence starts
+as one month, like the catalog's monthly prices, and can be made a year in the cart. For work priced after a visit,
+Carino makes an order in its console and the order's payment link goes in *Another link*.
+
 **Edit your own:** Export › *Edit catalog* (or ✎ in the catalog browser). Edit the rows in place, or
 import a `.json` or a spreadsheet saved as `.csv`, and *Save as my catalog*. It stays in this browser.
 Export it as JSON or CSV at any time; the CSV round-trips through Excel or Google Sheets.

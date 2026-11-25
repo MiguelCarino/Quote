@@ -5,6 +5,10 @@
 
    Where a catalog can come from:
      general · retina · pacs · infra   built in, read-only (editing one saves a copy as "My catalog")
+     shop                              the Carino shop's catalog (shop.carino.systems/catalog.json): Carino's licences,
+                                       plans, services and support hours at the shop's prices, each linking to its shop
+                                       page. Read like a published one (on load, on focus, every 5 minutes; the last good
+                                       copy is kept) but built in: nothing to connect, no question asked.
      mine                              the visitor's own, edited here, kept in this browser (localStorage)
      hosted                            a JSON file the visitor's organisation publishes at an https URL,
                                        the desk.carino.systems model: Quote only reads it, re-checks it on
@@ -19,7 +23,7 @@
    vat_included, note, link (Spanish headers are understood; "," ";" or tab as separator). */
 (function () {
   'use strict';
-  const LS_MINE = 'quoteMyCatalog', LS_SRC = 'quoteCatalogSource', LS_RAW = 'quoteCatalogRaw';
+  const LS_MINE = 'quoteMyCatalog', LS_SRC = 'quoteCatalogSource', LS_RAW = 'quoteCatalogRaw', LS_SHOP = 'quoteShopCatalog';
   const SYNC_EVERY = 5 * 60 * 1000, MAX_ITEMS = 2000;
   // Revision of the built-in catalogs: bump it whenever their items or prices change.
   const BUILTIN_REV = '2026-10-28';
@@ -153,6 +157,41 @@
   }
   const fileName = (cat, ext) => (str(cat.name, 60).replace(/[^\wÀ-ɏ-]+/g, '-').replace(/^-|-$/g, '') || 'catalog') + (cat.revision ? '-r' + cat.revision.replace(/[^\w.-]/g, '') : '') + '.' + ext;
 
+  /* ───────────── the Carino shop ───────────── */
+  // Its address can be pointed at a test shop only on a local copy of Quote (localStorage quoteShopOrigin).
+  const SHOP = (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && localStorage.getItem('quoteShopOrigin')) || 'https://shop.carino.systems';
+  function shopCatalog() {
+    const s = lsGet(LS_SHOP);
+    if (!s || typeof s.raw !== 'string') return null;
+    try { return Object.assign(parseAny(s.raw, 'Carino'), { lastSync: s.lastSync }); } catch (e) { return null; }
+  }
+  let shopSyncing = false;
+  async function syncShop() {
+    if (shopSyncing) return;
+    shopSyncing = true;
+    try {
+      const res = await fetch(SHOP + '/catalog.json', { cache: 'no-store', credentials: 'omit' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const text = await res.text();
+      if (!parseAny(text, 'Carino').items.length) return;
+      const prev = lsGet(LS_SHOP);
+      lsSet(LS_SHOP, { raw: text, lastSync: Date.now() });
+      // Items already on the quote are never touched by an update.
+      if (!prev || prev.raw !== text) { if (appState.activeCatalog === 'shop') activate('shop', true); renderSwitch(); }
+    } catch (e) { /* offline, or the shop is down: the last good copy stays */ } finally { shopSyncing = false; }
+  }
+  // "Buy online": the quote's items that came from the shop (their link is a shop page), as a link that fills a cart
+  // there with the same items and quantities. The shop prices them itself; a licence starts as one month, like the
+  // catalog's monthly prices, and the customer can make it a year in the cart.
+  function shopCartUrl(items) {
+    const pre = SHOP.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '/p/([a-z0-9-]{1,60})$', add = [];
+    (items || []).forEach(i => {
+      const m = new RegExp('^' + pre).exec(i.link || '');
+      if (m) add.push(m[1] + ':' + Math.max(1, Math.min(500, Math.round(+i.qty || 1))));
+    });
+    return add.length ? SHOP + '/cart?add=' + add.slice(0, 20).join(',') + '&term=1' : null;
+  }
+
   /* ───────────── sources ───────────── */
   const getMine = () => { const m = lsGet(LS_MINE); return m && Array.isArray(m.items) ? m : null; };
   const getSource = () => { const s = lsGet(LS_SRC); return s && typeof s.url === 'string' && s.url ? s : null; };
@@ -165,6 +204,9 @@
   function sources() {
     const out = { general: { label: T('General'), items: GENERAL_CATALOG, builtin: true } };
     Object.entries(LINE_CATALOGS).forEach(([k, v]) => { out[k] = { label: v.label, items: v.items, builtin: true, defaults: v.defaults || { currency: 'MXN', vatRate: 16 } }; });
+    const sh = shopCatalog();
+    if (sh) out.shop = { label: T('Carino shop'), items: sh.items, hiddenCategories: sh.hiddenCategories, disclaimer: sh.disclaimer, revision: sh.revision,
+      defaults: sh.defaults || { currency: 'MXN', vatRate: 16 }, shop: true, lastSync: sh.lastSync };
     const m = getMine(); if (m) out.mine = { label: m.name || T('My catalog'), items: m.items, hiddenCategories: m.hiddenCategories, disclaimer: m.disclaimer, revision: m.revision, defaults: cleanDefaults(m.defaults) };
     const h = hosted(); if (h) out.hosted = { label: h.name, items: h.items, hiddenCategories: h.hiddenCategories, disclaimer: h.disclaimer, revision: h.revision, defaults: h.defaults, remote: true };
     return out;
@@ -226,6 +268,7 @@
     if (s.builtin) { rev = BUILTIN_REV; }
     else if (key === 'mine') { const m = getMine(); date = m && m.saved ? m.saved.slice(0, 10) : ''; }
     else if (key === 'hosted') { const src = getSource() || {}; date = src.lastModified ? day(Date.parse(src.lastModified)) : day(src.lastSync); }
+    else if (key === 'shop') date = day(s.lastSync);
     return { key, label: s.label, rev, date };
   }
   // "Catalog: Infraestructura · rev. 2026-10-28", one entry per catalog the quote's items came from.
@@ -356,7 +399,7 @@
     const box = document.getElementById('cat-switch'); if (!box) return;
     const all = sources(), cur = appState.activeCatalog || 'general';
     box.innerHTML = Object.entries(all).map(([k, s]) =>
-      `<button type="button" data-cat-src="${k}" class="${k === cur ? 'active' : ''}" title="${esc(s.remote ? T('Published by your organisation') : s.builtin ? T('Built in') : T('Saved in this browser'))}">${s.remote ? '⇅ ' : ''}${esc(s.label)}</button>`).join('') +
+      `<button type="button" data-cat-src="${k}" class="${k === cur ? 'active' : ''}" title="${esc(s.shop ? T('Published by Carino (shop.carino.systems)') : s.remote ? T('Published by your organisation') : s.builtin ? T('Built in') : T('Saved in this browser'))}">${s.remote || s.shop ? '⇅ ' : ''}${esc(s.label)}</button>`).join('') +
       `<button type="button" class="cat-edit" data-cat-edit>✎ ${esc(T('Edit catalog'))}</button>` +
       `<button type="button" class="cat-edit" data-cat-print title="${esc(T('Print this catalog as a price list (hidden categories are left out)'))}">⎙ ${esc(T('Price list'))}</button>`;
   }
@@ -611,15 +654,24 @@
       if (custom && !getMine()) lsSet(LS_MINE, { name: appState.config.orgName || T('My catalog'), items: cleanCatalog({ items: saved }).items, saved: new Date().toISOString() });
       appState.activeCatalog = custom ? 'mine' : 'general';
     }
-    let open = false, pendingUrl = null;
+    let open = false, pendingUrl = null, wantShop = false;
     const p = new URLSearchParams(location.search).get('catalog');
     if (p && (LINE_CATALOGS[p] || p === 'general' || p === 'mine')) { appState.activeCatalog = p; open = true; }
+    else if (p === 'shop') { wantShop = true; if (shopCatalog()) { appState.activeCatalog = 'shop'; open = true; } }
     else if (p && /^https?:\/\//i.test(p)) pendingUrl = p;
     activate(appState.activeCatalog, true);
-    return { open, pendingUrl };
+    return { open, pendingUrl, wantShop };
   }
   async function afterBoot(info) {
     startSync();
+    // The shop's catalog: read now and kept fresh like a published one; ?catalog=shop on a first visit opens it once read.
+    const shopFirst = info.wantShop && !info.open;
+    const shopRead = syncShop().then(() => {
+      if (shopFirst && sources().shop) { activate('shop', false, true); openCatalog(); }
+    });
+    setInterval(() => { if (!document.hidden) syncShop(); }, SYNC_EVERY);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) syncShop(); });
+    if (shopFirst) await shopRead;
     if (info.pendingUrl) {
       const u = normalizeUrl(info.pendingUrl), src = getSource();
       history.replaceState(null, '', location.pathname + location.hash);
@@ -645,5 +697,5 @@
   // A dropped .csv: open the editor on the current catalog and import into it, for review before saving.
   function importInEditor(text, name) { openEditor(); importText(text, name); }
 
-  window.QuoteCatalog = { printActive, stamp, revisionLine, shareUrl, boot, adopt, importInEditor, afterBoot, renderSwitch, isHidden, hiddenList, activeLabel, openEditor, safeLink, parseAny, toCSV, toJSON };
+  window.QuoteCatalog = { printActive, stamp, revisionLine, shareUrl, shopCartUrl, boot, adopt, importInEditor, afterBoot, renderSwitch, isHidden, hiddenList, activeLabel, openEditor, safeLink, parseAny, toCSV, toJSON };
 })();

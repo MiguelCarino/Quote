@@ -536,6 +536,7 @@
                     <select class="select" id="qr-target">
                         <option value="catalog" data-i18n>Link to this catalog</option>
                         <option value="website" data-i18n>Link to the website</option>
+                        <option value="shop" data-i18n>Buy online (Carino shop)</option>
                         <option value="custom" data-i18n>Another link</option>
                     </select>
                     <input class="input" id="qr-url" placeholder="https://" hidden>
@@ -2102,6 +2103,7 @@
             let url = '', cap = q.caption || '';
             if (q.target === 'catalog') { url = QuoteCatalog.shareUrl() || ''; cap = cap || t('Catalog and prices'); }
             else if (q.target === 'website') { url = appState.config.url || ''; cap = cap || url.replace(/^https?:\/\//, '').replace(/\/$/, ''); }
+            else if (q.target === 'shop') { url = QuoteCatalog.shopCartUrl(appState.items) || ''; cap = cap || t('Buy online'); }
             else { url = QuoteCatalog.safeLink(q.url); cap = cap || url.replace(/^https?:\/\//, ''); }
             return url ? { url, caption: cap } : null;
         }
@@ -2109,6 +2111,7 @@
             const h = document.getElementById('qr-hint'), c = appState.config.qr; if (!h || !c) return;
             h.textContent = !c.on ? '' : q ? q.url
                 : c.target === 'catalog' ? t('My catalog lives only in this browser: publish it (Edit catalog › Import & share) to link to it.')
+                : c.target === 'shop' ? t('Add items from the Carino shop catalog: the QR then fills a cart in the shop with them.')
                 : t('Type an https:// link.');
         }
         // PNG data URL (jsPDF and html2canvas both take it), black on white with a quiet zone.
