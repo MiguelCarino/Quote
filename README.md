@@ -92,6 +92,57 @@ model, so they carry the same header, tax block, table, totals, rates line, disc
 HTML (`quote-report.js`) copies the PDF's A4 layout and prints like it, with the logo and QR written
 in, no scripts and no linked files. Open in Files always sends the PDF.
 
+## Brochure editor
+
+[`brochure.html`](https://quote.carino.systems/brochure.html) (Export › *Brochure editor*) writes Carino's
+one-page Letter brochures: a **product brochure** (`content/<slug>.json` in the Brochures repo) or a
+**service offer** (`offers/<slug>.<lang>.json`) with an optional map page and price page. It opens and saves
+the same JSON the Brochures repo builds from. A file that is opened and saved again comes back byte for byte,
+and keys the editor doesn't know are kept.
+
+- **One generator.** The pages are drawn by `carino-brochure.js`, which writes the same HTML as Brochures'
+  `build.py` and `offers/build.py` and checks content with the same `check()`. Its canonical copy is
+  `Branding/carino-brochure.js`; `Carino-Systems/propagate.sh` copies it here with the document template it
+  styles pages from (`documents/plantilla-documento-blanco.html` and `documents/fonts/`). Don't edit the
+  copies.
+- **Limits and fit.** Each field shows its count against the limit `build.py` checks (Japanese counts by
+  width). The preview shows the white, black and blue themes, and the fit check measures each one the way
+  Brochures' `render.mjs` does: content ends above the bottom band (or the footer) and nothing is wider than
+  the page. When text doesn't fit, it names the fields to shorten, and about how many characters free a line.
+  Type is never made smaller to make text fit.
+- **The map** is a [Carino Topo](https://topo.carino.systems) drawing, given in one of three ways. The page
+  uses the first one it has:
+  1. **Topo's SVG export** (File › Export › SVG in Topo), kept beside the content as the `map.topo` file. It is
+     cropped to the drawing the way Brochures' `offers/topo_export.py` crops it. The Topo document
+     (`<slug>.topo.json`) can go with it. This is the only form Brochures' Python builder reads.
+  2. **A picture** (PNG, JPEG, WebP or SVG): `map.image`, kept in the browser as a `data:` URL. Each picture can
+     be up to about 1 MB.
+  3. **A Topo link, unprotected** (`topo.carino.systems/#~…`, made in Topo's share dialog with the lock off):
+     `map.url`. The network rides in the link's fragment, so it is read in the browser and nothing is fetched.
+     The editor draws it the way Topo's export does, with Topo's icons, cables inked by medium, and group
+     frames placed where Topo puts them. A protected link (`#e~…`) needs its passphrase in Topo, so it's
+     refused with a note to share it again with the lock off.
+
+  The legend and the scenarios are edited here. To change the drawing, change it in Topo.
+- **Prices** are typed, or picked from a Quote catalog (*My catalog*, the published one, or the Carino
+  shop's) with *From a catalog…*. A picked row carries the catalog stamp quote items carry, as a fifth element
+  that `offers/build.py` ignores: `["Name", "Description", "1,500", "per visit", {"cat": {"key", "label", "rev",
+  "date"}, "price", "currency", "link"}]`. The price column prints MXN, so a row priced in another currency
+  is flagged. *Start a quote from the prices* opens Quote with one item per row.
+- **Files.** Everything is saved in this browser as you type (File › the list of brochures). Save JSON gives
+  the content file, and Save map SVG the map file beside it. Export › *PDF* and *HTML file* go through
+  `CarinoPdf.download`, at Letter size from the template's `@page`. The PDF is a picture of each page, so its
+  text can't be selected; Export › *Print / Save as PDF* (Chrome or Edge, margins none, background graphics
+  on) gives a PDF with real text.
+- **Nothing leaves the device.** The one exception is *Refresh* in the catalog picker, which reads
+  `shop.carino.systems/catalog.json` when you press it.
+
+`node --test tests/*.test.js` holds `carino-brochure.js` to the HTML and `check()` results the Python
+builders wrote for `tests/brochure/` (a product page in English, Spanish, Japanese and Russian, and the
+`continuidad-imagen` offer with its map and prices). It also checks the link decoding and the drawing, and that the
+icon tables are Topo's (`tests/brochure/topo-icons.json`). When a Brochures builder changes, regenerate them with
+`python3 -B tools/brochure-fixtures.py` (it only reads `../Brochures`, `../Branding` and the projects' marks).
+
 ## Dependencies per platform
 
 Use: any current browser, nothing to install. Preview locally with `python3 -m http.server` in this folder.
@@ -111,6 +162,7 @@ relicense. Each keeps its own terms, and each carries its own notice.
 | Path | What it is | Licence | Notice |
 | --- | --- | --- | --- |
 | [`fonts/`](fonts/) | IBM Plex Mono, IBM Plex Sans, Noto Sans JP, Red Hat Display | SIL OFL 1.1 | [`fonts/OFL.txt`](fonts/OFL.txt) |
+| [`documents/fonts/`](documents/fonts/) | IBM Plex Mono, IBM Plex Sans, Red Hat Display (the brochure template's) | SIL OFL 1.1 | [`documents/fonts/OFL.txt`](documents/fonts/OFL.txt) |
 | [`vendor/`](vendor/) | third-party JavaScript | per package — see the notice | [`vendor/README.md`](vendor/README.md) |
 
 Those files travel with any fork, mirror or repackaging of this repository, and

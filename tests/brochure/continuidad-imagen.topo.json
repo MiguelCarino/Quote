@@ -1,0 +1,274 @@
+{
+  "name": "Continuidad de imagen: flujo de estudios",
+  "groups": [
+    {
+      "id": "g_suc",
+      "kind": "building",
+      "name": "Sucursal de imagen"
+    },
+    {
+      "id": "g_camp",
+      "kind": "custom",
+      "name": "Unidad de campaña"
+    },
+    {
+      "id": "g_car",
+      "kind": "custom",
+      "name": "Carino Systems"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "m1",
+      "type": "dicom",
+      "name": "Tomógrafo",
+      "x": 80,
+      "y": 80,
+      "interfaces": [
+        {
+          "id": "i1",
+          "name": "eth0",
+          "ip": ""
+        }
+      ],
+      "group": "g_suc"
+    },
+    {
+      "id": "m2",
+      "type": "dicom",
+      "name": "Rayos X (a carpeta)",
+      "x": 80,
+      "y": 200,
+      "interfaces": [
+        {
+          "id": "i1",
+          "name": "eth0",
+          "ip": ""
+        }
+      ],
+      "group": "g_suc"
+    },
+    {
+      "id": "m3",
+      "type": "pc",
+      "name": "Carga manual (USB, CD)",
+      "x": 80,
+      "y": 320,
+      "interfaces": [
+        {
+          "id": "i1",
+          "name": "eth0",
+          "ip": ""
+        }
+      ],
+      "group": "g_suc"
+    },
+    {
+      "id": "gw",
+      "type": "carinodicom",
+      "name": "Carino DICOM",
+      "x": 240,
+      "y": 200,
+      "interfaces": [
+        {
+          "id": "i1",
+          "name": "eth0",
+          "ip": ""
+        },
+        {
+          "id": "i2",
+          "name": "eth1",
+          "ip": ""
+        }
+      ],
+      "group": "g_suc"
+    },
+    {
+      "id": "pacs",
+      "type": "pacs",
+      "name": "PACS de la sucursal",
+      "x": 400,
+      "y": 200,
+      "interfaces": [
+        {
+          "id": "i1",
+          "name": "eth0",
+          "ip": ""
+        },
+        {
+          "id": "i2",
+          "name": "eth1",
+          "ip": ""
+        }
+      ],
+      "group": "g_suc"
+    },
+    {
+      "id": "net",
+      "type": "cloud",
+      "name": "Internet",
+      "x": 560,
+      "y": 200,
+      "interfaces": [
+        {
+          "id": "i1",
+          "name": "eth0",
+          "ip": ""
+        },
+        {
+          "id": "i2",
+          "name": "eth1",
+          "ip": ""
+        },
+        {
+          "id": "i3",
+          "name": "eth2",
+          "ip": ""
+        },
+        {
+          "id": "i4",
+          "name": "eth3",
+          "ip": ""
+        }
+      ]
+    },
+    {
+      "id": "cpacs",
+      "type": "pacs",
+      "name": "PACS en la nube",
+      "x": 720,
+      "y": 200,
+      "interfaces": [
+        {
+          "id": "i1",
+          "name": "eth0",
+          "ip": ""
+        }
+      ]
+    },
+    {
+      "id": "cm",
+      "type": "dicom",
+      "name": "Equipo de campaña",
+      "x": 80,
+      "y": 500,
+      "interfaces": [
+        {
+          "id": "i1",
+          "name": "eth0",
+          "ip": ""
+        }
+      ],
+      "group": "g_camp"
+    },
+    {
+      "id": "cg",
+      "type": "carinodicom",
+      "name": "Carino DICOM",
+      "x": 240,
+      "y": 500,
+      "interfaces": [
+        {
+          "id": "i1",
+          "name": "eth0",
+          "ip": ""
+        },
+        {
+          "id": "i2",
+          "name": "eth1",
+          "ip": ""
+        }
+      ],
+      "group": "g_camp"
+    },
+    {
+      "id": "lte",
+      "type": "router",
+      "name": "Módem LTE",
+      "x": 400,
+      "y": 500,
+      "interfaces": [
+        {
+          "id": "i1",
+          "name": "eth0",
+          "ip": ""
+        },
+        {
+          "id": "i2",
+          "name": "eth1",
+          "ip": ""
+        }
+      ],
+      "group": "g_camp"
+    },
+    {
+      "id": "mon",
+      "type": "vpn",
+      "name": "Monitoreo Carino",
+      "x": 720,
+      "y": 500,
+      "interfaces": [
+        {
+          "id": "i1",
+          "name": "eth0",
+          "ip": ""
+        }
+      ],
+      "group": "g_car"
+    }
+  ],
+  "links": [
+    {
+      "id": "l1",
+      "source": "m1",
+      "target": "gw"
+    },
+    {
+      "id": "l2",
+      "source": "m2",
+      "target": "gw"
+    },
+    {
+      "id": "l3",
+      "source": "m3",
+      "target": "gw"
+    },
+    {
+      "id": "l4",
+      "source": "gw",
+      "target": "pacs"
+    },
+    {
+      "id": "l5",
+      "source": "pacs",
+      "target": "net"
+    },
+    {
+      "id": "l6",
+      "source": "net",
+      "target": "cpacs"
+    },
+    {
+      "id": "l7",
+      "source": "cm",
+      "target": "cg"
+    },
+    {
+      "id": "l8",
+      "source": "cg",
+      "target": "lte"
+    },
+    {
+      "id": "l9",
+      "source": "lte",
+      "target": "net",
+      "medium": "wireless"
+    },
+    {
+      "id": "l10",
+      "source": "net",
+      "target": "mon",
+      "medium": "vpn"
+    }
+  ]
+}

@@ -1,0 +1,219 @@
+{
+  "slug": "continuidad-imagen",
+  "name": "Continuidad de imagen",
+  "domain": "carino.systems",
+  "dir": "Carino-DICOM/docs",
+  "kicker": "Imagen médica · Soporte mensual",
+  "headline": "Sus estudios siguen llegando aunque el PACS falle.",
+  "lede": "Implementamos Carino DICOM en cada sucursal de imagen y unidad de campaña, y lo atendemos cada mes. Funciona sin internet: si el PACS o la red fallan, guarda los estudios y los entrega al volver, y su personal puede enviarlos a mano.",
+  "facts": [
+    {
+      "l": "Cobertura",
+      "v": "Cada sede",
+      "s": "Sucursales y campañas"
+    },
+    {
+      "l": "Si el PACS cae",
+      "v": "Nada se pierde",
+      "s": "Retiene y entrega al volver"
+    },
+    {
+      "l": "Sin internet",
+      "v": "Sigue operando",
+      "s": "Funciona sin conexión"
+    },
+    {
+      "l": "Modalidad",
+      "v": "Mensual",
+      "s": "Remoto o con visitas en sitio"
+    }
+  ],
+  "features": [
+    {
+      "t": "Sabe qué falló",
+      "d": "Le dice a su personal si no responde el PACS, un equipo DICOM o el internet, sin llamar aún a un proveedor."
+    },
+    {
+      "t": "Conmutación de emergencia",
+      "d": "Vigila el PACS principal; si deja de responder, retiene los estudios entrantes y se los entrega cuando vuelve."
+    },
+    {
+      "t": "Carga manual de estudios",
+      "d": "Copie estudios de USB, CD o del equipo a la carpeta de envío, o reenvíe uno desde el panel con un clic."
+    },
+    {
+      "t": "Equipos que solo exportan",
+      "d": "Si un equipo solo exporta a una carpeta, el gateway la vigila y envía cada estudio en cuanto termina de copiarse."
+    },
+    {
+      "t": "Monitoreo y avisos",
+      "d": "Revisamos cada sede a diario y el gateway avisa por correo o webhook cuando el PACS cae o un envío se atora."
+    },
+    {
+      "t": "Soporte cada mes",
+      "d": "Horas de atención remota, actualizaciones y diagnóstico de conexiones que fallan, con visitas si las contrata."
+    }
+  ],
+  "audience": [
+    "Cadenas de clínicas con varias sucursales de imagen que envían a un PACS central",
+    "Campañas de salud y unidades móviles que trabajan lejos de la sede, con internet lento",
+    "Equipos de TI que necesitan que la imagen siga en marcha sin un ingeniero de PACS"
+  ],
+  "steps": [
+    {
+      "t": "Levantamiento",
+      "d": "Revisamos sus sedes, campañas, equipos y PACS, y acordamos a dónde va cada estudio."
+    },
+    {
+      "t": "Implementación",
+      "d": "Instalamos el gateway en cada sitio, lo conectamos y probamos un envío y la conmutación."
+    },
+    {
+      "t": "Soporte mensual",
+      "d": "Monitoreo diario, horas de soporte incluidas y actualizaciones, remoto o en sitio."
+    }
+  ],
+  "note": "Carino DICOM es software libre (AGPL-3.0) y corre en sus equipos, sin nube. No es un dispositivo médico ni es para diagnóstico primario; quien lo despliega valida su uso clínico. Precios en la página 3.",
+  "prices": {
+    "title": "Precios",
+    "intro": "Pesos mexicanos, antes de IVA. El trabajo en sitio incluye el traslado en la Ciudad de México y su zona metropolitana; fuera de ella se suman viáticos al costo.",
+    "groups": [
+      {
+        "title": "Implementación por sucursal",
+        "unit_head": "Pago único",
+        "rows": [
+          [
+            "Remota",
+            "Gateway instalado y conectado al PACS a distancia, con prueba de envío y de conmutación.",
+            "500",
+            "por sucursal"
+          ],
+          [
+            "En sitio",
+            "Lo mismo, hecho en la sucursal. Ciudad de México y zona metropolitana.",
+            "1,500",
+            "por sucursal"
+          ],
+          [
+            "Más de tres equipos",
+            "Sucursal con más de tres equipos DICOM o que exportan a carpeta.",
+            "500",
+            "por sucursal"
+          ]
+        ]
+      },
+      {
+        "title": "Soporte mensual",
+        "unit_head": "Cada mes",
+        "rows": [
+          [
+            "Plan mensual",
+            "Monitoreo y avisos de hasta 5 sucursales, actualizaciones y 4 h de soporte remoto y llamadas.",
+            "2,500",
+            "por cliente"
+          ],
+          [
+            "Sucursal adicional",
+            "Monitoreo y avisos de cada sucursal después de las cinco incluidas.",
+            "300",
+            "por sucursal"
+          ],
+          [
+            "Hora remota adicional",
+            "Soporte remoto o llamada después de las 4 h incluidas en el mes.",
+            "650",
+            "por hora"
+          ]
+        ]
+      },
+      {
+        "title": "Visitas en sitio",
+        "unit_head": "Por evento",
+        "rows": [
+          [
+            "Visita en sitio",
+            "Visita a una sucursal, con la primera hora de trabajo.",
+            "800",
+            "por visita"
+          ],
+          [
+            "Hora adicional en sitio",
+            "Cada hora más durante una visita.",
+            "200",
+            "por hora"
+          ]
+        ]
+      },
+      {
+        "title": "Campañas en sitio",
+        "unit_head": "Pago único",
+        "rows": [
+          [
+            "Arranque de campaña",
+            "Instalación en sitio, un día de monitoreo y soporte en sitio, y un día de soporte remoto.",
+            "2,500",
+            "por campaña"
+          ],
+          [
+            "Día adicional en sitio",
+            "Un técnico de Carino en la campaña durante la jornada.",
+            "1,500",
+            "por día"
+          ],
+          [
+            "Semana en sitio",
+            "Siete días de acompañamiento en sitio durante la campaña.",
+            "8,500",
+            "por semana"
+          ]
+        ]
+      }
+    ],
+    "notes": [
+      "Las horas incluidas no se acumulan de un mes a otro; las llamadas se cuentan en bloques de 60 minutos.",
+      "El equipo donde corre el gateway (mini PC o servidor) no está incluido; lo cotizamos si lo necesita.",
+      "Atención de lunes a viernes, de 8 a 18 h, salvo los días de campaña contratados en sitio.",
+      "Precios de referencia; la cotización final depende de sus sucursales y equipos. Vigencia de 30 días."
+    ]
+  },
+  "map": {
+    "title": "Cómo viajan sus estudios",
+    "intro": "Un mapa hecho en Carino Topo: de los equipos DICOM al gateway Carino DICOM, al PACS de la sucursal y, por internet, a su plataforma PACS en la nube.",
+    "scenarios": [
+      {
+        "t": "Un día normal",
+        "d": "Cada equipo envía a Carino DICOM, que entrega al PACS de la sucursal y de ahí a la nube."
+      },
+      {
+        "t": "El PACS se cae",
+        "d": "Carino DICOM sigue recibiendo, guarda los estudios y los entrega en cuanto el PACS responde."
+      },
+      {
+        "t": "Carga manual",
+        "d": "Su personal copia estudios a la carpeta de envío o los reenvía desde el panel del gateway."
+      },
+      {
+        "t": "Campañas",
+        "d": "Carino DICOM funciona sin internet: recibe en el lugar y envía en cuanto vuelve la señal."
+      }
+    ],
+    "topo": "continuidad-imagen.topo.svg",
+    "legend": [
+      [
+        "solid",
+        "#94a3b8",
+        "Cable de red"
+      ],
+      [
+        "dotted",
+        "#8b5cf6",
+        "Inalámbrico (LTE)"
+      ],
+      [
+        "dashed",
+        "#14b8a6",
+        "VPN de Carino"
+      ]
+    ]
+  }
+}

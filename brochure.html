@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/webp" href="logo.webp">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brochure editor — Quote | Carino</title>
+    <meta name="description" content="Write a Carino one-page Letter brochure or service offer, check that it fits, and save it as PDF, HTML or JSON — in your browser.">
+    <link rel="canonical" href="https://quote.carino.systems/brochure.html">
+    <!-- Theme before first paint (same rule as index.html): ?theme= > carino-theme cookie > localStorage > Gold & Black. -->
+    <meta name="theme-color" content="#050505" id="carinoThemeColor">
+    <script>
+    (function () {
+      var d = document.documentElement, t = null;
+      function pick(v) { return v === 'gold' ? 'gold' : (v === 'color' || v === 'colour') ? 'color' : null; }
+      try { t = pick(new URLSearchParams(location.search).get('theme')); } catch (e) {}
+      if (!t) { try { var m = document.cookie.match(/(?:^|;\s*)carino-theme=([^;]*)/); if (m) t = pick(decodeURIComponent(m[1])); } catch (e) {} }
+      if (!t) { try { t = pick(localStorage.getItem('carino-theme')); } catch (e) {} }
+      t = t || 'gold';
+      d.setAttribute('data-carino-theme', t);
+      var dark = d.getAttribute('data-theme') !== 'light' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
+      var meta = document.getElementById('carinoThemeColor');
+      if (meta) meta.content = t === 'gold' ? '#050505' : (dark ? '#0e1420' : '#eef3fc');
+    })();
+    </script>
+    <link rel="stylesheet" href="fonts/carino-fonts.css">
+    <link rel="stylesheet" href="carino-ui.css">
+    <script src="carino-brochure.js"></script>
+    <script src="carino-pdf.js" defer></script>
+    <style>
+        /* Tokens and components come from carino-ui.css; only the editor's own layout is here.
+           The brochure pages themselves are styled by Branding's document template, never by this sheet. */
+        body { height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+        [hidden] { display: none !important; }
+        .ws { flex: 1; min-height: 0; }
+        .ws-rail { width: 440px; overflow-y: auto; }
+        .ws-pane { display: flex; flex-direction: column; gap: 12px; }
+
+        .be-head { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .be-head .field { min-width: 0; }
+        .be-sec { font-family: var(--mono); font-size: var(--fs-label); text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-sec); font-weight: 700; margin: 18px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 8px; }
+        .be-sec:first-child { margin-top: 0; }
+        .be-sec .be-sp { flex: 1; }
+        .be-f { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; min-width: 0; }
+        .be-f > label { display: flex; justify-content: space-between; gap: 8px; font-family: var(--mono); font-size: var(--fs-micro); text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); }
+        .be-n { font-variant-numeric: tabular-nums; letter-spacing: 0; text-transform: none; }
+        .be-n.warn { color: var(--warn); }
+        .be-n.err { color: var(--err); font-weight: 700; }
+        .be-f .textarea { min-height: 0; }
+        .be-f .input.over, .be-f .textarea.over { border-color: var(--err); }
+        .be-f .input.fit-bad, .be-f .textarea.fit-bad { border-color: var(--warn); box-shadow: 0 0 0 3px var(--accent-faint); }
+        .be-f.flash .input, .be-f.flash .textarea { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+        .be-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        .be-item { border: 1px solid var(--border); border-radius: 8px; padding: 10px 10px 0; margin-bottom: 10px; background: var(--bg-card); }
+        .be-item-h { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; font-family: var(--mono); font-size: var(--fs-micro); text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); }
+        .be-item-h .be-sp { flex: 1; }
+        .be-x { border: 1px solid var(--border); background: transparent; color: var(--text-muted); border-radius: 4px; font-family: var(--mono); font-size: var(--fs-micro); padding: 3px 7px; cursor: pointer; min-height: 24px; }
+        .be-x:hover { border-color: var(--accent); color: var(--accent); }
+        .be-x.danger:hover { border-color: var(--err); color: var(--err); }
+        .be-row { display: grid; grid-template-columns: 1fr 104px 112px; gap: 6px; }
+        .be-row .be-f { margin-bottom: 6px; }
+        .be-stamp { font-family: var(--mono); font-size: var(--fs-micro); color: var(--text-muted); margin: -2px 0 8px; }
+        .be-legend { display: grid; grid-template-columns: 96px 44px 1fr auto; gap: 6px; align-items: center; margin-bottom: 6px; }
+        .be-legend input[type=color] { width: 44px; height: 36px; padding: 2px; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 6px; }
+        .be-file { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px; border: 1px dashed var(--border); border-radius: 8px; margin-bottom: 10px; font-family: var(--mono); font-size: var(--fs-sm); color: var(--text-sec); }
+        .be-file b { color: var(--text); font-weight: 600; word-break: break-all; }
+        .be-note { font-size: var(--fs-sm); color: var(--text-muted); line-height: 1.5; margin: 0 0 10px; }
+        .be-acts { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 12px; }
+
+        .be-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+        .be-bar .be-sp { flex: 1; }
+        .be-fit .alert { margin-bottom: 6px; }
+        .be-fit ul { margin: 6px 0 0; padding-left: 18px; }
+        .be-fit li { margin: 2px 0; }
+        .be-go { background: none; border: none; padding: 0; color: var(--accent); font: inherit; text-decoration: underline; cursor: pointer; }
+        .be-pages { display: grid; gap: 16px; align-items: start; }
+        .be-theme { min-width: 0; }
+        .be-theme-h { font-family: var(--mono); font-size: var(--fs-micro); text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 6px; display: flex; gap: 8px; }
+        .be-theme-h .ok { color: var(--ok); } .be-theme-h .bad { color: var(--err); }
+        .be-frame { position: relative; overflow: hidden; border: 1px solid var(--border); border-radius: 6px; background: var(--bg-elev); }
+        .be-frame iframe { position: absolute; left: 0; top: 0; width: 816px; border: 0; transform-origin: 0 0; background: #fff; }
+        .be-frame iframe.next { visibility: hidden; }
+
+        .be-pick-list { max-height: 52vh; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+        .be-pick { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; align-items: center; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; }
+        .be-pick b { color: var(--text); font-weight: 600; }
+        .be-pick small { display: block; color: var(--text-muted); font-size: var(--fs-sm); }
+        .be-pick .num { font-family: var(--mono); color: var(--text); white-space: nowrap; }
+        .be-cat-group { font-family: var(--mono); font-size: var(--fs-micro); text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin: 8px 0 0; }
+
+        @media (max-width: 900px) {
+            .ws-rail { top: var(--nav-h); width: min(440px, 92vw); }
+            .input, .select, .textarea { font-size: 16px; }
+            .be-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div data-carino-about hidden>
+  <p><span><span data-i18n>Runs in your browser. Nothing you add here is uploaded.</span> <span class="pl-also" data-i18n>Refresh in the catalog picker reads the Carino shop's price list from shop.carino.systems; nothing you type is sent.</span></span></p>
+</div>
+
+<div class="nav-actions" data-carino-actions>
+    <div class="cs-menu">
+        <button type="button" class="cs-btn cs-menu-btn" id="fileMenuBtn" data-priority="2" aria-haspopup="true" aria-expanded="false"><span data-i18n>File</span> <span class="cs-caret">▾</span></button>
+        <div class="cs-menu-panel" id="fileMenu" role="menu" aria-labelledby="fileMenuBtn" hidden>
+            <button type="button" class="cs-menu-item" role="menuitem" data-act="new-product"><span>＋</span> <span data-i18n>New product brochure</span></button>
+            <button type="button" class="cs-menu-item" role="menuitem" data-act="new-offer"><span>＋</span> <span data-i18n>New service offer</span></button>
+            <button type="button" class="cs-menu-item" role="menuitem" data-act="open"><span>📂</span> <span data-i18n>Open…</span> <span class="cs-menu-note">.json · .svg</span></button>
+            <div class="cs-menu-div"></div>
+            <div id="libMenu"></div>
+            <div class="cs-menu-div"></div>
+            <button type="button" class="cs-menu-item" role="menuitem" data-act="json"><span>⤓</span> <span data-i18n>Save JSON</span> <span class="cs-menu-note">Brochures</span></button>
+            <button type="button" class="cs-menu-item" role="menuitem" data-act="svg"><span>⤓</span> <span data-i18n>Save map SVG</span> <span class="cs-menu-note">.topo.svg</span></button>
+            <div class="cs-menu-div"></div>
+            <button type="button" class="cs-menu-item danger" role="menuitem" data-act="delete"><span data-i18n>Remove from this browser</span></button>
+        </div>
+    </div>
+    <div class="cs-menu">
+        <button type="button" class="cs-btn primary cs-menu-btn" id="exportMenuBtn" data-priority="1" aria-haspopup="true" aria-expanded="false"><span data-i18n>Export</span> <span class="cs-caret">▾</span></button>
+        <div class="cs-menu-panel" id="exportMenu" role="menu" aria-labelledby="exportMenuBtn" hidden>
+            <button type="button" class="cs-menu-item" role="menuitem" data-act="pdf"><span>📄</span> <span data-i18n>PDF</span> <span class="cs-menu-note" data-i18n>picture of each page</span></button>
+            <button type="button" class="cs-menu-item" role="menuitem" data-act="print"><span>🖨</span> <span data-i18n>Print / Save as PDF</span> <span class="cs-menu-note" data-i18n>selectable text</span></button>
+            <button type="button" class="cs-menu-item" role="menuitem" data-act="html"><span>⟨⟩</span> <span data-i18n>HTML file</span> <span class="cs-menu-note">.html</span></button>
+            <div class="cs-menu-div"></div>
+            <button type="button" class="cs-menu-item" role="menuitem" data-act="quote"><span>⇢</span> <span data-i18n>Start a quote from the prices</span></button>
+        </div>
+    </div>
+    <input type="file" id="openInput" accept=".json,.svg,.png,.jpg,.jpeg,.webp,application/json,image/svg+xml,image/png,image/jpeg,image/webp" multiple hidden>
+    <input type="file" id="markInput" accept=".svg,image/svg+xml" hidden>
+    <input type="file" id="mapInput" accept=".svg,.json,image/svg+xml,application/json" multiple hidden>
+    <input type="file" id="mapPicInput" accept=".png,.jpg,.jpeg,.webp,.gif,.svg,image/png,image/jpeg,image/webp,image/gif,image/svg+xml" hidden>
+</div>
+
+<div class="ws" id="ws">
+    <aside class="ws-rail" id="rail" hidden>
+        <div class="be-head">
+            <div class="field"><label for="beKind" data-i18n>Kind</label>
+                <select class="select" id="beKind">
+                    <option value="product" data-i18n>Product brochure</option>
+                    <option value="offer" data-i18n>Service offer</option>
+                </select></div>
+            <div class="field"><label for="beLang" data-i18n>Brochure language</label>
+                <select class="select" id="beLang" translate="no"></select></div>
+        </div>
+        <div class="tabbar" role="tablist">
+            <button type="button" class="tabbtn active" role="tab" data-tab="page" data-i18n>Page 1</button>
+            <button type="button" class="tabbtn" role="tab" data-tab="map" data-i18n>Map</button>
+            <button type="button" class="tabbtn" role="tab" data-tab="prices" data-i18n>Prices</button>
+        </div>
+        <div id="beForm"></div>
+    </aside>
+
+    <main class="ws-pane" id="pane">
+        <div class="short-hero" id="hero">
+            <img class="mark" src="logo.svg" alt="" width="48" height="48">
+            <h1><span data-i18n>A brochure that fits</span><br><span class="gold" data-i18n>on one Letter page.</span></h1>
+            <p class="sh-lede" data-i18n>Write a product brochure or a service offer with its map and prices, see it in the three Carino themes, and save it as PDF, HTML or the JSON the Brochures repo reads.</p>
+            <div class="sh-input"><div class="lh-actions">
+                <button type="button" class="btn btn-primary" data-act="new-offer" data-i18n>New service offer</button>
+                <button type="button" class="btn" data-act="new-product" data-i18n>New product brochure</button>
+                <button type="button" class="btn" data-act="open" data-i18n>Open a JSON file</button>
+            </div></div>
+            <p class="privacy-line"><span data-i18n>Runs in your browser. Nothing you add here is uploaded.</span></p>
+        </div>
+
+        <div id="work" hidden>
+            <div class="be-bar">
+                <button type="button" class="cs-btn ws-toggle" data-ws-toggle aria-expanded="false">☰ <span data-i18n>Edit</span></button>
+                <span class="t-label" data-i18n>Theme</span>
+                <button type="button" class="toggle-btn" data-theme-btn="all" data-i18n>All three</button>
+                <button type="button" class="toggle-btn" data-theme-btn="white" data-i18n>White</button>
+                <button type="button" class="toggle-btn" data-theme-btn="black" data-i18n>Black</button>
+                <button type="button" class="toggle-btn" data-theme-btn="blue" data-i18n>Blue</button>
+                <span class="be-sp"></span>
+                <span class="t-micro" id="beSaved"></span>
+            </div>
+            <div class="be-fit" id="beFit" role="status" aria-live="polite"></div>
+            <div class="be-pages" id="bePages" translate="no"></div>
+            <p class="be-note"><span data-i18n>Export › PDF draws each page as a picture, so its text cannot be selected or searched. For a PDF with real text, use Export › Print / Save as PDF in Chrome or Edge, with margins: none and background graphics on.</span></p>
+        </div>
+    </main>
+</div>
+
+<div class="modal-scrim" id="pickModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="pickTitle" style="width:min(720px,94vw)">
+        <div class="modal-head">
+            <div><div class="modal-title" id="pickTitle" data-i18n>Add from a catalog</div>
+                <div class="modal-sub" id="pickSub"></div></div>
+            <button type="button" class="modal-x" data-close aria-label="Close">✕</button>
+        </div>
+        <div class="modal-body">
+            <div class="be-head">
+                <div class="field"><label for="pickSrc" data-i18n>Catalog</label><select class="select" id="pickSrc"></select></div>
+                <div class="field"><label for="pickQ" data-i18n>Search</label><input class="input" id="pickQ" type="search" autocomplete="off"></div>
+            </div>
+            <div class="be-acts" id="pickActs"></div>
+            <div class="be-pick-list" id="pickList" translate="no"></div>
+        </div>
+        <div class="modal-foot"><button type="button" class="btn" data-close data-i18n>Done</button></div>
+    </div>
+</div>
+
+<div id="beToast" class="toast ok" role="status" aria-live="polite"></div>
+
+<script src="brochure-editor.js" defer></script>
+<script src="carino-navbar.js" data-app="Quote" data-repo="Quote" data-license="AGPL-3.0" defer></script>
+<script src="carino-theme.js" data-mark="logo.svg" data-mark-color="logo-color.svg" defer></script>
+<script src="carino-lang.js" defer></script>
+<script src="i18n.js" defer></script>
+<script src="brochure-i18n.js" defer></script>
+<script src="carino-ui.js" defer></script>
+</body>
+</html>

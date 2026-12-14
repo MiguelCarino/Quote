@@ -1,0 +1,77 @@
+{
+  "slug": "quote",
+  "name": "Quote",
+  "domain": "quote.carino.systems",
+  "dir": "Quote",
+  "kicker": "Business · Web tool",
+  "headline": "Make a clean price quote and export it to PDF.",
+  "lede": "Build a price quote for your services or products from a catalog or by hand, and export it as a PDF, a spreadsheet, an image or an e-mail. Free, in your browser, with no account.",
+  "facts": [
+    {
+      "l": "Runs on",
+      "v": "Any browser",
+      "s": "Nothing to install"
+    },
+    {
+      "l": "Price",
+      "v": "Free",
+      "s": "No account"
+    },
+    {
+      "l": "Your data",
+      "v": "Stays local",
+      "s": "Nothing you type is sent"
+    },
+    {
+      "l": "Licence",
+      "v": "AGPL-3.0",
+      "s": "Open source"
+    }
+  ],
+  "features": [
+    {
+      "t": "Export formats",
+      "d": "Save the quote as PDF, Excel .xlsx, a .png image or a standalone HTML file, or send it by e-mail."
+    },
+    {
+      "t": "PDF preview first",
+      "d": "Every PDF opens in a preview of the very pages about to be written, and it works on phones too."
+    },
+    {
+      "t": "Your own catalog",
+      "d": "Edit a catalog in place or import JSON or CSV; it stays in this browser and exports back out."
+    },
+    {
+      "t": "Team catalogs",
+      "d": "Host a catalog file at an https address and share a link; Quote asks before applying it."
+    },
+    {
+      "t": "Exchange rates",
+      "d": "Uses ECB reference rates, lets you type a rate by hand and lock the rates a quote was priced with."
+    },
+    {
+      "t": "Price list, QR and terms",
+      "d": "Print the catalog as a price list, and add a QR code or your own disclaimer under the totals."
+    }
+  ],
+  "audience": [
+    "Freelancers and small businesses that need to send a clean quote quickly.",
+    "Service teams that share one price list and want each quote traceable to it.",
+    "Sellers mixing currencies who need the rate used printed under the totals."
+  ],
+  "steps": [
+    {
+      "t": "Add your items",
+      "d": "Pick items from a catalog or type them in, each with its price and currency."
+    },
+    {
+      "t": "Set rates and terms",
+      "d": "Check the exchange rates and add an optional disclaimer or QR code."
+    },
+    {
+      "t": "Export",
+      "d": "Open the PDF preview and save it, or export a spreadsheet, image or e-mail."
+    }
+  ],
+  "note": "Exchange rates come from the ECB (via Frankfurter) and open.er-api.com; nothing you type is sent. My catalog lives only in this browser unless you publish it. AGPL-3.0-or-later."
+}
