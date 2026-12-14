@@ -4,7 +4,8 @@
     python3 -B tools/brochure-fixtures.py
 
 Reads (never writes) the sibling repos: ../Brochures (build.py, offers/build.py and
-their content), ../Branding (the document template) and the projects' marks. The
+their content), ../Branding (the document template), ../Topo (its icon tables) and the
+projects' marks. The
 fixtures are the inputs, the HTML the Python builders make of them, and what
 check() and width() say about a set of cases, so the JS generator
 (carino-brochure.js) is held to the same output without Python on the test machine.
@@ -141,6 +142,14 @@ widths = []
 for _ in range(600):
     s = "".join(rnd.choice(alphabet) for _ in range(rnd.randint(0, 140)))
     widths.append([s, build.width(s, "ja"), build.width(s, "en")])
+
+# Topo's icon tables (device kinds and group kinds), for the map drawn from a Topo link.
+import re  # noqa: E402
+ui = (FLEET / "Topo" / "js" / "ui.js").read_text(encoding="utf-8")
+gm = (FLEET / "Topo" / "js" / "groupmap.js").read_text(encoding="utf-8")
+device = dict(re.findall(r"^\s*(\w+): '(.*?)',?$", re.search(r"const iconPaths = \{(.*?)\n\};", ui, re.S).group(1), re.M))
+group = dict(re.findall(r"^\s*(\w+): '(.*?)',?$", re.search(r"const GROUP_KIND_ICONS = \{(.*?)\n\};", gm, re.S).group(1), re.M))
+(OUT / "topo-icons.json").write_text(json.dumps({"device": device, "group": group}, indent=1) + "\n", encoding="utf-8")
 
 (OUT / "manifest.json").write_text(json.dumps({**manifest, "check": check_cases, "widths": widths},
                                               ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

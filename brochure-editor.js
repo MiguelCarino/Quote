@@ -76,14 +76,16 @@
         document.body.appendChild(a); a.click(); a.remove();
         setTimeout(function () { URL.revokeObjectURL(a.href); }, 60000);
     }
-    function readFile(f) {
+    function readFile(f, asUrl) {
         return new Promise(function (res, rej) {
             var r = new FileReader();
             r.onload = function () { res(String(r.result)); };
             r.onerror = function () { rej(r.error); };
-            r.readAsText(f);
+            if (asUrl) r.readAsDataURL(f); else r.readAsText(f);
         });
     }
+    var RASTER = /\.(png|jpe?g|webp|gif)$/i;
+    function isRaster(f) { return /^image\/(png|jpeg|webp|gif)$/.test(f.type) || RASTER.test(f.name); }
 
     /* ───────────── content: blank files, names, round trip ───────────── */
     function blankProduct() {
@@ -232,13 +234,15 @@
         var m = /\.([a-z]{2}(?:-[A-Z]{2})?)\.json$/.exec(name);
         return m && B.LABELS[m[1]] ? m[1] : null;
     }
-    // Several files at once: a content file, the map's Topo SVG export and its Topo document, a mark.
-    async function openFiles(list, intoCurrent) {
+    // Several files at once: a content file, the map's Topo SVG export and its Topo document, a
+    // picture of the map, a mark. forMap: the Map tab's button, where any picture is the map.
+    async function openFiles(list, forMap) {
         var files = Array.prototype.slice.call(list || []);
-        var texts = await Promise.all(files.map(readFile));
-        var brochure = null, svgs = [], topos = [];
+        var texts = await Promise.all(files.map(function (f) { return readFile(f, isRaster(f)); }));
+        var brochure = null, svgs = [], topos = [], pics = [];
         files.forEach(function (f, i) {
             var text = texts[i];
+            if (isRaster(f)) { pics.push({ name: f.name, url: text }); return; }
             if (/\.svg$/i.test(f.name) || /^\s*(<\?xml[^>]*>\s*)?<svg\b/i.test(text)) { svgs.push({ name: f.name, text: text }); return; }
             var j;
             try { j = JSON.parse(text); } catch (e) { toast(f.name + ': ' + T('not a JSON file'), 'err'); return; }
@@ -255,20 +259,25 @@
                 newline: /\n$/.test(brochure.text) });
             var same = toJSON(c) === brochure.text;
             toast(brochure.name + ' · ' + (same ? T('opened; Save JSON gives back the same file') : T('opened')));
-        } else if (!st && (svgs.length || topos.length)) {
+        } else if (!st && (svgs.length || topos.length || pics.length)) {
             startNew('offer');
         }
         if (!st) return;
-        svgs.forEach(function (s) { addSvg(s.name, s.text); });
+        svgs.forEach(function (s) { addSvg(s.name, s.text, forMap); });
+        pics.forEach(function (pc) { addPicture(pc.name, pc.url); });
         topos.forEach(function (tp) { addTopoDoc(tp.name, tp.text); });
         renderForm();
         renderPreview();
         save();
     }
-    function addSvg(name, text) {
+    function addSvg(name, text, forMap) {
         try {
             var clean = safeSvg(text);
             var isTopo = /id="networkCanvas"|id="workspace"/.test(clean) || /\.topo\.svg$/i.test(name);
+            if (!isTopo && forMap) {
+                addPicture(name, 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(clean))));
+                return;
+            }
             if (!isTopo && !(st.content.map && st.content.map.topo === name)) {
                 st.mark = clean;
                 toast(T('Product mark set') + ': ' + name);
@@ -282,6 +291,37 @@
             st.files[name] = cropped;
             toast(T('Map set from') + ' ' + name);
         } catch (e) { toast(name + ': ' + e.message, 'err'); }
+    }
+    // A picture of the map (a screenshot, a drawing): kept beside the content as map.image.
+    function addPicture(name, url) {
+        if (url.length > 1.5e6) { toast(name + ': ' + T('too large for this browser\'s storage (over about 1 MB): make it smaller first'), 'err'); return; }
+        if (st.kind !== 'offer') { st.kind = 'offer'; $('beKind').value = 'offer'; }
+        if (!st.content.map) st.content.map = blankMap();
+        var m = st.content.map;
+        if (m.image && m.image !== name) delete st.files[m.image];
+        m.image = name;
+        st.files[name] = url;
+        toast(T('Map picture set') + ': ' + name + (m.topo && st.files[m.topo] != null ? ' · ' + T('Topo\'s SVG export is still used while it is here') : ''),
+            m.topo && st.files[m.topo] != null ? 'warn' : 'ok');
+    }
+    // An unprotected Topo share link: its network is read here and drawn on the map page.
+    async function setTopoLink(url) {
+        var m = st.content.map;
+        url = String(url || '').trim();
+        if (!url) { if (m.url) { delete st.files[m.url]; delete m.url; } renderForm(); changed(); return; }
+        if (url === m.url && st.files[url] != null) return;   // already drawn
+        try {
+            var doc = await B.decodeTopoLink(url);
+            if (m.url && m.url !== url) delete st.files[m.url];
+            m.url = url;
+            st.files[url] = JSON.stringify(doc);
+            toast(T('Map drawn from the Topo link') + ': ' + doc.nodes.length + ' ' + T('devices') +
+                (m.topo && st.files[m.topo] != null || m.image && st.files[m.image] ? ' · ' + T('a Topo SVG or a picture is still used while it is here') : ''));
+            renderForm(); changed();
+        } catch (e) {
+            toast(e.code === 'sealed' ? T('This Topo link is protected by a passphrase. In Topo, share it again with the lock off, and paste that link.')
+                : T('This is not a Topo link, or it was cut short.'), 'err');
+        }
     }
     function addTopoDoc(name, text) {
         if (!st.content.map) st.content.map = blankMap();
@@ -405,18 +445,37 @@
         var m = c.map;
         p.appendChild(sec(T('Map page'), [smallBtn(T('Remove the map page'), function () {
             if (!confirm(T('Remove the map page from this offer?'))) return;
-            if (m.topo) delete st.files[m.topo];
+            [m.topo, m.image, m.url].forEach(function (k) { if (k) delete st.files[k]; });
             delete c.map; renderForm(); changed();
         }, 'danger')]));
         p.appendChild(field('map.title', T('Title')));
         p.appendChild(field('map.intro', T('Introduction'), { multi: true, rows: 3 }));
         p.appendChild(sec(T('The map, drawn in Carino Topo')));
-        var have = m.topo && st.files[m.topo] != null;
+        var have = m.topo && st.files[m.topo] != null, havePic = m.image && st.files[m.image] != null, haveUrl = m.url && st.files[m.url] != null;
+        var used = have ? 'topo' : havePic ? 'image' : haveUrl ? 'url' : null;
+        var inUse = function (k) { return used === k ? el('span', { class: 'pill', style: 'color:var(--ok)', text: T('on the page') }) : null; };
+        var drop = function (k) {
+            return smallBtn('✕', function () { if (m[k]) delete st.files[m[k]]; delete m[k]; renderForm(); changed(); }, 'danger', T('Remove'));
+        };
         p.appendChild(el('div', { class: 'be-file' }, [
-            el('span', { text: T('Map file') + ':' }), el('b', { text: m.topo || T('none yet') }),
+            el('span', { text: T('Topo SVG export') + ':' }), el('b', { text: m.topo || T('none yet') }), inUse('topo'),
             m.topo && !have ? el('span', { class: 'pill', style: 'color:var(--err)', text: T('missing: add it') }) : null,
             smallBtn(T('Add Topo SVG or document…'), function () { $('mapInput').click(); }),
-            have ? smallBtn(T('Save SVG'), function () { saveSvg(); }) : null]));
+            have ? smallBtn(T('Save SVG'), function () { saveSvg(); }) : null, m.topo ? drop('topo') : null]));
+        p.appendChild(el('div', { class: 'be-file' }, [
+            el('span', { text: T('Picture') + ':' }), el('b', { text: m.image || T('none yet') }), inUse('image'),
+            m.image && !havePic ? el('span', { class: 'pill', style: 'color:var(--err)', text: T('missing: add it') }) : null,
+            smallBtn(T('Add an image…'), function () { $('mapPicInput').click(); }), m.image ? drop('image') : null]));
+        var linkIn = el('input', { class: 'input', id: 'f-map-url', type: 'url', placeholder: 'topo.carino.systems/#~…', autocomplete: 'off', spellcheck: 'false' });
+        linkIn.value = m.url || '';
+        linkIn.addEventListener('change', function () { setTopoLink(linkIn.value); });
+        var count = 0;
+        if (haveUrl) { try { count = JSON.parse(st.files[m.url]).nodes.length; } catch (e) { /* drawn as empty */ } }
+        p.appendChild(el('div', { class: 'be-f', 'data-field': 'map.url' }, [
+            el('label', { for: 'f-map-url' }, [el('span', { text: T('Topo link (unprotected)') }), el('span', { class: 'be-n', text: haveUrl ? count + ' ' + T('devices') : '' })]),
+            el('div', { style: 'display:flex;gap:6px;align-items:center' }, [linkIn, inUse('url'),
+                smallBtn(T('Draw'), function () { setTopoLink(linkIn.value); }), m.url ? drop('url') : null])]));
+        p.appendChild(el('p', { class: 'be-note', text: T('The page shows the first of these it has: Topo\'s SVG export, then the picture, then the network of the link, drawn here with Topo\'s icons. The link is read in this browser; nothing is fetched. Brochures\' Python builder reads only the SVG export.') }));
         var doc = st.topoDoc && st.files[st.topoDoc];
         if (doc) {
             var nodes = 0;
@@ -892,6 +951,7 @@
         lang.addEventListener('change', function () { st.lang = lang.value; renderForm(); changed(); });
         $('openInput').addEventListener('change', function (e) { openFiles(e.target.files).finally(function () { e.target.value = ''; }); });
         $('mapInput').addEventListener('change', function (e) { openFiles(e.target.files).finally(function () { e.target.value = ''; }); });
+        $('mapPicInput').addEventListener('change', function (e) { openFiles(e.target.files, true).finally(function () { e.target.value = ''; }); });
         $('markInput').addEventListener('change', async function (e) {
             var f = e.target.files[0]; e.target.value = '';
             if (!f || !st) return;

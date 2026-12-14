@@ -110,10 +110,20 @@ and keys the editor doesn't know are kept.
   Brochures' `render.mjs` does: content ends above the bottom band (or the footer) and nothing is wider than
   the page. When text doesn't fit, it names the fields to shorten, and about how many characters free a line.
   Type is never made smaller to make text fit.
-- **The map** is a [Carino Topo](https://topo.carino.systems) drawing. Add Topo's SVG export (File › Export ›
-  SVG in Topo) and, if you like, the Topo document (`<slug>.topo.json`). The SVG is cropped to the drawing the
-  way Brochures' `offers/topo_export.py` crops it, and kept beside the content as the `map.topo` file. Edit the
-  legend and the scenarios here. To change the drawing, change it in Topo.
+- **The map** is a [Carino Topo](https://topo.carino.systems) drawing, given in one of three ways. The page
+  uses the first one it has:
+  1. **Topo's SVG export** (File › Export › SVG in Topo), kept beside the content as the `map.topo` file. It is
+     cropped to the drawing the way Brochures' `offers/topo_export.py` crops it. The Topo document
+     (`<slug>.topo.json`) can go with it. This is the only form Brochures' Python builder reads.
+  2. **A picture** (PNG, JPEG, WebP or SVG): `map.image`, kept in the browser as a `data:` URL. Each picture can
+     be up to about 1 MB.
+  3. **A Topo link, unprotected** (`topo.carino.systems/#~…`, made in Topo's share dialog with the lock off):
+     `map.url`. The network rides in the link's fragment, so it is read in the browser and nothing is fetched.
+     The editor draws it the way Topo's export does, with Topo's icons, cables inked by medium, and group
+     frames placed where Topo puts them. A protected link (`#e~…`) needs its passphrase in Topo, so it's
+     refused with a note to share it again with the lock off.
+
+  The legend and the scenarios are edited here. To change the drawing, change it in Topo.
 - **Prices** are typed, or picked from a Quote catalog (*My catalog*, the published one, or the Carino
   shop's) with *From a catalog…*. A picked row carries the catalog stamp quote items carry, as a fifth element
   that `offers/build.py` ignores: `["Name", "Description", "1,500", "per visit", {"cat": {"key", "label", "rev",
@@ -129,7 +139,8 @@ and keys the editor doesn't know are kept.
 
 `node --test tests/*.test.js` holds `carino-brochure.js` to the HTML and `check()` results the Python
 builders wrote for `tests/brochure/` (a product page in English, Spanish, Japanese and Russian, and the
-`continuidad-imagen` offer with its map and prices). When a Brochures builder changes, regenerate them with
+`continuidad-imagen` offer with its map and prices). It also checks the link decoding and the drawing, and that the
+icon tables are Topo's (`tests/brochure/topo-icons.json`). When a Brochures builder changes, regenerate them with
 `python3 -B tools/brochure-fixtures.py` (it only reads `../Brochures`, `../Branding` and the projects' marks).
 
 ## Dependencies per platform
