@@ -10,6 +10,10 @@
 
 const I18N = {
     es: {
+        "Start the quote from the brochure's prices?": "¿Empezar la cotización con los precios del folleto?",
+        "items": "conceptos",
+        "The items on the current quote are replaced.": "Se reemplazan los conceptos de la cotización actual.",
+        "Brochure editor": "Editor de folletos",
         "Price list": "Lista de precios",
         "Nothing to print: every category is hidden": "Nada que imprimir: todas las categorías están ocultas",
         "Print this catalog as a price list (hidden categories are left out)": "Imprimir este catálogo como lista de precios (sin las categorías ocultas)",
@@ -238,6 +242,10 @@ const I18N = {
         "Could not create the HTML file.": "No se pudo crear el archivo HTML.",
     },
     'pt-BR': {
+        "Start the quote from the brochure's prices?": "Começar o orçamento com os preços do folheto?",
+        "items": "itens",
+        "The items on the current quote are replaced.": "Os itens do orçamento atual são substituídos.",
+        "Brochure editor": "Editor de folhetos",
         "Price list": "Lista de preços",
         "Nothing to print: every category is hidden": "Nada para imprimir: todas as categorias estão ocultas",
         "Print this catalog as a price list (hidden categories are left out)": "Imprimir este catálogo como lista de preços (sem as categorias ocultas)",
@@ -462,6 +470,10 @@ const I18N = {
         "Could not create the HTML file.": "Não foi possível criar o arquivo HTML.",
     },
     ja: {
+        "Start the quote from the brochure's prices?": "パンフレットの価格で見積もりを始めますか？",
+        "items": "項目",
+        "The items on the current quote are replaced.": "現在の見積もりの項目は置き換えられます。",
+        "Brochure editor": "パンフレット編集",
         "Price list": "価格表",
         "Nothing to print: every category is hidden": "印刷するものがありません：すべてのカテゴリが非表示です",
         "Print this catalog as a price list (hidden categories are left out)": "このカタログを価格表として印刷（非表示カテゴリは除外）",
@@ -686,6 +698,10 @@ const I18N = {
         "Could not create the HTML file.": "HTMLファイルを作成できませんでした。",
     },
     ru: {
+        "Start the quote from the brochure's prices?": "Начать смету с ценами из брошюры?",
+        "items": "позиций",
+        "The items on the current quote are replaced.": "Позиции текущей сметы будут заменены.",
+        "Brochure editor": "Редактор брошюр",
         "Price list": "Прайс-лист",
         "Nothing to print: every category is hidden": "Нечего печатать: все категории скрыты",
         "Print this catalog as a price list (hidden categories are left out)": "Распечатать каталог как прайс-лист (без скрытых категорий)",

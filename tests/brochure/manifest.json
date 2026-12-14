@@ -1,0 +1,4454 @@
+{
+ "products": [
+  {
+   "name": "quote.en",
+   "lang": "en",
+   "mark": "quote.mark.svg",
+   "problems": []
+  },
+  {
+   "name": "topo.ja",
+   "lang": "ja",
+   "mark": "topo.mark.svg",
+   "problems": []
+  },
+  {
+   "name": "topo.ru",
+   "lang": "ru",
+   "mark": "topo.mark.svg",
+   "problems": []
+  },
+  {
+   "name": "topo.es",
+   "lang": "es",
+   "mark": "topo.mark.svg",
+   "problems": []
+  }
+ ],
+ "offers": [
+  {
+   "name": "continuidad-imagen.es",
+   "lang": "es",
+   "mark": "continuidad-imagen.mark.svg",
+   "files": {
+    "continuidad-imagen.topo.svg": "continuidad-imagen.topo.svg"
+   },
+   "problems": []
+  }
+ ],
+ "check": [
+  {
+   "lang": "en",
+   "content": {
+    "slug": "quote",
+    "name": "Quote",
+    "domain": "quote.carino.systems",
+    "dir": "Quote",
+    "kicker": "Business · Web tool",
+    "headline": "Make a clean price quote and export it to PDF.",
+    "lede": "Build a price quote for your services or products from a catalog or by hand, and export it as a PDF, a spreadsheet, an image or an e-mail. Free, in your browser, with no account.",
+    "facts": [
+     {
+      "l": "Runs on",
+      "v": "Any browser",
+      "s": "Nothing to install"
+     },
+     {
+      "l": "Price",
+      "v": "Free",
+      "s": "No account"
+     },
+     {
+      "l": "Your data",
+      "v": "Stays local",
+      "s": "Nothing you type is sent"
+     },
+     {
+      "l": "Licence",
+      "v": "AGPL-3.0",
+      "s": "Open source"
+     }
+    ],
+    "features": [
+     {
+      "t": "Export formats",
+      "d": "Save the quote as PDF, Excel .xlsx, a .png image or a standalone HTML file, or send it by e-mail."
+     },
+     {
+      "t": "PDF preview first",
+      "d": "Every PDF opens in a preview of the very pages about to be written, and it works on phones too."
+     },
+     {
+      "t": "Your own catalog",
+      "d": "Edit a catalog in place or import JSON or CSV; it stays in this browser and exports back out."
+     },
+     {
+      "t": "Team catalogs",
+      "d": "Host a catalog file at an https address and share a link; Quote asks before applying it."
+     },
+     {
+      "t": "Exchange rates",
+      "d": "Uses ECB reference rates, lets you type a rate by hand and lock the rates a quote was priced with."
+     },
+     {
+      "t": "Price list, QR and terms",
+      "d": "Print the catalog as a price list, and add a QR code or your own disclaimer under the totals."
+     }
+    ],
+    "audience": [
+     "Freelancers and small businesses that need to send a clean quote quickly.",
+     "Service teams that share one price list and want each quote traceable to it.",
+     "Sellers mixing currencies who need the rate used printed under the totals."
+    ],
+    "steps": [
+     {
+      "t": "Add your items",
+      "d": "Pick items from a catalog or type them in, each with its price and currency."
+     },
+     {
+      "t": "Set rates and terms",
+      "d": "Check the exchange rates and add an optional disclaimer or QR code."
+     },
+     {
+      "t": "Export",
+      "d": "Open the PDF preview and save it, or export a spreadsheet, image or e-mail."
+     }
+    ],
+    "note": "Exchange rates come from the ECB (via Frankfurter) and open.er-api.com; nothing you type is sent. My catalog lives only in this browser unless you publish it. AGPL-3.0-or-later."
+   },
+   "problems": []
+  },
+  {
+   "lang": "en",
+   "content": {
+    "slug": "quote",
+    "name": "Quote",
+    "domain": "quote.carino.systems",
+    "dir": "Quote",
+    "kicker": "KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK",
+    "headline": "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+    "lede": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+    "facts": [
+     {
+      "l": "Runs on",
+      "v": "Any browser",
+      "s": "Nothing to install"
+     },
+     {
+      "l": "Price",
+      "v": "Free",
+      "s": "No account"
+     },
+     {
+      "l": "Your data",
+      "v": "Stays local",
+      "s": "Nothing you type is sent"
+     },
+     {
+      "l": "Licence",
+      "v": "AGPL-3.0",
+      "s": "Open source"
+     }
+    ],
+    "features": [
+     {
+      "t": "Export formats",
+      "d": "Save the quote as PDF, Excel .xlsx, a .png image or a standalone HTML file, or send it by e-mail."
+     },
+     {
+      "t": "PDF preview first",
+      "d": "Every PDF opens in a preview of the very pages about to be written, and it works on phones too."
+     },
+     {
+      "t": "Your own catalog",
+      "d": "Edit a catalog in place or import JSON or CSV; it stays in this browser and exports back out."
+     },
+     {
+      "t": "Team catalogs",
+      "d": "Host a catalog file at an https address and share a link; Quote asks before applying it."
+     },
+     {
+      "t": "Exchange rates",
+      "d": "Uses ECB reference rates, lets you type a rate by hand and lock the rates a quote was priced with."
+     },
+     {
+      "t": "Price list, QR and terms",
+      "d": "Print the catalog as a price list, and add a QR code or your own disclaimer under the totals."
+     }
+    ],
+    "audience": [
+     "Freelancers and small businesses that need to send a clean quote quickly.",
+     "Service teams that share one price list and want each quote traceable to it.",
+     "Sellers mixing currencies who need the rate used printed under the totals."
+    ],
+    "steps": [
+     {
+      "t": "Add your items",
+      "d": "Pick items from a catalog or type them in, each with its price and currency."
+     },
+     {
+      "t": "Set rates and terms",
+      "d": "Check the exchange rates and add an optional disclaimer or QR code."
+     },
+     {
+      "t": "Export",
+      "d": "Open the PDF preview and save it, or export a spreadsheet, image or e-mail."
+     }
+    ],
+    "note": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN"
+   },
+   "problems": [
+    "kicker is 41 > 40",
+    "headline is 57 > 56",
+    "lede is 241 > 240",
+    "note is 231 > 230"
+   ]
+  },
+  {
+   "lang": "en",
+   "content": {
+    "slug": "quote",
+    "name": "Quote",
+    "domain": "quote.carino.systems",
+    "dir": "Quote",
+    "kicker": "Business · Web tool",
+    "headline": "Make a clean price quote and export it to PDF.",
+    "lede": "Build a price quote for your services or products from a catalog or by hand, and export it as a PDF, a spreadsheet, an image or an e-mail. Free, in your browser, with no account.",
+    "facts": [
+     {
+      "l": "Runs on",
+      "v": "Any browser",
+      "s": "Nothing to install"
+     },
+     {
+      "l": "Price",
+      "v": "Free",
+      "s": "No account"
+     },
+     {
+      "l": "Your data",
+      "v": "Stays local",
+      "s": "Nothing you type is sent"
+     },
+     {
+      "l": "Licence",
+      "v": "AGPL-3.0",
+      "s": "Open source"
+     },
+     {
+      "l": "a",
+      "v": "b",
+      "s": "c"
+     }
+    ],
+    "features": [
+     {
+      "t": "Export formats",
+      "d": "Save the quote as PDF, Excel .xlsx, a .png image or a standalone HTML file, or send it by e-mail."
+     },
+     {
+      "t": "PDF preview first",
+      "d": "Every PDF opens in a preview of the very pages about to be written, and it works on phones too."
+     },
+     {
+      "t": "Your own catalog",
+      "d": "Edit a catalog in place or import JSON or CSV; it stays in this browser and exports back out."
+     },
+     {
+      "t": "Team catalogs",
+      "d": "Host a catalog file at an https address and share a link; Quote asks before applying it."
+     },
+     {
+      "t": "Exchange rates",
+      "d": "Uses ECB reference rates, lets you type a rate by hand and lock the rates a quote was priced with."
+     },
+     {
+      "t": "Price list, QR and terms",
+      "d": "Print the catalog as a price list, and add a QR code or your own disclaimer under the totals."
+     }
+    ],
+    "audience": [
+     "Freelancers and small businesses that need to send a clean quote quickly.",
+     "Service teams that share one price list and want each quote traceable to it.",
+     "Sellers mixing currencies who need the rate used printed under the totals."
+    ],
+    "steps": [
+     {
+      "t": "Add your items",
+      "d": "Pick items from a catalog or type them in, each with its price and currency."
+     },
+     {
+      "t": "Set rates and terms",
+      "d": "Check the exchange rates and add an optional disclaimer or QR code."
+     },
+     {
+      "t": "Export",
+      "d": "Open the PDF preview and save it, or export a spreadsheet, image or e-mail."
+     }
+    ],
+    "note": "Exchange rates come from the ECB (via Frankfurter) and open.er-api.com; nothing you type is sent. My catalog lives only in this browser unless you publish it. AGPL-3.0-or-later."
+   },
+   "problems": [
+    "facts has 5, wants 4"
+   ]
+  },
+  {
+   "lang": "en",
+   "content": {
+    "slug": "quote",
+    "name": "Quote",
+    "domain": "quote.carino.systems",
+    "dir": "Quote",
+    "kicker": "Business · Web tool",
+    "headline": "Make a clean price quote and export it to PDF.",
+    "lede": "Build a price quote for your services or products from a catalog or by hand, and export it as a PDF, a spreadsheet, an image or an e-mail. Free, in your browser, with no account.",
+    "facts": [
+     {
+      "l": "Runs on",
+      "v": "Any browser",
+      "s": "Nothing to install"
+     },
+     {
+      "l": "Price",
+      "v": "Free",
+      "s": "No account"
+     },
+     {
+      "l": "Your data",
+      "v": "Stays local",
+      "s": "Nothing you type is sent"
+     },
+     {
+      "l": "Licence",
+      "v": "AGPL-3.0",
+      "s": "Open source"
+     }
+    ],
+    "features": [
+     {
+      "t": "Export formats",
+      "d": "Save the quote as PDF, Excel .xlsx, a .png image or a standalone HTML file, or send it by e-mail."
+     },
+     {
+      "t": "PDF preview first",
+      "d": "Every PDF opens in a preview of the very pages about to be written, and it works on phones too."
+     },
+     {
+      "t": "Your own catalog",
+      "d": "Edit a catalog in place or import JSON or CSV; it stays in this browser and exports back out."
+     },
+     {
+      "t": "Team catalogs",
+      "d": "Host a catalog file at an https address and share a link; Quote asks before applying it."
+     },
+     {
+      "t": "Exchange rates",
+      "d": "Uses ECB reference rates, lets you type a rate by hand and lock the rates a quote was priced with."
+     },
+     {
+      "t": "Price list, QR and terms",
+      "d": "Print the catalog as a price list, and add a QR code or your own disclaimer under the totals."
+     }
+    ],
+    "steps": [
+     {
+      "t": "Add your items",
+      "d": "Pick items from a catalog or type them in, each with its price and currency."
+     },
+     {
+      "t": "Set rates and terms",
+      "d": "Check the exchange rates and add an optional disclaimer or QR code."
+     },
+     {
+      "t": "Export",
+      "d": "Open the PDF preview and save it, or export a spreadsheet, image or e-mail."
+     }
+    ],
+    "note": "Exchange rates come from the ECB (via Frankfurter) and open.er-api.com; nothing you type is sent. My catalog lives only in this browser unless you publish it. AGPL-3.0-or-later."
+   },
+   "problems": [
+    "audience has 0, wants 3"
+   ]
+  },
+  {
+   "lang": "en",
+   "content": {
+    "slug": "quote",
+    "name": "Quote",
+    "domain": "quote.carino.systems",
+    "dir": "Quote",
+    "kicker": "Business · Web tool",
+    "headline": "Make a clean price quote and export it to PDF.",
+    "lede": "Build a price quote for your services or products from a catalog or by hand, and export it as a PDF, a spreadsheet, an image or an e-mail. Free, in your browser, with no account.",
+    "facts": [
+     {
+      "l": "Runs on",
+      "v": "Any browser",
+      "s": "Nothing to install"
+     },
+     {
+      "l": "Price",
+      "v": "Free",
+      "s": "No account"
+     },
+     {
+      "l": "Your data",
+      "v": "Stays local",
+      "s": "Nothing you type is sent"
+     },
+     {
+      "l": "Licence",
+      "v": "AGPL-3.0",
+      "s": "Open source"
+     }
+    ],
+    "features": [
+     {
+      "t": "Export formats",
+      "d": "Save the quote as PDF, Excel .xlsx, a .png image or a standalone HTML file, or send it by e-mail."
+     },
+     {
+      "t": "PDF preview first",
+      "d": "Every PDF opens in a preview of the very pages about to be written, and it works on phones too."
+     },
+     {
+      "t": "Your own catalog",
+      "d": "Edit a catalog in place or import JSON or CSV; it stays in this browser and exports back out."
+     },
+     {
+      "t": "Team catalogs",
+      "d": "Host a catalog file at an https address and share a link; Quote asks before applying it."
+     },
+     {
+      "t": "Exchange rates",
+      "d": "Uses ECB reference rates, lets you type a rate by hand and lock the rates a quote was priced with."
+     },
+     {
+      "t": "Price list, QR and terms",
+      "d": "Print the catalog as a price list, and add a QR code or your own disclaimer under the totals."
+     }
+    ],
+    "audience": [
+     "Freelancers and small businesses that need to send a clean quote quickly.",
+     "Service teams that share one price list and want each quote traceable to it.",
+     "Sellers mixing currencies who need the rate used printed under the totals."
+    ],
+    "steps": [
+     {
+      "t": "Add your items",
+      "d": "Pick items from a catalog or type them in, each with its price and currency."
+     },
+     {
+      "t": "Set rates and terms",
+      "d": "Check the exchange rates and add an optional disclaimer or QR code."
+     },
+     {
+      "t": "Export",
+      "d": "Open the PDF preview and save it, or export a spreadsheet, image or e-mail."
+     }
+    ]
+   },
+   "problems": []
+  },
+  {
+   "lang": "en",
+   "content": {
+    "slug": "quote",
+    "name": "Quote",
+    "domain": "quote.carino.systems",
+    "dir": "Quote",
+    "kicker": "Business · Web tool",
+    "headline": "Make a clean price quote and export it to PDF.",
+    "lede": "Build a price quote for your services or products from a catalog or by hand, and export it as a PDF, a spreadsheet, an image or an e-mail. Free, in your browser, with no account.",
+    "facts": [
+     {
+      "l": "Runs on",
+      "v": "Any browser",
+      "s": "Nothing to install"
+     },
+     {
+      "l": "LLLLLLLLLLLLLLL",
+      "v": "VVVVVVVVVVVVVVV",
+      "s": "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS"
+     },
+     {
+      "l": "Your data",
+      "v": "Stays local",
+      "s": "Nothing you type is sent"
+     },
+     {
+      "l": "Licence",
+      "v": "AGPL-3.0",
+      "s": "Open source"
+     }
+    ],
+    "features": [
+     {
+      "t": "Export formats",
+      "d": "Save the quote as PDF, Excel .xlsx, a .png image or a standalone HTML file, or send it by e-mail."
+     },
+     {
+      "t": "PDF preview first",
+      "d": "Every PDF opens in a preview of the very pages about to be written, and it works on phones too."
+     },
+     {
+      "t": "Your own catalog",
+      "d": "Edit a catalog in place or import JSON or CSV; it stays in this browser and exports back out."
+     },
+     {
+      "t": "Team catalogs",
+      "d": "Host a catalog file at an https address and share a link; Quote asks before applying it."
+     },
+     {
+      "t": "Exchange rates",
+      "d": "Uses ECB reference rates, lets you type a rate by hand and lock the rates a quote was priced with."
+     },
+     {
+      "t": "Price list, QR and terms",
+      "d": "Print the catalog as a price list, and add a QR code or your own disclaimer under the totals."
+     }
+    ],
+    "audience": [
+     "Freelancers and small businesses that need to send a clean quote quickly.",
+     "Service teams that share one price list and want each quote traceable to it.",
+     "Sellers mixing currencies who need the rate used printed under the totals."
+    ],
+    "steps": [
+     {
+      "t": "Add your items",
+      "d": "Pick items from a catalog or type them in, each with its price and currency."
+     },
+     {
+      "t": "Set rates and terms",
+      "d": "Check the exchange rates and add an optional disclaimer or QR code."
+     },
+     {
+      "t": "Export",
+      "d": "Open the PDF preview and save it, or export a spreadsheet, image or e-mail."
+     }
+    ],
+    "note": "Exchange rates come from the ECB (via Frankfurter) and open.er-api.com; nothing you type is sent. My catalog lives only in this browser unless you publish it. AGPL-3.0-or-later."
+   },
+   "problems": [
+    "facts 2 l is 15 > 14",
+    "facts 2 v is 15 > 14",
+    "facts 2 s is 31 > 30"
+   ]
+  },
+  {
+   "lang": "en",
+   "content": {
+    "slug": "quote",
+    "name": "Quote",
+    "domain": "quote.carino.systems",
+    "dir": "Quote",
+    "kicker": "Business · Web tool",
+    "headline": "Make a clean price quote and export it to PDF.",
+    "lede": "Build a price quote for your services or products from a catalog or by hand, and export it as a PDF, a spreadsheet, an image or an e-mail. Free, in your browser, with no account.",
+    "facts": [
+     {
+      "l": "Runs on",
+      "v": "Any browser",
+      "s": "Nothing to install"
+     },
+     {
+      "l": "Price",
+      "v": "Free",
+      "s": "No account"
+     },
+     {
+      "l": "Your data",
+      "v": "Stays local",
+      "s": "Nothing you type is sent"
+     },
+     {
+      "l": "Licence",
+      "v": "AGPL-3.0",
+      "s": "Open source"
+     }
+    ],
+    "features": [
+     {
+      "t": "Export formats",
+      "d": "Save the quote as PDF, Excel .xlsx, a .png image or a standalone HTML file, or send it by e-mail."
+     },
+     {
+      "t": "PDF preview first",
+      "d": "Every PDF opens in a preview of the very pages about to be written, and it works on phones too."
+     },
+     {
+      "t": "Your own catalog",
+      "d": "Edit a catalog in place or import JSON or CSV; it stays in this browser and exports back out."
+     },
+     {
+      "t": "Team catalogs",
+      "d": "Host a catalog file at an https address and share a link; Quote asks before applying it."
+     },
+     {
+      "t": "Exchange rates",
+      "d": "Uses ECB reference rates, lets you type a rate by hand and lock the rates a quote was priced with."
+     },
+     {
+      "t": "TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+      "d": "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD"
+     }
+    ],
+    "audience": [
+     "Freelancers and small businesses that need to send a clean quote quickly.",
+     "Service teams that share one price list and want each quote traceable to it.",
+     "Sellers mixing currencies who need the rate used printed under the totals."
+    ],
+    "steps": [
+     {
+      "t": "Add your items",
+      "d": "Pick items from a catalog or type them in, each with its price and currency."
+     },
+     {
+      "t": "Set rates and terms",
+      "d": "Check the exchange rates and add an optional disclaimer or QR code."
+     },
+     {
+      "t": "Export",
+      "d": "Open the PDF preview and save it, or export a spreadsheet, image or e-mail."
+     }
+    ],
+    "note": "Exchange rates come from the ECB (via Frankfurter) and open.er-api.com; nothing you type is sent. My catalog lives only in this browser unless you publish it. AGPL-3.0-or-later."
+   },
+   "problems": [
+    "features 6 t is 27 > 26",
+    "features 6 d is 116 > 115"
+   ]
+  },
+  {
+   "lang": "en",
+   "content": {
+    "slug": "quote",
+    "name": "Quote",
+    "domain": "quote.carino.systems",
+    "dir": "Quote",
+    "kicker": "Business · Web tool",
+    "headline": "Make a clean price quote and export it to PDF.",
+    "lede": "Build a price quote for your services or products from a catalog or by hand, and export it as a PDF, a spreadsheet, an image or an e-mail. Free, in your browser, with no account.",
+    "facts": [
+     {
+      "l": "Runs on",
+      "v": "Any browser",
+      "s": "Nothing to install"
+     },
+     {
+      "l": "Price",
+      "v": "Free",
+      "s": "No account"
+     },
+     {
+      "l": "Your data",
+      "v": "Stays local",
+      "s": "Nothing you type is sent"
+     },
+     {
+      "l": "Licence",
+      "v": "AGPL-3.0",
+      "s": "Open source"
+     }
+    ],
+    "features": [
+     {
+      "t": "Export formats",
+      "d": "Save the quote as PDF, Excel .xlsx, a .png image or a standalone HTML file, or send it by e-mail."
+     },
+     {
+      "t": "PDF preview first",
+      "d": "Every PDF opens in a preview of the very pages about to be written, and it works on phones too."
+     },
+     {
+      "t": "Your own catalog",
+      "d": "Edit a catalog in place or import JSON or CSV; it stays in this browser and exports back out."
+     },
+     {
+      "t": "Team catalogs",
+      "d": "Host a catalog file at an https address and share a link; Quote asks before applying it."
+     },
+     {
+      "t": "Exchange rates",
+      "d": "Uses ECB reference rates, lets you type a rate by hand and lock the rates a quote was priced with."
+     },
+     {
+      "t": "Price list, QR and terms",
+      "d": "Print the catalog as a price list, and add a QR code or your own disclaimer under the totals."
+     }
+    ],
+    "audience": [
+     "Freelancers and small businesses that need to send a clean quote quickly.",
+     "Service teams that share one price list and want each quote traceable to it.",
+     "Sellers mixing currencies who need the rate used printed under the totals."
+    ],
+    "steps": [
+     {
+      "t": "ステップステップステップステップステップステップステップ",
+      "d": "ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+     },
+     {
+      "t": "Set rates and terms",
+      "d": "Check the exchange rates and add an optional disclaimer or QR code."
+     },
+     {
+      "t": "Export",
+      "d": "Open the PDF preview and save it, or export a spreadsheet, image or e-mail."
+     }
+    ],
+    "note": "Exchange rates come from the ECB (via Frankfurter) and open.er-api.com; nothing you type is sent. My catalog lives only in this browser unless you publish it. AGPL-3.0-or-later."
+   },
+   "problems": [
+    "steps 1 t is 28 > 24",
+    "steps 1 d is 101 > 100"
+   ]
+  },
+  {
+   "lang": "en",
+   "content": {
+    "slug": "quote",
+    "name": "Quote",
+    "domain": "quote.carino.systems",
+    "dir": "Quote",
+    "kicker": "Business · Web tool",
+    "headline": "Make a clean price quote and export it to PDF.",
+    "lede": "Build a price quote for your services or products from a catalog or by hand, and export it as a PDF, a spreadsheet, an image or an e-mail. Free, in your browser, with no account.",
+    "facts": [
+     {
+      "l": "Runs on",
+      "v": "Any browser",
+      "s": "Nothing to install"
+     },
+     {
+      "l": "Price",
+      "v": "Free",
+      "s": "No account"
+     },
+     {
+      "l": "Your data",
+      "v": "Stays local",
+      "s": "Nothing you type is sent"
+     },
+     {
+      "l": "Licence",
+      "v": "AGPL-3.0",
+      "s": "Open source"
+     }
+    ],
+    "features": [
+     {
+      "t": "Export formats",
+      "d": "Save the quote as PDF, Excel .xlsx, a .png image or a standalone HTML file, or send it by e-mail."
+     },
+     {
+      "t": "PDF preview first",
+      "d": "Every PDF opens in a preview of the very pages about to be written, and it works on phones too."
+     },
+     {
+      "t": "Your own catalog",
+      "d": "Edit a catalog in place or import JSON or CSV; it stays in this browser and exports back out."
+     },
+     {
+      "t": "Team catalogs",
+      "d": "Host a catalog file at an https address and share a link; Quote asks before applying it."
+     },
+     {
+      "t": "Exchange rates",
+      "d": "Uses ECB reference rates, lets you type a rate by hand and lock the rates a quote was priced with."
+     },
+     {
+      "t": "Price list, QR and terms",
+      "d": "Print the catalog as a price list, and add a QR code or your own disclaimer under the totals."
+     }
+    ],
+    "audience": [
+     "Freelancers and small businesses that need to send a clean quote quickly.",
+     "Service teams that share one price list and want each quote traceable to it.",
+     "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "steps": [
+     {
+      "t": "Add your items",
+      "d": "Pick items from a catalog or type them in, each with its price and currency."
+     },
+     {
+      "t": "Set rates and terms",
+      "d": "Check the exchange rates and add an optional disclaimer or QR code."
+     },
+     {
+      "t": "Export",
+      "d": "Open the PDF preview and save it, or export a spreadsheet, image or e-mail."
+     }
+    ],
+    "note": "Exchange rates come from the ECB (via Frankfurter) and open.er-api.com; nothing you type is sent. My catalog lives only in this browser unless you publish it. AGPL-3.0-or-later."
+   },
+   "problems": [
+    "audience 3 is 91 > 90"
+   ]
+  },
+  {
+   "lang": "en",
+   "content": {
+    "slug": "quote",
+    "name": "Quote",
+    "domain": "quote.carino.systems",
+    "dir": "Quote",
+    "kicker": "Business · Web tool",
+    "headline": "Make a clean price quote and export it to PDF.",
+    "lede": "Arrow → here",
+    "facts": [
+     {
+      "l": "Runs on",
+      "v": "Any browser",
+      "s": "Nothing to install"
+     },
+     {
+      "l": "Price",
+      "v": "Free",
+      "s": "No account"
+     },
+     {
+      "l": "Your data",
+      "v": "Stays local",
+      "s": "Nothing you type is sent"
+     },
+     {
+      "l": "Licence",
+      "v": "AGPL-3.0",
+      "s": "Open source"
+     }
+    ],
+    "features": [
+     {
+      "t": "Export formats",
+      "d": "Save the quote as PDF, Excel .xlsx, a .png image or a standalone HTML file, or send it by e-mail."
+     },
+     {
+      "t": "PDF preview first",
+      "d": "Every PDF opens in a preview of the very pages about to be written, and it works on phones too."
+     },
+     {
+      "t": "Your own catalog",
+      "d": "Edit a catalog in place or import JSON or CSV; it stays in this browser and exports back out."
+     },
+     {
+      "t": "Team catalogs",
+      "d": "Host a catalog file at an https address and share a link; Quote asks before applying it."
+     },
+     {
+      "t": "Exchange rates",
+      "d": "Uses ECB reference rates, lets you type a rate by hand and lock the rates a quote was priced with."
+     },
+     {
+      "t": "Price list, QR and terms",
+      "d": "Print the catalog as a price list, and add a QR code or your own disclaimer under the totals."
+     }
+    ],
+    "audience": [
+     "Freelancers and small businesses that need to send a clean quote quickly.",
+     "Service teams that share one price list and want each quote traceable to it.",
+     "Sellers mixing currencies who need the rate used printed under the totals."
+    ],
+    "steps": [
+     {
+      "t": "Add your items",
+      "d": "Pick items from a catalog or type them in, each with its price and currency."
+     },
+     {
+      "t": "Set rates and terms",
+      "d": "Check the exchange rates and add an optional disclaimer or QR code."
+     },
+     {
+      "t": "Export",
+      "d": "Open the PDF preview and save it, or export a spreadsheet, image or e-mail."
+     }
+    ],
+    "note": "Exchange rates come from the ECB (via Frankfurter) and open.er-api.com; nothing you type is sent. My catalog lives only in this browser unless you publish it. AGPL-3.0-or-later."
+   },
+   "problems": [
+    "contains the arrow character"
+   ]
+  },
+  {
+   "lang": "en",
+   "content": {
+    "slug": "quote",
+    "name": "Quote",
+    "domain": "quote.carino.systems",
+    "dir": "Quote",
+    "kicker": "Business · Web tool",
+    "headline": "Make a clean price quote and export it to PDF.",
+    "lede": "Build a price quote for your services or products from a catalog or by hand, and export it as a PDF, a spreadsheet, an image or an e-mail. Free, in your browser, with no account.",
+    "facts": [
+     {
+      "l": "Runs on",
+      "v": "Any browser",
+      "s": "Nothing to install"
+     },
+     {
+      "l": "Price",
+      "v": "Free",
+      "s": "No account"
+     },
+     {
+      "l": "Your data",
+      "v": "Stays local",
+      "s": "Nothing you type is sent"
+     },
+     {
+      "l": "Licence",
+      "v": "AGPL-3.0",
+      "s": "Open source"
+     }
+    ],
+    "features": [
+     {
+      "t": "Export formats",
+      "d": "Save the quote as PDF, Excel .xlsx, a .png image or a standalone HTML file, or send it by e-mail."
+     },
+     {
+      "t": "PDF preview first",
+      "d": "Every PDF opens in a preview of the very pages about to be written, and it works on phones too."
+     },
+     {
+      "t": "Your own catalog",
+      "d": "Edit a catalog in place or import JSON or CSV; it stays in this browser and exports back out."
+     },
+     {
+      "t": "Team catalogs",
+      "d": "Host a catalog file at an https address and share a link; Quote asks before applying it."
+     },
+     {
+      "t": "Exchange rates",
+      "d": "Uses ECB reference rates, lets you type a rate by hand and lock the rates a quote was priced with."
+     },
+     {
+      "t": "Price list, QR and terms",
+      "d": "Print the catalog as a price list, and add a QR code or your own disclaimer under the totals."
+     }
+    ],
+    "audience": [
+     "Freelancers and small businesses that need to send a clean quote quickly.",
+     "Service teams that share one price list and want each quote traceable to it.",
+     "Sellers mixing currencies who need the rate used printed under the totals."
+    ],
+    "steps": [
+     {
+      "t": "Add your items",
+      "d": "Pick items from a catalog or type them in, each with its price and currency."
+     },
+     {
+      "t": "Set rates and terms",
+      "d": "Check the exchange rates and add an optional disclaimer or QR code."
+     },
+     {
+      "t": "Export",
+      "d": "Open the PDF preview and save it, or export a spreadsheet, image or e-mail."
+     }
+    ],
+    "note": "Narrow space"
+   },
+   "problems": [
+    "contains a narrow no-break space (use U+00A0; the PDF fonts lack U+202F)"
+   ]
+  },
+  {
+   "lang": "en",
+   "content": {
+    "slug": "quote",
+    "name": "Quote",
+    "domain": "quote.carino.systems",
+    "dir": "Quote",
+    "kicker": "Business · Web tool",
+    "headline": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+    "lede": "Build a price quote for your services or products from a catalog or by hand, and export it as a PDF, a spreadsheet, an image or an e-mail. Free, in your browser, with no account.",
+    "facts": [
+     {
+      "l": "Runs on",
+      "v": "Any browser",
+      "s": "Nothing to install"
+     },
+     {
+      "l": "Price",
+      "v": "Free",
+      "s": "No account"
+     },
+     {
+      "l": "Your data",
+      "v": "Stays local",
+      "s": "Nothing you type is sent"
+     },
+     {
+      "l": "Licence",
+      "v": "AGPL-3.0",
+      "s": "Open source"
+     }
+    ],
+    "features": [
+     {
+      "t": "Export formats",
+      "d": "Save the quote as PDF, Excel .xlsx, a .png image or a standalone HTML file, or send it by e-mail."
+     },
+     {
+      "t": "PDF preview first",
+      "d": "Every PDF opens in a preview of the very pages about to be written, and it works on phones too."
+     },
+     {
+      "t": "Your own catalog",
+      "d": "Edit a catalog in place or import JSON or CSV; it stays in this browser and exports back out."
+     },
+     {
+      "t": "Team catalogs",
+      "d": "Host a catalog file at an https address and share a link; Quote asks before applying it."
+     },
+     {
+      "t": "Exchange rates",
+      "d": "Uses ECB reference rates, lets you type a rate by hand and lock the rates a quote was priced with."
+     },
+     {
+      "t": "Price list, QR and terms",
+      "d": "Print the catalog as a price list, and add a QR code or your own disclaimer under the totals."
+     }
+    ],
+    "audience": [
+     "Freelancers and small businesses that need to send a clean quote quickly.",
+     "Service teams that share one price list and want each quote traceable to it.",
+     "Sellers mixing currencies who need the rate used printed under the totals."
+    ],
+    "steps": [
+     {
+      "t": "Add your items",
+      "d": "Pick items from a catalog or type them in, each with its price and currency."
+     },
+     {
+      "t": "Set rates and terms",
+      "d": "Check the exchange rates and add an optional disclaimer or QR code."
+     },
+     {
+      "t": "Export",
+      "d": "Open the PDF preview and save it, or export a spreadsheet, image or e-mail."
+     }
+    ],
+    "note": "Exchange rates come from the ECB (via Frankfurter) and open.er-api.com; nothing you type is sent. My catalog lives only in this browser unless you publish it. AGPL-3.0-or-later."
+   },
+   "problems": []
+  },
+  {
+   "lang": "en",
+   "content": {
+    "slug": "quote",
+    "name": "Quote",
+    "domain": "quote.carino.systems",
+    "dir": "Quote",
+    "kicker": "Business · Web tool",
+    "headline": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+    "lede": "Build a price quote for your services or products from a catalog or by hand, and export it as a PDF, a spreadsheet, an image or an e-mail. Free, in your browser, with no account.",
+    "facts": [
+     {
+      "l": "Runs on",
+      "v": "Any browser",
+      "s": "Nothing to install"
+     },
+     {
+      "l": "Price",
+      "v": "Free",
+      "s": "No account"
+     },
+     {
+      "l": "Your data",
+      "v": "Stays local",
+      "s": "Nothing you type is sent"
+     },
+     {
+      "l": "Licence",
+      "v": "AGPL-3.0",
+      "s": "Open source"
+     }
+    ],
+    "features": [
+     {
+      "t": "Export formats",
+      "d": "Save the quote as PDF, Excel .xlsx, a .png image or a standalone HTML file, or send it by e-mail."
+     },
+     {
+      "t": "PDF preview first",
+      "d": "Every PDF opens in a preview of the very pages about to be written, and it works on phones too."
+     },
+     {
+      "t": "Your own catalog",
+      "d": "Edit a catalog in place or import JSON or CSV; it stays in this browser and exports back out."
+     },
+     {
+      "t": "Team catalogs",
+      "d": "Host a catalog file at an https address and share a link; Quote asks before applying it."
+     },
+     {
+      "t": "Exchange rates",
+      "d": "Uses ECB reference rates, lets you type a rate by hand and lock the rates a quote was priced with."
+     },
+     {
+      "t": "Price list, QR and terms",
+      "d": "Print the catalog as a price list, and add a QR code or your own disclaimer under the totals."
+     }
+    ],
+    "audience": [
+     "Freelancers and small businesses that need to send a clean quote quickly.",
+     "Service teams that share one price list and want each quote traceable to it.",
+     "Sellers mixing currencies who need the rate used printed under the totals."
+    ],
+    "steps": [
+     {
+      "t": "Add your items",
+      "d": "Pick items from a catalog or type them in, each with its price and currency."
+     },
+     {
+      "t": "Set rates and terms",
+      "d": "Check the exchange rates and add an optional disclaimer or QR code."
+     },
+     {
+      "t": "Export",
+      "d": "Open the PDF preview and save it, or export a spreadsheet, image or e-mail."
+     }
+    ],
+    "note": "Exchange rates come from the ECB (via Frankfurter) and open.er-api.com; nothing you type is sent. My catalog lives only in this browser unless you publish it. AGPL-3.0-or-later."
+   },
+   "problems": [
+    "headline is 57 > 56"
+   ]
+  },
+  {
+   "lang": "ja",
+   "content": {
+    "slug": "topo",
+    "name": "Topo",
+    "domain": "topo.carino.systems",
+    "dir": "Topo",
+    "kicker": "ネットワーク · Webツール",
+    "headline": "描くと自動で点検されるネットワーク。",
+    "lede": "描くか取り込んで作るネットワーク台帳です。機器、アドレス、機器間のケーブルを配置すると、Topoが作業中にネットワークを点検し、印刷できるサイトレポートにまとめます。",
+    "facts": [
+     {
+      "l": "動作環境",
+      "v": "ブラウザ",
+      "s": "オフライン用デスクトップ版"
+     },
+     {
+      "l": "価格",
+      "v": "無料",
+      "s": "アカウント不要"
+     },
+     {
+      "l": "データ",
+      "v": "端末内に保存",
+      "s": "自前のサーバーも可"
+     },
+     {
+      "l": "ライセンス",
+      "v": "AGPL-3.0",
+      "s": "ファイル形式を公開"
+     }
+    ],
+    "features": [
+     {
+      "t": "描きながら点検",
+      "d": "IPやMACの重複、到達できないゲートウェイ、ループ、VLAN、PoE、Wi-Fi、ファイアウォールゾーンの問題を検出します。"
+     },
+     {
+      "t": "既存データを取り込み",
+      "d": "MikroTik、Cisco、pfSense、OPNsenseの設定、コントローラーの出力やスキャンを、確認してから取り込みます。"
+     },
+     {
+      "t": "印刷できるサイトレポート",
+      "d": "顧客向けの平易な1ページの概要と、インベントリと構成図を含む技術的な詳細を出力します。"
+     },
+     {
+      "t": "ラックと接続先表示",
+      "d": "ポートとパッチ表付きのラック立面図。各機器がどこに接続されているかも示します。"
+     },
+     {
+      "t": "応答確認とアラーム",
+      "d": "デスクトップアプリが指定機器の応答を確認し、障害の原因を特定してアラームを出します。"
+     },
+     {
+      "t": "自前のサーバー",
+      "d": "顧客と保守業者の間でサイトをエンドツーエンド暗号化で同期し、訪問内容も確認できます。"
+     }
+    ],
+    "audience": [
+     "クリニック、画像診断センター、オフィス、家庭のネットワークを記録する技術者",
+     "技術者ではなく、何が何につながっているかを伝えるだけでよいスタッフ",
+     "サイトレポート、ラベル、ネットワークファイルをほかの人に引き渡す方"
+    ],
+    "steps": [
+     {
+      "t": "機器を配置",
+      "d": "機器、サブネット、ケーブルを描くか、設定やスキャンを取り込みます。セットアップで自動作成もできます。"
+     },
+     {
+      "t": "所見を修正",
+      "d": "「所見」タブを確認し、1件ずつ修正するか、理由を付けて許容します。"
+     },
+     {
+      "t": "引き渡し",
+      "d": "サイトレポートとラベルを印刷するか、ほかの人も開ける.jsonバックアップを保存します。"
+     }
+    ],
+    "note": "AGPL-3.0。ブラウザで動作し、ブラウザ内に自動保存します。.jsonのバックアップを保管してください。サイトは最新のデスクトップ版をGitHubに問い合わせます。Windows、Mac、Linux用デスクトップ版はインターネットなしで動作します。"
+   },
+   "problems": []
+  },
+  {
+   "lang": "ja",
+   "content": {
+    "slug": "topo",
+    "name": "Topo",
+    "domain": "topo.carino.systems",
+    "dir": "Topo",
+    "kicker": "ネットワーク・ウェブツールネットワーク・ウェブツール",
+    "headline": "abababababababababababababababababababababababababababababab",
+    "lede": "ああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああabcdefghij",
+    "facts": [
+     {
+      "l": "動作環境",
+      "v": "ブラウザ",
+      "s": "オフライン用デスクトップ版"
+     },
+     {
+      "l": "価格",
+      "v": "無料",
+      "s": "アカウント不要"
+     },
+     {
+      "l": "データ",
+      "v": "端末内に保存",
+      "s": "自前のサーバーも可"
+     },
+     {
+      "l": "ライセンス",
+      "v": "AGPL-3.0",
+      "s": "ファイル形式を公開"
+     }
+    ],
+    "features": [
+     {
+      "t": "描きながら点検",
+      "d": "IPやMACの重複、到達できないゲートウェイ、ループ、VLAN、PoE、Wi-Fi、ファイアウォールゾーンの問題を検出します。"
+     },
+     {
+      "t": "既存データを取り込み",
+      "d": "MikroTik、Cisco、pfSense、OPNsenseの設定、コントローラーの出力やスキャンを、確認してから取り込みます。"
+     },
+     {
+      "t": "印刷できるサイトレポート",
+      "d": "顧客向けの平易な1ページの概要と、インベントリと構成図を含む技術的な詳細を出力します。"
+     },
+     {
+      "t": "ラックと接続先表示",
+      "d": "ポートとパッチ表付きのラック立面図。各機器がどこに接続されているかも示します。"
+     },
+     {
+      "t": "応答確認とアラーム",
+      "d": "デスクトップアプリが指定機器の応答を確認し、障害の原因を特定してアラームを出します。"
+     },
+     {
+      "t": "自前のサーバー",
+      "d": "顧客と保守業者の間でサイトをエンドツーエンド暗号化で同期し、訪問内容も確認できます。"
+     }
+    ],
+    "audience": [
+     "クリニック、画像診断センター、オフィス、家庭のネットワークを記録する技術者",
+     "技術者ではなく、何が何につながっているかを伝えるだけでよいスタッフ",
+     "サイトレポート、ラベル、ネットワークファイルをほかの人に引き渡す方"
+    ],
+    "steps": [
+     {
+      "t": "機器を配置",
+      "d": "機器、サブネット、ケーブルを描くか、設定やスキャンを取り込みます。セットアップで自動作成もできます。"
+     },
+     {
+      "t": "所見を修正",
+      "d": "「所見」タブを確認し、1件ずつ修正するか、理由を付けて許容します。"
+     },
+     {
+      "t": "引き渡し",
+      "d": "サイトレポートとラベルを印刷するか、ほかの人も開ける.jsonバックアップを保存します。"
+     }
+    ],
+    "note": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   },
+   "problems": [
+    "kicker is 26 > 22",
+    "headline is 33.0 > 30",
+    "lede is 125.5 > 125",
+    "note is 112.2 > 112"
+   ]
+  },
+  {
+   "lang": "ja",
+   "content": {
+    "slug": "topo",
+    "name": "Topo",
+    "domain": "topo.carino.systems",
+    "dir": "Topo",
+    "kicker": "ネットワーク · Webツール",
+    "headline": "描くと自動で点検されるネットワーク。",
+    "lede": "描くか取り込んで作るネットワーク台帳です。機器、アドレス、機器間のケーブルを配置すると、Topoが作業中にネットワークを点検し、印刷できるサイトレポートにまとめます。",
+    "facts": [
+     {
+      "l": "ABCDEFGHIJKLMN",
+      "v": "値値値値値値値値",
+      "s": "説明説明説明説明説明説明説明a"
+     },
+     {
+      "l": "価格",
+      "v": "無料",
+      "s": "アカウント不要"
+     },
+     {
+      "l": "データ",
+      "v": "端末内に保存",
+      "s": "自前のサーバーも可"
+     },
+     {
+      "l": "ライセンス",
+      "v": "AGPL-3.0",
+      "s": "ファイル形式を公開"
+     }
+    ],
+    "features": [
+     {
+      "t": "描きながら点検",
+      "d": "IPやMACの重複、到達できないゲートウェイ、ループ、VLAN、PoE、Wi-Fi、ファイアウォールゾーンの問題を検出します。"
+     },
+     {
+      "t": "既存データを取り込み",
+      "d": "MikroTik、Cisco、pfSense、OPNsenseの設定、コントローラーの出力やスキャンを、確認してから取り込みます。"
+     },
+     {
+      "t": "印刷できるサイトレポート",
+      "d": "顧客向けの平易な1ページの概要と、インベントリと構成図を含む技術的な詳細を出力します。"
+     },
+     {
+      "t": "ラックと接続先表示",
+      "d": "ポートとパッチ表付きのラック立面図。各機器がどこに接続されているかも示します。"
+     },
+     {
+      "t": "応答確認とアラーム",
+      "d": "デスクトップアプリが指定機器の応答を確認し、障害の原因を特定してアラームを出します。"
+     },
+     {
+      "t": "自前のサーバー",
+      "d": "顧客と保守業者の間でサイトをエンドツーエンド暗号化で同期し、訪問内容も確認できます。"
+     }
+    ],
+    "audience": [
+     "クリニック、画像診断センター、オフィス、家庭のネットワークを記録する技術者",
+     "技術者ではなく、何が何につながっているかを伝えるだけでよいスタッフ",
+     "サイトレポート、ラベル、ネットワークファイルをほかの人に引き渡す方"
+    ],
+    "steps": [
+     {
+      "t": "機器を配置",
+      "d": "機器、サブネット、ケーブルを描くか、設定やスキャンを取り込みます。セットアップで自動作成もできます。"
+     },
+     {
+      "t": "所見を修正",
+      "d": "「所見」タブを確認し、1件ずつ修正するか、理由を付けて許容します。"
+     },
+     {
+      "t": "引き渡し",
+      "d": "サイトレポートとラベルを印刷するか、ほかの人も開ける.jsonバックアップを保存します。"
+     }
+    ],
+    "note": "AGPL-3.0。ブラウザで動作し、ブラウザ内に自動保存します。.jsonのバックアップを保管してください。サイトは最新のデスクトップ版をGitHubに問い合わせます。Windows、Mac、Linux用デスクトップ版はインターネットなしで動作します。"
+   },
+   "problems": [
+    "facts 1 v is 8 > 7",
+    "facts 1 s is 14.6 > 14"
+   ]
+  },
+  {
+   "lang": "ja",
+   "content": {
+    "slug": "topo",
+    "name": "Topo",
+    "domain": "topo.carino.systems",
+    "dir": "Topo",
+    "kicker": "ネットワーク · Webツール",
+    "headline": "描くと自動で点検されるネットワーク。",
+    "lede": "描くか取り込んで作るネットワーク台帳です。機器、アドレス、機器間のケーブルを配置すると、Topoが作業中にネットワークを点検し、印刷できるサイトレポートにまとめます。",
+    "facts": [
+     {
+      "l": "動作環境",
+      "v": "ブラウザ",
+      "s": "オフライン用デスクトップ版"
+     },
+     {
+      "l": "価格",
+      "v": "無料",
+      "s": "アカウント不要"
+     },
+     {
+      "l": "データ",
+      "v": "端末内に保存",
+      "s": "自前のサーバーも可"
+     },
+     {
+      "l": "ライセンス",
+      "v": "AGPL-3.0",
+      "s": "ファイル形式を公開"
+     }
+    ],
+    "features": [
+     {
+      "t": "描きながら点検",
+      "d": "IPやMACの重複、到達できないゲートウェイ、ループ、VLAN、PoE、Wi-Fi、ファイアウォールゾーンの問題を検出します。"
+     },
+     {
+      "t": "既存データを取り込み",
+      "d": "MikroTik、Cisco、pfSense、OPNsenseの設定、コントローラーの出力やスキャンを、確認してから取り込みます。"
+     },
+     {
+      "t": "印刷できるサイトレポート",
+      "d": "顧客向けの平易な1ページの概要と、インベントリと構成図を含む技術的な詳細を出力します。"
+     },
+     {
+      "t": "ラックと接続先表示",
+      "d": "ポートとパッチ表付きのラック立面図。各機器がどこに接続されているかも示します。"
+     },
+     {
+      "t": "応答確認とアラーム",
+      "d": "デスクトップアプリが指定機器の応答を確認し、障害の原因を特定してアラームを出します。"
+     },
+     {
+      "t": "自前のサーバー",
+      "d": "顧客と保守業者の間でサイトをエンドツーエンド暗号化で同期し、訪問内容も確認できます。"
+     }
+    ],
+    "audience": [
+     "ああああああああああああああああああああああああああああああああああああああああabcdefghijk",
+     "技術者ではなく、何が何につながっているかを伝えるだけでよいスタッフ",
+     "サイトレポート、ラベル、ネットワークファイルをほかの人に引き渡す方"
+    ],
+    "steps": [
+     {
+      "t": "機器を配置",
+      "d": "機器、サブネット、ケーブルを描くか、設定やスキャンを取り込みます。セットアップで自動作成もできます。"
+     },
+     {
+      "t": "所見を修正",
+      "d": "「所見」タブを確認し、1件ずつ修正するか、理由を付けて許容します。"
+     },
+     {
+      "t": "引き渡し",
+      "d": "サイトレポートとラベルを印刷するか、ほかの人も開ける.jsonバックアップを保存します。"
+     }
+    ],
+    "note": "AGPL-3.0。ブラウザで動作し、ブラウザ内に自動保存します。.jsonのバックアップを保管してください。サイトは最新のデスクトップ版をGitHubに問い合わせます。Windows、Mac、Linux用デスクトップ版はインターネットなしで動作します。"
+   },
+   "problems": []
+  }
+ ],
+ "widths": [
+  [
+   "ceおう。漢カcÁえÁいククррéう,Z字お漢",
+   18.5,
+   23
+  ],
+  [
+   "字い,え示表éクd1р示字bえcX示рeр字字表.Yク",
+   21.1,
+   27
+  ],
+  [
+   "ーコgfрえ示-e字gカ字あ.dgーñーY、cñ。カfПーーПーYрZ字3ク20。うbcX漢漢a2Y1ПéПaрcーgПX0クefー0漢-漢。表-い字。。Á,示3、表表漢03ea--.ー表2-うП éいZキñクあ Áおケff,fコおñ,1dd Xえ字é0ñY漢-、Áキ。ケg0",
+   101.1,
+   138
+  ],
+  [
+   "cрあfおカコおケa字ーZfう字1ーお示キZg",
+   18.9,
+   23
+  ],
+  [
+   "e3示あえおc示éÁgcケ02aカa2Á1ñケgП、キeお示Zク示aキaПお fーgーb示えク。dfおÁあY3éñー、ケ2。gあрр字えおあéえaП表いbい表bい。f2.bあクケ2f3カクおé3Xコ。表2éえX 字表e漢ク X漢1-Yいg1ー3お",
+   93.8,
+   123
+  ],
+  [
+   "キえ漢。,う字いП0,2Y",
+   10.3,
+   13
+  ],
+  [
+   "い10表dbカクccY漢ab 、あ、。おう表 ",
+   18.1,
+   23
+  ],
+  [
+   "gXé1コр.g1.、クgbえb2dg",
+   12.2,
+   19
+  ],
+  [
+   "あ。fコ字Zgあーキfコрカケñカ2おYdクXéaeコ-ケク。éいÁ0えおXcZ",
+   31.0,
+   40
+  ],
+  [
+   "2é漢.ケ クお字Zñ.eク1ñY えgñ表b Xクeケ,表ña字おあ",
+   25.6,
+   35
+  ],
+  [
+   "字gカ示示fd3e示い0う示漢ñー2d。 daé表、あ示お0.おgあ字aéいрc字クいー22カ3字éÁñdう、éfコdbfいégおé0字、12é漢キ",
+   56.5,
+   74
+  ],
+  [
+   "Z字1aいa表,Áクñ2.示字漢、YあZaお、示.2Á.aZefう0ケ ー , 0示Yコク い示Xрgñキク",
+   39.6,
+   54
+  ],
+  [
+   "e2。gい2eg-字рdbрXクキ",
+   11.6,
+   17
+  ],
+  [
+   "いрYñYカお示表表 お0おXc示Á1漢dおカр字表ñÁ.3ffe3écあケコc字aYYрケ1ec.、0g,-え字1рえ。cあー。Пう0ー3表カd。いdーえーク、XクÁク3eお、b漢X,コ1рおрXおおコ。キ,ーケ1。 ,Пaいgカ0YX漢XÁeコ。、fdgYキZbfceい示",
+   103.8,
+   138
+  ],
+  [
+   ",表Пbg表1おgÁ3-、,a3。a",
+   12.2,
+   18
+  ],
+  [
+   "ク,cgおXecコ表,-ррafXY0ñП、",
+   14.4,
+   22
+  ],
+  [
+   "う示bcñÁña漢う,eYf0 お漢ZcПコおえ、え0表X1",
+   21.9,
+   30
+  ],
+  [
+   "2Xえあコえカ dおÁÁ1ケキーc0。。-dう22コ1うYコ字éñZ字うbカう表.Zーケg漢-1表Á。、1あYカc示Z0ñ漢ee0,bZébП字2ケ示fecああП1。ケカ3Y-2いX字рÁ字XケいキcП bキYおc3.ñお3dYキa.-漢コg、、字Z漢ク、表13-Z",
+   99.2,
+   133
+  ],
+  [
+   "ñП、3,キ0cクZcう3X ,ー3漢Ác1cクbdég0f3d-コクb-カケ3fう示ñ-おあZ3Ád1 カお1Yрコ-ーいキ-Yéd字bZ漢aff、cXdあ字Zあ2YクえgいXcXいー表1カ-、 2bZПえ。aカー3de。eÁカf。字gрえカgрコÁрé0キ漢ñえ、",
+   96.2,
+   134
+  ],
+  [
+   "ecdПZおcカえキПg2.う示cр示b字1ñ。表え1漢1рf漢X3カーрgñーb2え dうd漢あ示g漢コ1いあうキ 2.いf,fおр、YПいカうー示Zdー310",
+   60.8,
+   81
+  ],
+  [
+   "Zえ、。Áeいコdр。X表.クお2bdうeaéПY1カgケ表、クケ,Xg-Á3eえ字うあ",
+   33.2,
+   44
+  ],
+  [
+   "Z示Ác表いe表キ2-gい字e表ñ0р-、 クX.,gП示,éカX2ZbクX1 ケaéケお,éあ,,П漢2コうПbéコ dXZあé,ーéーd",
+   49.3,
+   70
+  ],
+  [
+   "ñあdрあうfZ、р-ク漢a2字あa0ñ3П",
+   15.7,
+   22
+  ],
+  [
+   "0П",
+   1.1,
+   2
+  ],
+  [
+   "g表あえ字い3えрñいgXいコXПdZコ。-a、р。、Áえ。2い1gーキ。 bキbр",
+   32.6,
+   42
+  ],
+  [
+   "。ケ.う0お.示ñキр漢おcdYケケ3あY漢  0Á3bbXコc-示いÁー0e-Zeお0g示いーお、X1c0いñXр0eeコ字うbé1--eéーあñé漢う。23、",
+   59.0,
+   81
+  ],
+  [
+   "éケキク1,Xé示р示あ字Zf、おYрうg示 おc字ñーcい.,cカ.f示c.,。あ、2aクー dケ2-ーd 、ПdYéac,字-X 漢éaYケお、fdeキfП",
+   58.0,
+   80
+  ],
+  [
+   "漢表é.いカñカあY字ñe21カñéП漢2ПXーb示cケいYう漢カZ21字ñe.コdрキうdéいカあd,あえ漢。П示漢bé2字コП.ba12b表あZed0YY3表éカ示eg3Z1。カクd1字,éあ ケb-eカいZ3クXП-b0Zañ2dÁYñbcaé",
+   89.0,
+   125
+  ],
+  [
+   "いfおキケ。ППП",
+   7.2,
+   9
+  ],
+  [
+   ".お,р2Á3い.ññaa3ーé。表YП0、Z表3Áケ示éえ字gキ-Z-ññ",
+   26.3,
+   38
+  ],
+  [
+   "あYaéр えい。あーク.ga表30あagZカ3キコいa--.漢П 2Zあケ3いZ2. fрaクb いーb,d漢.рgg、dgえ。カ。うーZ,キñcいZ漢faÁ漢え0ええeрZ示え字Ácえf1ーé 表 Пf0",
+   75.7,
+   104
+  ],
+  [
+   "éあ字,c。Пケ字adрあcカキいX2d,р",
+   16.2,
+   22
+  ],
+  [
+   "Áefaキ。字",
+   5.2,
+   7
+  ],
+  [
+   "é2うカgキ。3うク2Zあケケク示いあおえY,ケカ、,。ПaZ03ケクあ字gコキカa.ケZ33い表ケキキ-ココーコおрキр1いbe0-コe漢ケПコ、cñ漢ケc-カ3Y漢-agdé0рПおう,ケ3-ケコク、、dキa.0いカ3ñ漢漢Áñgfb.1表",
+   95.0,
+   122
+  ],
+  [
+   "XÁいÁñ, 示eー3キXYcえÁgい。debaX。漢Yキ.コ3g3cÁキあ",
+   26.8,
+   38
+  ],
+  [
+   "。ク3あカcえdXえ表eお21ZПр。.béーñXコdYП,漢",
+   22.4,
+   31
+  ],
+  [
+   "0dÁ-0コ。 Xbdあ字示い-2キおお。、bあd,、カfコÁcおÁ、漢dd、Áaeケケ1cカ1漢ー-。bあZé2Yケあae漢字、 0え2",
+   52.4,
+   69
+  ],
+  [
+   "おクコП0 X字ケコおうクお- キZbYр字р .рX..ク漢ケコ3-2漢ううえ2えケñ字あケおПカー-añéキ。。ZキñПÁ1えfクeコdあeé3éコП漢ー0、あおf13う--えー,おあ キñ、示gbお3示ケfZaーケ,漢カお、ñ示b.fえう0П0。bケX示Пコ",
+   102.3,
+   132
+  ],
+  [
+   "-dキñカYfcコケf漢コお,,X。え0字ケYケキaえケ X-ー aえケクcaYコおキYdおー字あ1,ーП表fb-рZーー、рY表-ñ表2おррーお11,.漢",
+   60.1,
+   79
+  ],
+  [
+   "表おgキ表fカ2Á 漢キ表aう-éカー表aéf-ケ。3-字é示えケéケえрdaカ1eXケカーキXПcр3ケキbÁ1カ.表e 2ñZ",
+   48.8,
+   65
+  ],
+  [
+   ",,.示ñ漢ク",
+   5.2,
+   7
+  ],
+  [
+   "、c-、ケX.表0ク-cрあaコ01カd示р.-。.X字。2é,,рキ示ÁéカdクbーgうYП。c0bう1コa0い漢ク漢0Zえ-え漢ÁえZカ03a-,いうé。コ漢おñéいñ あお、YégZYf fd,Xいうgaクb-3表いПр-あcdПfafーカあbdg漢g ーé",
+   95.5,
+   132
+  ],
+  [
+   "ケ2表.キケえクカう2 え示aрe表2おbÁaクケあ1。b字字あケПク2 3é0ー表ÁX示b漢えクbY-fe,e2カ、dクÁZい、b2あÁ,2e2漢コр。c0。,ケeキい、d字漢Y312,Xコ-ー うП.aÁÁП表Пカ漢1XキféÁコ表3-éППП字漢。い字eお字d01うケa",
+   103.4,
+   138
+  ],
+  [
+   "表2gY1Пñ aう é2お2ee3YbY-g 2キコZdZカ01ñ示お,、ñ.-示c.213表1-示。c-ー.カZケあ2 表Yр3。字Z,キう0Zコ示dカカあおおコ0dカYYクe字ケfa表Пa、-0eケñうX",
+   74.9,
+   105
+  ],
+  [
+   "Yコいーケ.ケd1い2b3クd,コ 示b示ÁうПあgb漢2Y0ク2漢う0キコキ2XカfおあZc3ーうeおПーXー1漢カカПクおggaケク3カ。示Пdク。ケ.éYXc1 dえПコП うY表dうрうZe、éeいう-2おcあ1あ表bfY。gfПカコ",
+   91.8,
+   121
+  ],
+  [
+   "3,ク3gf-XおрbbY。1fc2い3クク0いえ-cfケえ示-漢gキ,0éf コカрaYc3ñéケÁ1字ñÁーあÁéあd示céññ、2。X。Пコ30ーXaÁケ、示いカ字ZÁ,ケ1い漢字ed1ñおрクXcコПga うあク,.eé.示いキおbーZé、П字a漢,ZケXお2クррあ",
+   100.2,
+   138
+  ],
+  [
+   "あお示0",
+   3.5,
+   4
+  ],
+  [
+   "é.キПク0カ字おрー3g字.ク.えXa-c。字Áう",
+   19.7,
+   26
+  ],
+  [
+   "gaク示2いeр0, お3字П.рクdカg示 ーÁ,3,お0a。XあXeえY X、a.éーコ-bрafÁケcう 漢",
+   39.9,
+   57
+  ],
+  [
+   "おррいПうえコク。クコ22X,c示0f ,3キY字g。П-Zコñ0キあいfñXX漢.。2字字。рfあカおb-示eいう.ケえa字0Z0示え表えÁ表aa,うーケZe0é.-キい3ñ。3カ",
+   70.0,
+   92
+  ],
+  [
+   "いZg-ケ",
+   3.7,
+   5
+  ],
+  [
+   "Zcbうー示キコえ3gーコÁ3dfcdXYрYgfe-2c。1。0-32ñY2Zう.おXZaーお表2é,カカケ漢、,Z100あ示3クキ漢おрZ.Yрキ。X3ク.-表ケお字3お03be表あ。表f示ー-カク,う.クうрñー示c",
+   82.2,
+   111
+  ],
+  [
+   "字うク。ПññクXéコd字ñр2Z.Y.a字漢字XZр1ケ.表f-表Yñ,Z ー。Y示えうf Y,,示Yカa2ñ字示コÁ2bZXいええ3Á。g表漢fえggおあПg1。e-3рd,漢-表、X、Á。示ケbケñ2カ1うПキfおケケÁ,,示ケ漢いcコケ",
+   91.0,
+   122
+  ],
+  [
+   "字X.Z表ZП 。ー字漢gいコÁ3ク-漢漢Á1ーカケ-2ÁрあキeカZcキ 0éÁ3表 cПÁカ3ー.32ク.ecコgñ表2コ-えおcあクcd,b1。Xñ字- eえ3。カgう33ÁÁコ0、クbПコbeあea33示-ケあカé0 dY字é、,-2e.b字Zc-",
+   91.5,
+   128
+  ],
+  [
+   "、bZbñ3dうПbb、あ3コ示漢2X,コ1-f.ZX表2Zfe3X、1bé クПéーカお.fキdfえрПcéfーZ示3表Yえおキ,3.3クえ表edコ,表いé.漢0.ーケえ-0キ",
+   63.8,
+   89
+  ],
+  [
+   "Y.コクZクéñaカ漢0X字ーコZ、コaÁい表。Yeいあ0お表ñ漢aい12Z.Á。e。0deé字.カ ñf漢Пカ、рр、f0X、クПカ、カいXb",
+   54.5,
+   72
+  ],
+  [
+   "cYお3 あ。0あÁbク .キカキ。-ケgр0、1,3ZП2ケ字ケрカ-え字 あク字abdカ示キケコ。い,fZ0。eカ.-コお、П01cf示表、р表1。dYー-いおコ、",
+   65.1,
+   84
+  ],
+  [
+   "éいрカお,р0Z示コ表eコcр示キad aクあいおcрコde おうbрおрégg1Á漢 eXーñー示カ コПお",
+   41.6,
+   56
+  ],
+  [
+   "。gÁーーうYえYé.カYク字Y,р。漢рキ示fр2gお。表コ。コキg 。おー いab3,。ÁgcいークaрーZП、Áえ.рПえрÁえd漢0。-ケあケえ3ク。,.d。-0Z -え",
+   67.9,
+   89
+  ],
+  [
+   "示え示Yaケ字béー ク2うえéカf-éПカaП.-d。いП-0いあケ0Á-漢,漢ーП字éコク示、おd2.ñーПeいf字Yいキ、22ccdコ表表ee-表ZfあZコdいég2c、éうf.、コ.。f3字いYgうdXdうП漢fр漢ー.クうカ。Yク-示キうb示、うキñ。рX",
+   101.5,
+   133
+  ],
+  [
+   "-キ0うYX2。3gрe示Áb1П。,表ZZ 字bY",
+   17.4,
+   26
+  ],
+  [
+   "dZうおg01示fÁおé、fП0XいZコ2おb2い ーX示あお d0Z示eいe2Z-おえa1YПコい。コケ0Пabbé表 Z表Y1クП字cーéÁ",
+   51.8,
+   72
+  ],
+  [
+   "03Á0いaéÁ ,漢0キYПП漢1Xéb示いいキクdZ,カい1表eうーfうク2égーПおП、ñc3р.Áрコ字あgeeñZX漢éい、あ1,おbeえカYр",
+   55.4,
+   77
+  ],
+  [
+   "コÁコ 0キeZ1c.ñいケうñ、、ñY",
+   14.6,
+   20
+  ],
+  [
+   "あ-2表キ表dÁa表dコ1カええ é",
+   14.0,
+   18
+  ],
+  [
+   "ケ1рñfキおр。gカ字漢рおコ字fいケ字П表é、2рc表字ケコ,110ñdXрПbрéコキ1b0、fe1クbdキーZ字Z.Ábえ23Áコ示キ漢1カーрーe示字え字0р1。.、。рg,рえa、YZおgえ-gfb示",
+   79.0,
+   106
+  ],
+  [
+   "1ñうП字キケaрカう。う,あ。示クf示0クおa字fい、、示ケ示e。え1-Yé1XÁ Y示Áおああ0eう示カXfZf1カケキえb3ーククgg c30ñg3コう ケ漢ケр3ddあdZあ1c コg,えお-",
+   76.6,
+   100
+  ],
+  [
+   "。あキ字キケZé0示示Zañ,eケñ字 cーe0。ク2。うПコ3字1р1",
+   27.4,
+   36
+  ],
+  [
+   "おうキ3示示、dえg1漢0 ,字ПいZgーー、、d 2cgb3рcрあbX示示ñ うП-3おe1ク1キb2示b表,ÁaYYcケgXキ字",
+   48.6,
+   67
+  ],
+  [
+   "a表あe表Xae字ñ表キéaéр示字Xaい、.éaрП,漢漢ーefーÁé0П.Xbうえ漢示コ。漢ー,え2、、示ク示おрケ表、-0う-うé1Áい、dクいーキñうクXコ 1рカ,。い。カfcbコカY示Z、ñいあXрえキ0Пク字コfZea",
+   90.4,
+   116
+  ],
+  [
+   "うコ うÁ、カc,0eキe あおおカ え.。Пク1字рéYカ,示,П 字えñ、23ケ示Xññd-うaケ字Yうñ。gñefい Áー0漢コケ3字。c.ñ、2XbうПX,キ漢éYÁ1えZ漢bキ",
+   69.2,
+   93
+  ],
+  [
+   "dñX示ー0表cfYーe、X漢えcコÁ3Á-dПいП.ZうXえ1é漢2X23キ表あ1字Áーce。d,2表1、eр-いいgf",
+   43.5,
+   61
+  ],
+  [
+   "Xfe.éコ表-écbXクaf.ñあク0うfe-XdYр表Áあ表表字Yññ字c カñおñППXрYÁーdー- ,えc3表р、éр3ーfおa表",
+   48.4,
+   70
+  ],
+  [
+   "0Á。ПÁdおéÁー字XY-ケ-Yうc1、あZ 。漢Á漢ケケ字f2キ2aク--3Á3gXコ。",
+   33.4,
+   46
+  ],
+  [
+   "クう漢示あY3、рd表クうZd。ーコf,ケf示",
+   18.9,
+   23
+  ],
+  [
+   "ñコ01рf。。ÁcYddYあ示字.c1gf-。う 表 1dカククー漢-おYクZ-ケd キクコ字カ.рZa1 クカé0キ3é2é1おgカ2 ZÁ示",
+   52.8,
+   73
+  ],
+  [
+   "。コあd0YあÁ2ПうYfgfあa漢、ーケZ表éカ ",
+   19.7,
+   26
+  ],
+  [
+   "ñ3dÁПc、3漢表gП 3。cZaケgおコaПえZXÁYカケ表ПZf0えXр示おZXケー2gcÁf、 Y1あb0р3コñaÁ,ZうえーZあfえキgい漢a漢うXZー3 Y1カe表3。いabう表あ1eうÁ1.ーñПg表.キあñПコge.え字d漢う字うい éクП рbécカ",
+   97.7,
+   135
+  ],
+  [
+   "う 3.ク示クキ ÁZeあ gZcえク字、cキggYñeeえaéXZZb。ПeZコéケ3рfキ キうえcfあd-3X。字いーdコいf.dcあ、aコ2ÁおdП1ñい字Áお-ええc.2あñキe",
+   68.4,
+   94
+  ],
+  [
+   "キbケПキ2コ、ケée-р,b ñfケケうコ .漢3表キ えebcрえ漢eb漢g1字Zケ,Áお0示クコえケ示うクケえクÁZ.1。Z",
+   50.1,
+   65
+  ],
+  [
+   "0。Y。X漢-.Пうрえク。 キррfñ1fba示cおd,XあY字う 。",
+   26.1,
+   36
+  ],
+  [
+   "ZーñキПéYg1,3漢お示1éfあいgクーココ漢YПZ示ケ.表示YおY.2表ПП漢ñ1d漢XおあいZb0f113ñい3aク字ク漢рgр -gY表コfcキded1コ0bうf dう。字gうbいb漢ñ. YあYうお示漢えeい.。Zコあ表bZéZeecZ",
+   90.7,
+   124
+  ],
+  [
+   "fあ,ー2カffÁ,お漢コ 表。ー表。1。Xf,Á.漢éП3ーう3う0あうえコ.р-fいÁeeえコcあ,う-ZÁeい示カ漢b .ー0キえう fカおdba、示dc1cケーd-あgい1ええコクコÁg漢ZおZZZgñ,。Yえ",
+   82.5,
+   109
+  ],
+  [
+   "、コñクПい示ÁコП 3字3XYПーрПX-ク、あコ示0ПYうdП2fえYdカZあd1おコ字うg.YeÁcいカXクcXZcカeПZY。-- fXрク漢,あ.。",
+   57.0,
+   79
+  ],
+  [
+   "рéñрñeaクキ-e 3.рー字1.1f。字3bП表字あa р",
+   21.7,
+   32
+  ],
+  [
+   "df漢3う漢、рキーgX.2キрeケあう漢あ 3XおうfコZ2Пgい1Z示。f-カクコX.ケ漢字-い示あ ñ表 -f表クうПうa e。ZeおbÁрZñ03ーf、ー-0Z。表1うf字。-dうÁ0ー、表Xbb",
+   76.8,
+   102
+  ],
+  [
+   "éb漢bケfおa示ñおいÁいfケbキYーキコ示字ケコd.eñいabYgbーX223-cお漢П、рキーおñ表gい示ケ2ええd0あ.ーПYうコク字ケ",
+   56.2,
+   72
+  ],
+  [
+   "コあ漢クー3表Á示字3字示ケ-X.рえク0あÁ0示、キПa0 bコcgeXÁいa.béあYコñ表示X表ÁうgえコПZП,fП。cキ,d2cキga示1gう字字う。3YZ、あ2fあ0ク,示ーえ2示3ПÁおg 、、,い漢.クa р0示。 うカーあeコ。示あe、р、いр",
+   100.4,
+   131
+  ],
+  [
+   "ññYカカg1aケあñ、漢ÁZえあえ2a示gb字ñキ。рコ示え字fZケр漢ZカрカÁケXケ1Á字示、bお,-お、 gdい。0あココdク añ3いéрいZПf漢字キコñ0-f。字ーéZ.ПÁр字X.コ,d2字bd2字キ示bg,eえうfX",
+   87.8,
+   117
+  ],
+  [
+   "éえрbf1,カあZケaa-カえ3XcおケZdいコcクク、c表Y-。おZクえYいÁр1ZZ漢。gい12えgÁコПいfえbÁあケрр0漢Zコえ",
+   52.5,
+   70
+  ],
+  [
+   ".。Y-éca示gÁП-表。ñおYー-。Пр,c。f,漢う XキП3,р",
+   24.8,
+   36
+  ],
+  [
+   "表-表う漢éñ-あい",
+   8.2,
+   10
+  ],
+  [
+   "ク。Z-ケーecfケ、、示ケえ0П字、字コc-c.ケえ漢カÁ,キおXe 示ñケee Zрえカña añ,р.、",
+   41.5,
+   55
+  ],
+  [
+   "ZbXケ、えXfコр示.0ñeeedc字うう-bПえ--П.X2、コП示クYñいe字ñ示a漢う示ーXYキ-Пカb表コgdcbaクうYñ、Áカ,.YコX0geカf3gおあ漢字おいクXケa1ケおうр-ケ3-",
+   74.5,
+   101
+  ],
+  [
+   "、えddeえあ漢、ケdcクgZえケコe漢カYb.рコ- aZあキ字0字,ケñお.字Xえ示",
+   34.5,
+   44
+  ],
+  [
+   "Xキおр字カñコрカカgカfう-漢П--03ecñéコおケ表えñYd。b2表ーééえカ1キク、e字рZcaコрXП0えf,éおр-.féррXコb1表cえお-。f。",
+   60.0,
+   82
+  ],
+  [
+   "ba字カキeYク-キb b1ケ3Пえ コえY漢うÁい3あb、fおえéр表dY-、コ、字a-示éク0クgケーП3",
+   42.0,
+   55
+  ],
+  [
+   "コ2示。33字いXZクうカfcd1gdñ-é漢р3うecрñカdコおコ.い0,。fYb2。gee2えケ表う1,Пク示рñ字クいYbd1ク表う,う字表0 a0Yク。ケうい表クおbрdク0ケおクえbdX示キう、é表.Zクр1,漢cコあああfbいрÁa0-a32",
+   96.0,
+   128
+  ],
+  [
+   "表2cいあ-表字aコ字あ0bg表Y示あ1р漢いクケb. aうd c1р0ñ30é表,ーcお23ケf3おコ0gb1あえgéc,うg1cクケe示お、クaр。表Xカカñ、示コえYーケ、1d",
+   69.0,
+   91
+  ],
+  [
+   "えfあeあcうé表ррえ-Z",
+   10.4,
+   14
+  ],
+  [
+   "ñÁクえZbgg.ケg表р漢ーéクc示р,字é表ÁYケ.Áb3éÁクいXお",
+   26.7,
+   37
+  ],
+  [
+   "。う3コケf  YñZ2 -カ カい3いカー表あ0おÁ1示Yb-f示漢eクYd。クZ字éñキコcрf漢いうZ02é1р1Пñ示い表ー21えbい字クg表ーé-ケ表、ーー eX-、.a3gYé",
+   70.2,
+   94
+  ],
+  [
+   "あえうコ字g,、0えe32d2キfカXX表。ク字cいいキ-。d0-い表えcコÁうえい, ククケc0字bケ,f.コñ漢X3Xр.-dーいZñあ表Á2П Z0YY。-éП 0ケ,うb字ク2eñえÁ字é字b.いキ.a 漢ーX2П2あÁñコ2рケう",
+   89.0,
+   120
+  ],
+  [
+   "、р-Xえク3.あケ3ううр、3 a。ébdaÁd字1X。gcおクキ.2表 eーПdZいeあキcb。お-dいカZX、da",
+   43.8,
+   60
+  ],
+  [
+   "う3字カ2-Áe、d.あ字う。éП。漢ZおÁ0え-dcñaキр2キコ漢П字漢コрえあÁキПX-、",
+   36.8,
+   48
+  ],
+  [
+   "-fgbケÁいあお1X示1ñク,cコ-fgg-g23いgрコあ漢.",
+   23.1,
+   33
+  ],
+  [
+   "えカbう,edキク0eaПうコ,g、2d2えあおé.c表Z.ク表えbキーケ1dケえあおZ,b2d表d0Á、bb,3ケéケ2おケお3、示あ漢ñー,えf1うbПeñ。c いÁ表カé",
+   66.4,
+   88
+  ],
+  [
+   "e漢2ddい字Y漢  cYc。e.П3ケc0,キカX,",
+   18.4,
+   27
+  ],
+  [
+   "おいコ",
+   3,
+   3
+  ],
+  [
+   "うbえ えрキXdYaえういZクX字..コcケういÁ。表-0Ágえ漢Z,カえカ1クca 3Xeb0おえ2表d0Y3П示クえうñ字コ-字字うdfbZケ3、カ,gキрcコー示bcケケécキé30р3f字ñрñg。示.1ñ。0211え g漢ケあクい-ddéいcーÁ,.ケケb",
+   99.4,
+   134
+  ],
+  [
+   "П,Z示0表-コケ 示漢a3カYg表éクキр ーрb字a1ccケYñ 0キ表1eうXあ。字キ,キ-р1ケえcgg漢é表.キ。示おñ2ПケZdÁ、。いccÁÁdお gfおクaXうあeY。クП -漢あñコクdコbキ-g示рYñい.bрいПあéういZc11コ13aコカadい,",
+   99.5,
+   135
+  ],
+  [
+   "cYX。コ コ-コー",
+   7.8,
+   10
+  ],
+  [
+   "gfé。Пe字お3示Yé",
+   8.4,
+   12
+  ],
+  [
+   "ÁÁZр.a漢ケ う-d2漢gYXfbZ0bク,b,dケ.2Z.字Z3П。クおZ示ñ、ク.,,cえー、示。gコfcdあÁ3Y.bY漢あe1示aaカケ",
+   52.0,
+   74
+  ],
+  [
+   "いX表カaキПク、、い表コえ漢うクП2éカX1キéeカキえXあいあーéケいé Yñ示рc字ーdр,ZYう示 あñ示Z、、gおgр31ケ、2bあ.ーdコカ-えカ3カい a字あb-えキ字geПあdお。、ーf-。、お漢0、é0おおX字Y,рあXgあdcр",
+   97.5,
+   124
+  ],
+  [
+   "d2ñeいXdрー示ーg0漢ク表、あéあ2うZgdXae。3f表.1.ーえ示 ZÁ2adfXいÁク3b0d、,XYПキ,eう3コb",
+   45.6,
+   65
+  ],
+  [
+   "え表クXキケ示キ.,。3コXeククうfég,Ybfaえ示漢30示. お。示cdéb示02ñいÁX漢Y、decf0クd、ПZ2d示ñ--bコdう,b,うコ 漢いい13Áー字b漢。a2おрdÁあa2c2ケい",
+   74.0,
+   101
+  ],
+  [
+   "cあー30キあbケ、ÁéY示ケー2いケÁ2Yg3Yコ、р表おXd示dñZ2Z3Y-キ1示。Yカgう 漢コÁY0示ケf3ク g。キÁ示表,fYえ3えd漢f",
+   56.6,
+   76
+  ],
+  [
+   "aク",
+   1.6,
+   2
+  ],
+  [
+   "gケ. d-いX,b3漢.fñXa示コ ー表.a2字示ク、 。えéaコYーéカÁc2いñf.えd.コうZ0ñカ表,d。。ケ3キÁ2漢fコ表おあe表gd1キПféY,クえ",
+   62.0,
+   84
+  ],
+  [
+   "おéXé-ケñÁdg。クYカ1あXbえいキ-g,gクカ,うéeПbコ,Á漢示コY示あケcYg表2,a キZ2gえク.eg示ー2示えコg。cカ3コ示コYñカうケあう。2え1,Yéあコ .1b",
+   70.6,
+   94
+  ],
+  [
+   "g示XあカXcрコおカрおcあ3あ。р3Z、お1",
+   18.6,
+   24
+  ],
+  [
+   "g示éクрキec1。キキПいX字X字cえñYррñ.g表い,キeあÁd字3 a0dあ漢お字é表a。g。字あbあう.いП-",
+   45.1,
+   60
+  ],
+  [
+   "。字eZ コé漢XおいgケY0漢р2,e,漢ク1示X-、カYbキカ2キX-カXえaZケコお字え",
+   36.2,
+   47
+  ],
+  [
+   "fクカ、 fえa、рいカキaÁ表.コXうあ。漢fñd,faY漢ーbcケggП,a-0。、ÁYgケПYр2bña字ddñ字ПÁр、éあ,ñbカカ a cg、é 0ク漢YカカカケうZ漢1。、い。ーa表bケ、",
+   74.9,
+   101
+  ],
+  [
+   "漢0Пカéрー3ク.Yう",
+   8.8,
+   12
+  ],
+  [
+   "漢示f.",
+   3.1,
+   4
+  ],
+  [
+   "Y2ñク3eXgケあ表表3お表dX。ñ",
+   14.1,
+   19
+  ],
+  [
+   "表おa,edカÁ1字c 2ZÁñéр漢いコ字éZf-ñ,コ表П",
+   21.6,
+   31
+  ],
+  [
+   "、-fいZケあ字あキ表、えクgコé、漢おрークX字2、,漢コ П コ、おПÁク2,ÁえうおcえいいПーa2рあZいいコрコY示f,",
+   52.9,
+   65
+  ],
+  [
+   "え.Y.bbПーfコいbadおb.あbうえ。,表示.Ye33字1Xーñカケ示c示da2Yおいe漢-ñ,e-р字1字d漢クÁ 漢c,う示コñc、ーキdÁー示cキX1dрПYf表c示1あえケ表キ、П。,示рfaрdあ、YПY2 cXfé0コ 1dñ,20e。いあ1ケ。う",
+   97.0,
+   133
+  ],
+  [
+   "字g表漢キあПdあeéfい3Á ,,ПÁП.ケいZコ、キ漢ケケ-30ñZ é2、0aÁキb2表う",
+   35.0,
+   48
+  ],
+  [
+   "é",
+   0.6,
+   1
+  ],
+  [
+   "キП-Zあ2。-П示X.edケggdaケケbえaコg2X漢い示.2рe。,お漢-cП字えПcお1",
+   34.5,
+   48
+  ],
+  [
+   "ケ,。おYおр。.caおcñрおd字faf-af表eうキうえーПあク、Á,、漢1.3ケあキ0",
+   35.2,
+   46
+  ],
+  [
+   "..1ク字р.Zgñ表р-字X",
+   10.1,
+   15
+  ],
+  [
+   "0f-ПうキクX.Xあ,dр-漢XあY、Zあdキうえdр0ー示えñ 字ecÁケg。コカZ漢egdケ表bé-ñ漢漢え-あーÁYク示",
+   48.2,
+   64
+  ],
+  [
+   "キñククえカ.ñコaрb。daカéÁい1c2 ПYÁおコ",
+   20.4,
+   28
+  ],
+  [
+   "あー-2,gい字Z2。キうñクb漢クお,.Z,い カ ,ПbÁaéñ2字Yえ - ",
+   29.3,
+   41
+  ],
+  [
+   "キXXñおえ0bあえX3字aケfいY0漢10ー, X21a1a-рП-d.漢示 ーお漢-字П.カうコ fde漢い,Zfcえうカ0おПえcbc、3-おÁおコd,キ字示рコ21g表1 cあ",
+   66.8,
+   92
+  ],
+  [
+   "うケdП字Zあーрg11あ、-キY0da表。Yい33dケ示02bfПケ示0ーキe漢Yー30おeeコÁdcZ,bÁクい字ー字3漢おうカーр字ケーY.漢2a-Y0。-Xキ字р字aaキおおう2えñéキb.、う。ーー表",
+   80.7,
+   105
+  ],
+  [
+   "、,",
+   1.6,
+   2
+  ],
+  [
+   "ñ漢あggキég ,é-2dケ31-コaПb示カe 3う0示0、お,、2ñbZ",
+   26.9,
+   39
+  ],
+  [
+   "3ÁZa表、おYÁéZ00示Пクキ表あ1ñdう、X。éadいa、あ1bñうあ字ПうeПXdéあé,ク,Xあdえ漢おПクおいZ.ー,クcい.ébYe.gY edケZ漢あ表Xe1aあ字クう,あ、.fコ表。おb表ZY3おカa,.おキ示あ0-eケあX",
+   90.4,
+   121
+  ],
+  [
+   "Yコ-表いe,字示,表コПカ。",
+   12.3,
+   15
+  ],
+  [
+   "d漢рいコケ表1キñZПaーーZ.ÁキX eñ漢g。fcÁYキ3c, 字表2Áああeクキрg,あb.ーZ0aП、.。aお表カクXカc字1おY12XПñキ表クえクえ0えbカ.é-.おキZ-表カ3р。1う2b23",
+   76.5,
+   104
+  ],
+  [
+   "クÁZñい漢ññbÁ示Xいケおク0ケ。3クZコe0",
+   19.2,
+   25
+  ],
+  [
+   "あ2いあec00 示Пケ-bあ。dñ2えg.あお0ーZ表カ、.ク2-a-キキe示ーXaキe。おXdрППрd11示eお3ーカケ示あПええaあcいПeカおあgう2表fク1gaa.示カ漢éf表カえクр、、3漢うキお3e3П3",
+   83.9,
+   110
+  ],
+  [
+   "表Yあgñgえ。表Á、ク、,bあéキf示いXП。コрbコキ示カ。,fefe-gいク2ñケ示ПYXéfクПbe、示-示ZおYñケい漢-表示Yおクーう2XえYfÁрあcñfÁ,aZー0Z3カ-表漢カクー.キ,えZ2Yク",
+   80.9,
+   107
+  ],
+  [
+   ",bПXおカéキコfお.表e表dП示.béうコcえキПケ3b字カ2Пコ字03Á。おーいa表fZaeПdeカ-うadク漢字éーえПえ0X3示Z示 カうY-表.2ク ケ表a.コー0示-0Z10表c0表gいc",
+   75.4,
+   101
+  ],
+  [
+   " ケ2う表示р",
+   5.7,
+   7
+  ],
+  [
+   "表Á表0クカ2ク,Y示Á。",
+   10.3,
+   13
+  ],
+  [
+   "クe0.クП1クПおケカ漢Áあカケ表3示、a漢X表Прあ2ケcaい示示.おク,1Yい、é3e1,aa",
+   38.3,
+   50
+  ],
+  [
+   "キあXお字うカ eÁー ñX。字,cコad示字キ漢あケ漢ケcおeZÁ0えキえ。 Zケえр漢ZY、漢ñdñ2キñカgdП字 表ñ漢コ1Xc。рクñ,え、ПX2字あ、Yeクカーgрñgg1、",
+   71.4,
+   93
+  ],
+  [
+   "漢eX漢aい字.eク  édえ.c,ñ00.カいカ.bうéおрbc3,ПキY1d。,р0caク漢32-0おカあeZñケd,13cПえ.3рいeXクあ a漢うbキПZキ示0漢示示おクケあ.ク、рПXae.Z,Z.いいñПいあПñY1éaaÁーコーい2ー3féccX表漢キ",
+   95.8,
+   134
+  ],
+  [
+   "カ表ПgbdXえー1ñキaあYé表3рYいdfいZおいeー20р、、うク示.",
+   28.6,
+   38
+  ],
+  [
+   ",a字.お,Yñ3 キえコda0い,えケYb漢 示キÁ3表éえdd.おXYおc-クYaZaéケ.あキñ2字0。f漢クZ表ケcÁ字う表-表c字a キПキ いお、コ漢П示コ ПZaいf表キéカいーeおf3YいП示",
+   78.8,
+   104
+  ],
+  [
+   "bえéおカえ--Á01ケbgd。р,b漢fe表表キケZd、表ケ漢a bП表eZXういうbb3カППおéé.eé2gП。うdあfクお。。aク3ñ示え表う漢表aク22ZeZdZ,,éえカ,あ,うーおキ aÁ,р1-eéいえÁÁ、",
+   82.3,
+   112
+  ],
+  [
+   "キ。 漢é示c0ケえク2a字-字表fういfZ2あ0ーケう3a3ー2ク-カあeр漢1eZ.éX表Z0,Z -gコ,えいキZ示ク1Yう2ПえX3dいZーf0.aП.X漢おえf1おc",
+   64.6,
+   88
+  ],
+  [
+   "3П,漢キお示コ。カえーY示字字baうコ2ケY,gÁ、ñYえXキ、 ク,0カ,ーお表f漢示示ーケ1ーd字字コ3お-a-01おa",
+   50.4,
+   63
+  ],
+  [
+   "ñ2g。a漢、。うéae示漢2ーXあカお.Y.。コい。f3XZÁXコキПcg2、漢00ケう、ñ2.。字1う0 。カр0a",
+   45.1,
+   60
+  ],
+  [
+   "、2f1Xカb3Zカ.fрおр23YÁ bXféf-表П0é示漢рbカdYケ.é Zクg字ñdfñéケY字コ3えcあf表字,示ñéX eコdコ示",
+   49.5,
+   72
+  ],
+  [
+   "ーおう3えういカお3、2うZ。aーdカbc1おおコП",
+   21.5,
+   26
+  ],
+  [
+   "お3-Xé.あ,р示う字、рa3ケいdfい3bY表fー  ,、cケうう字カYクП表ー -1えñ3Пコd、.漢。表ñ-éрр0.えあрé0gfé2eコ示ケé-漢、 égカc-あÁÁカ字漢あ.ケПé",
+   71.4,
+   97
+  ],
+  [
+   "ケ字.漢0うa3eう。bbedñ字Zeク Y1, えрП表カX0コ表、aキY漢示ク字Пキおdコ0g",
+   36.9,
+   49
+  ],
+  [
+   "示あー,3漢あうお字cd。 cZYgおキ漢é2 р gあПYgé。ñ漢XП2キXい",
+   30.2,
+   41
+  ],
+  [
+   "X表示Пカ2db0ñaクZÁ.キケ-2漢Zカcおeケ1.р示、dYgb示ZYカ",
+   27.8,
+   39
+  ],
+  [
+   "eおdうd、gZ漢キ3ケえ漢キ.ーñあgY。あえ ーcé2.クえー2字示YYケえр1クうd3fお-、ÁZcクいéコ,キういあÁg表.う表コ-d1 漢d示2、漢Á3,3表YП示fカえ示gc。い2 Ád23Á字示gñおñキПdあ。éр表お2",
+   90.1,
+   118
+  ],
+  [
+   "ーケcbいcП漢キ рカ0рd-éeñd、Yff。30cケéZПñコdcdえキgрえYdaÁf0éクÁク",
+   35.4,
+   52
+  ],
+  [
+   "Пえキ示-字。。、a1Yカ。cd い字 eñ。23うñケ。、b2キd3f0ー.ZY0字1dYえ-あ表。é漢うe漢え表рa2рうあカクП示漢Yコーい1рキПÁーf3éコ字-éえ,a.表字1え, Á、示コ漢dクрキ-いXñクZうZg。ZXう",
+   90.1,
+   118
+  ],
+  [
+   "2あñー字示X.a3えXいg,eéコ. 表-キZ漢П。ПéaXX。、あéZe漢おクY р、ZП,い表f字。-ñケ2cあaf示ad字3рあカXd21g カр示漢おbー Ágー表いg 02あYY-2g,Z。П2Áb、 .Xf示カーПñ1-fーキあ",
+   86.8,
+   121
+  ],
+  [
+   "Y.gПb表aキ漢あbY字bえ2字",
+   12.5,
+   17
+  ],
+  [
+   ".р。e,fカ-0字b字éいXÁdX0ケe",
+   14.2,
+   21
+  ],
+  [
+   "é。e2.字, Xうい-おあZ0ク0表,えクee表0.1えÁ.表うéえXÁf、クうZケクYП表キキお字ñgZ.コXケg漢Xbaf12えñ-eрうcdÁク-ク3あ1え表1示2表g2c漢éうeXクあい eрca1П示e-dПcbコр.。dケ2aあえZ",
+   89.2,
+   123
+  ],
+  [
+   "い3Z-Á-ケあ. 3え,Пうéいククク,コケПいfc 表表02-,ñZe漢fd1字--3éク0-漢おコク3いYあいñーえケY-bカ",
+   48.9,
+   66
+  ],
+  [
+   "",
+   0,
+   0
+  ],
+  [
+   "字ク字.cいé0Yрñケñうeう表漢1éñ c-ー、Á字a0bキ g漢コうXコПYП、う漢3、YedfカПñgーc示 Á0a33表1キ字い字Áf0gec表Y-ケケcカZケad示Ábéрケカ.あキえコ漢え、Áう1gXお-2おクg0-.Y字コあППa,, 、fñキaYe3ー,2いe",
+   101.2,
+   139
+  ],
+  [
+   "うfd.い2え示Z示Y,-Пキaえ2-Y-YX.g1 字3示d2ク21рケ示、3é示a字ñー222 字漢é字コあ2ーПe,ケé.Áキ字b fрf漢ケg",
+   53.4,
+   75
+  ],
+  [
+   "0示1クéc3,ー",
+   6.3,
+   9
+  ],
+  [
+   "。カ1字字gdいいfいい漢,、、ñ2dえコ00d1漢X字1dé1い.あ。 ",
+   28.4,
+   37
+  ],
+  [
+   "bYñÁ ébcキ0f éYおえ 、字3f示0gう.キおクおgeーキクコえケコえП2Á1う2示X字ZキcZcéキえdé cー示,クe漢ク3。示р2キー",
+   56.6,
+   75
+  ],
+  [
+   "表字、示02Áえ。0рZお0éコbeえ漢aカクñ,0コ示П",
+   22.2,
+   29
+  ],
+  [
+   ",キПク漢YXYカー.クeお字dé3cケXÁ.キÁおあbfケカb,カ",
+   25.4,
+   34
+  ],
+  [
+   "ecあ表3Z",
+   4.2,
+   6
+  ],
+  [
+   "Zクあ3é.XXお",
+   6.3,
+   9
+  ],
+  [
+   "-fрeえg1Yえb.ZП字-e おいd表キ0 ",
+   16.4,
+   24
+  ],
+  [
+   " a.р。表1Á,.ケえ-ーdb2ケ 示-,お Пキbあーae3漢えお、 Z示字ПП2表コ1おa表,カ。カY,feПZПおрéうXあg,ケーgfc字キ。aééケーコ.ーeえ。,.éZーd字2、beいрZえキコÁПe",
+   79.1,
+   107
+  ],
+  [
+   "3fあ示fcрコ示あ,いé1 示.cé32Áいeeabいコ1Áお",
+   22.6,
+   32
+  ],
+  [
+   "eク-、XéÁ ñaキd。0",
+   9.5,
+   14
+  ],
+  [
+   "",
+   0,
+   0
+  ],
+  [
+   "おfe、,Áクキいえ2g字お字 う漢Yキう2éコbYXdう,表表cコ,-.Áケコキコg漢うコい.示。 うケえdÁう3おい,bb.表 dク.c漢aクfカケクおカ,02X-.bコ",
+   67.7,
+   87
+  ],
+  [
+   "。えケ-22い漢え漢あZ 2字0,ñППZ。コえZd表-ケa 、カ-。ーおbカcXeキa表いケY0う1Пー あ字02aあрb漢X.fПñfコZ3Пお3Xрキbeキaーé0Пコキ2e0,1р32示。2カカ表.ad。",
+   77.7,
+   106
+  ],
+  [
+   "X3。XX1。コadクえb-bえZde3いd示あ1fカéケ3,éÁ2示dコあX-いf2あコう-Xgbい カcé-é漢рカf。-1Z字字c2おéc表Yр,13ÁうZ表いf31う,2dñえgПうg、キ.,い.。ñ表b2.うрあ-.うcc-1おgП字キÁ",
+   88.0,
+   124
+  ],
+  [
+   "キ漢 agカお、ク。お,cクÁ.0,gクいeb、éZf.、いdケрいうう",
+   27.9,
+   36
+  ],
+  [
+   "ケ。ーコ0aYあb漢いПコXあÁ223,漢dえ示いg.bおabñお。de漢daf,えfe,キうÁbケbbお表えbñañキケb.gク-dZク字р字Á-Zキ漢カいéZeー23お-字、キa0カク,いケ.あ",
+   74.2,
+   99
+  ],
+  [
+   "カクgéう漢ZÁc3クñクé.お。cZ",
+   14.1,
+   19
+  ],
+  [
+   "П。Á",
+   2.1,
+   3
+  ],
+  [
+   "カ表0字Пあえ1示1bおdeX0漢Áe,漢fgうÁ1ケ,3-表コ33おカ.gクお,うえ,,Xég漢 c2コ.23ケあX示2a,bあクП示gñé-gрえキ-X。é示えd-bcñカう0dー表表0d,édおX表い2 .X。cカ字い.。dé0éカYお。お表",
+   90.7,
+   124
+  ],
+  [
+   "字.キ03bX字うgキ00え",
+   10.4,
+   14
+  ],
+  [
+   "示cZgÁうYZキcコZ字キ表カрddé0クgñ-あえ-い,2ケ漢い2ef.ククーーfY2漢.え,表рケ3Yおい2,カÁñ漢うクお2cお。ええ漢X0コfコПñ あ02うXП、Пgeキ漢0ПあZいaう表eお 1ÁaZéfрр3gX示えあYaク。1éう示カ表gg漢bZ2ううПええ",
+   103.4,
+   138
+  ],
+  [
+   "表コcXう1、0表あおZ dПコ2ケ、eñーgXé示えПキえう表いd、い,い。漢カコ漢あーク1字ーカ表。Áう-漢漢Zあe示adケーb示3示.キ,コ3-Пクae2え表Yコd漢c1g2お1рコクр2ÁケケÁケXー0,3漢Y2おケ字え-gキd2字-П-.П2",
+   98.1,
+   126
+  ],
+  [
+   "e漢ケf-.示、おあコ101-gd3ケñ2ケ示",
+   17.2,
+   23
+  ],
+  [
+   "b,,示f0cえП2あYいd2рい",
+   11.6,
+   17
+  ],
+  [
+   "表示キП。eÁうカ、éX。いéいカÁああうd-Xーgg1カ3カ",
+   24.7,
+   31
+  ],
+  [
+   "ーX字 漢ñ,ррえÁYコXe漢gうカYう fXñПXカ",
+   19.9,
+   28
+  ],
+  [
+   "р1é、,d0。カクあ0cXéケ、キえいg3d, éクñ。р-ケ-Z.えd-Пgク",
+   29.3,
+   41
+  ],
+  [
+   "クeYおうé示22え-2字コココafあえ。コñ。eb示f ,bうрコ字字g,ケ-1Áケキ字ク",
+   36.1,
+   46
+  ],
+  [
+   "X e表お、ééお示.コYПえ0えcえрП、2示X表aé3.あうg-1ñeg、b3,漢あ。Yクcキキコa示表dÁ字い Zあ、キfコÁ字クケe X字表えケ示2漢漢カ。クf字geXaーう,3.ー.",
+   74.0,
+   96
+  ],
+  [
+   "a漢表,示ー、う表カZー1表bY0あカXcрcクрg1示gカうeケñクZd2X字1cい-X.3示3YрП1cdいX 漢,1漢Y,3éおe-。П示é。.ケc。fカ3クキc,ée表f字。3,ñXい漢ZX2Пケ0漢、dé",
+   77.3,
+   107
+  ],
+  [
+   ".aあ示0,ク示р2あП, クb あ漢ケñ,クÁZ2fキZfbX字2Y ,ケ字示ñdeキYY字漢,ケ",
+   36.1,
+   50
+  ],
+  [
+   "bП漢3ñ1クñおрカ-3ケお2b-表漢,e。Á漢表f-bあい1表2クえカeー21aコ23。お2ZÁうキあキクーえー、f0表р bえYÁ.р漢ñー。ÁXfÁéр.。漢いb1Yう表",
+   67.0,
+   89
+  ],
+  [
+   "ク-、П表f2e.お字.ク0ー2表Xコ、р2い示表カéa、えeいñコcあ字ケXd ñ。Z示éY.ag2う,0XZ、漢コéПg漢fあ2示Zキう,éñケÁ Пée,.рキ漢-ケY漢,ク2ー Z",
+   69.2,
+   94
+  ],
+  [
+   "éコケ-ー。あПY示あéfケーケ。f漢ñケПÁdク1漢f-baキ、0fうgÁbーdПñ示コg",
+   34.8,
+   46
+  ],
+  [
+   "0い,1dククキñbうé2クケコY。ñ é0。いえebé1、カ.あрえZいあー2、bクク表キbaクa.Zgff漢字X2bコe2ケ1ー1dあg.Xク,コ表ケeП カXZрeお0П,うр.示d-ケg1bうg0 fgÁ漢。e示漢Yおカdキ0eXñÁうgあ示2Ydカキい2ー0い",
+   99.5,
+   135
+  ],
+  [
+   "ー3,えcえ3、カe表表fお1030.1р0Yb-う0ケ,dÁコ-1ココgあコいー2キ示、d表。П-aПYあ。р.f3字 0お1え字bクいキ。Пお、、.字-あコÁg おいあc0e1- f.Z",
+   70.7,
+   95
+  ],
+  [
+   "П ZébXYрXーa、キfe漢コbクえdZコカう示",
+   19.2,
+   26
+  ],
+  [
+   "Á.ケ、Y表ケYX。字.рXえキケいñ表a漢eカПコえコえ1い2рe1ー.ケÁgケコb cbキрコ.ñYeП。.キう.字-ケ2 .dé1b-aえaYーYYカー示e、ÁПえ.あeñcfYえñeカ1ー字ñY。、éñXケeいカé0a3edい漢П3ケ0Zaaクa-ñé2あ",
+   95.5,
+   132
+  ],
+  [
+   "3рえX。ケПfY2bbXケケcー漢3ク c .ÁうZ.dfdXコうキー,ccfÁ。.1 gñ表Y.-3.gXキ3333ケケ字П示, 示示2表い0漢рあcéр2漢ケおう、ñПbfケ3рПXbbaggカ漢Á1e0キうa。aÁe、字ーケ",
+   82.2,
+   116
+  ],
+  [
+   "Y1.おÁえñうZ3、え。 表いg.コf示Zい.Ydカg漢X キクク3ー,表gрカ い,П11, .g.。3gñえeZПうクрZcÁbрbコ3-3。示コ-Пр1-Y1XXケ。d.fX表dрあé-c.カ0Yñ1-示Á。Xñ 字字1YX",
+   80.5,
+   116
+  ],
+  [
+   "ZキうcクYdÁカ、f.Xfeñ。0キd,1カお.р示é。.",
+   21.4,
+   30
+  ],
+  [
+   "キgキ0いaaおf、コYé1g,1 cキあñあカおカ.XーÁ,字agd、ーケa ",
+   29.7,
+   40
+  ],
+  [
+   "Пae,表ケケ-fdキрコあX示Áケрfあ字う漢コケい3カ、ñeYb-コ..3 キカbcg1c Á-b2い示お示",
+   41.6,
+   56
+  ],
+  [
+   "示-いYコñ字2表ñb-Á éキfケ。dé示-カ,カク0示0é字2g ,2ク,cカー3YカÁПfZcgキg-ñ、Пうー表漢Áあ,Пあキ1bい-ケéÁd",
+   54.3,
+   75
+  ],
+  [
+   "é-えおうYカр示ПÁYー3-aキお表キク,1eケgあクうあ",
+   23.7,
+   30
+  ],
+  [
+   "dえeーうYfdbYコgうカ2クあクカ13Y. ÁコПい1cカ、キ-、--い,コおdb漢コééeÁえ表2-ケお2eおYÁÁ2",
+   45.8,
+   62
+  ],
+  [
+   "-1Пdコ",
+   3.2,
+   5
+  ],
+  [
+   "ñーñ0р.字Z,dいYX表-ークY字gーXあ あd Zカd2コあa。あ рaー表1",
+   30.8,
+   42
+  ],
+  [
+   "字,。字ク2Y0漢 ddY1bクコgeカdXえうc3X字キПいYÁあПXキ表あ3。カえいр漢-うd",
+   37.3,
+   49
+  ],
+  [
+   "ーÁe..XYあ0YÁー字お0。,ーキcb示2キコ01é字,31あcおg。カ字a。-,12fñーーカZ。 ",
+   39.1,
+   53
+  ],
+  [
+   "bク0漢dñいZñあカbfY,.2ーキキgい2え1カdYfケう,キ0ñえ1表3eY示表あf漢ケ漢ÁX、X漢a2Ydー3えコрーéZえあコY3字カいコ示ケXbーedY示。d表字dY。é1 いXÁえXコe示é、adZZコ0aeえ23Z,ñ П",
+   88.0,
+   119
+  ],
+  [
+   " コー。0bいÁ,コ字表ÁYXクe。YрXあb0。dキ字。рa-gПé1fX0。ñーрコカ2うケ1漢お,おクñe, 0-あ",
+   44.8,
+   61
+  ],
+  [
+   "a.dñafいキ,Zaう、-いрコYg.éクñd0コfY。dいコfП漢рお、Пaあ漢漢字eーキコあーうあ、,ñXéZケX-3Zケñf1示eケカÁ22字1い",
+   57.2,
+   77
+  ],
+  [
+   "Y漢2表,ñ示3表d3a表ク字afい。d漢d2e漢Zえ3bいgbカfbb表Xあえ、Yえ 字aうコキ,Yケ.dñおр漢gY,Y。-ff示Xfрa表0aП",
+   54.3,
+   75
+  ],
+  [
+   "X字e漢XbÁYコY、ég.い示.示示2a示ーррおおお,表",
+   22.8,
+   30
+  ],
+  [
+   "f表e.aXdé。рカ-1あdXd2рあ0表ーXéaag3d漢Прe2ZケeキクПbZe.П、X0ケケП.あキー。c2cー1あa3bрえ示Yおc0ー1.Zえあえ,コZあña",
+   60.4,
+   86
+  ],
+  [
+   "。ケ表g示éa。-、geク 。3g,,ーYクÁキおうgZ0えXbクケПdgg。Xa字え漢え2Áキg表字.Á示あー3ーddえПカ0bПП字う .1えあПdbあ。ーfお--Zおーd,2表字eあa Пク おр字漢e222あえg .。éキあ2Zé。",
+   89.9,
+   120
+  ],
+  [
+   "表い コ。コ12ПあÁa コカ示eえ、漢fZXdПb0ケ。gé。ÁgうカYキÁ0字ñрえcクП漢、おfeX表f示ñg0Áクカ表.ZÁр漢21いキfえ0ーbおうaカg0表d字.ケ.,お",
+   68.5,
+   91
+  ],
+  [
+   "字Пр1e3,、20ケ示カコрgfÁaрー.え。13クg示キ漢cおeXрカお。漢カeÁ-字gえeр。рコd表1。あрえ示う、Á2漢aZケ示 3ebeZ示いПeあ、コ1いえZ、é.Xeñ う。ñbрc,3示é表示いケカXad 字コf字示3",
+   88.8,
+   118
+  ],
+  [
+   "あ32рñい,コgえコ0いケgクコ、コお漢いY、あおc,ñ.d3ーケうП。aうgう,ケ2Y",
+   35.6,
+   45
+  ],
+  [
+   "あр,c表Yうé漢b、ーñ3字Y.1えaいえあgdg。gfY字コñé表ーрÁX.キ eカキ 字2ー-eééc",
+   39.1,
+   54
+  ],
+  [
+   "字えZYñZП 表カ1漢うあ。ク1d1.。g1ППえYé3Xca,表Zク表え3ーあZd字aいおY Y ef漢ce0c、コケ漢キZ,ñрgクえ,Zお2eéрコÁ0漢g.キéコクÁカfñ",
+   65.8,
+   91
+  ],
+  [
+   "うÁ.ñうñ示2ケ0ñ f3表Z10カПあクケコñYр字コa",
+   21.9,
+   30
+  ],
+  [
+   "ー示ケceaう漢-X,漢р0表漢。コéZ表う漢0f,、Á字ええ示032、fーZaXク、え.e ñ表éeeПрd",
+   41.1,
+   55
+  ],
+  [
+   "eÁおZ。えg-字2示c-2éク- ケうПd,コケedÁあ-ーdgb3いfcрeñカÁう。-1コ2ñZ22字gÁaケfaい13YYe示f -3表示ñケい0,カクe0ñbキé 表.3漢bрZXク字0ク示あП3Á3Xfeおお。示カ表,eあd0fあ03c示e表",
+   90.1,
+   127
+  ],
+  [
+   "aコ,d,表クケ漢Y字XÁfカいéう10Прえ3f表-コい、рcあрZ字Á.,,g-0。-あeお字ñрい表2",
+   39.6,
+   54
+  ],
+  [
+   "Áр,cいñあ漢g-ZféПñ。aーñ2fZeéc0é示ケキ.ñあキd1dXedZÁえ.ーgр示..0П。,Z。ÁécbрいえXいfう。キ表c ПZーあコbПー漢、é.-コ",
+   60.4,
+   86
+  ],
+  [
+   "表いñ字Пg.g-えコ、0g.d、クgあ2、0キ字X3Y、éded字。ZXf,ーÁeカa漢漢b.рクおう0gコdeÁ示クコ、カ0dカ-ggクéaÁ2、いc0b漢示Пお3g字あÁПéb21表X漢é3い、え。",
+   75.5,
+   102
+  ],
+  [
+   "fgカ、-ーédXー2ñココÁd.12漢Y3クおé示カ,0おキ0c1キ字XÁaー示、рク-Á、YカП3えうрえ示gea字b2え0-おケ、Xdaうgおおéコ-コbケbーb漢えキZ3Yあえb。字gー-.f。рうП.コーいdП コр.2Á0..ク表ZカÁñ。おえ。。示d。Пキb。コ2é",
+   105.8,
+   140
+  ],
+  [
+   "うコeX、いПいb表XXÁbカ漢2えbYXキZえf表カ.cい,Пう11Yコ ПカコえXe",
+   32.8,
+   44
+  ],
+  [
+   "クПあgacい漢うーケあ字X.0cY-ñ 表表e字,Á cおeX-g2漢カカ表字рケえカうういfgクa.aーXえÁc-añПカf1éрXYf3XÁう1c漢コ、 クрーZ漢クcキ表eあéーえ。1字0Пー1П.示Zあ い示Z,ーgZ ク漢.ーр1おコg漢ク,2えae、",
+   98.7,
+   132
+  ],
+  [
+   "字b、おカケbお3.字あカケbÁYé字あ0П、Áカ-あbaрうYcケ、fXキÁあ-ケ字.Zañрう100いcd表eПえ。XクÁ示cうÁaい字рÁgcキ2ZZク字い2字コキП,お0,fう漢え表おカ0c3a、Á Zfñいク、",
+   83.0,
+   110
+  ],
+  [
+   "おñg表2コc2,ケeXう字字あÁコbおーñ。いコeY,字П3キ.0éZZ3表。e示ういカрbク1ñ0é,fい字えケ,Z,え0éр字ケおéいY",
+   53.5,
+   71
+  ],
+  [
+   "ーZキbうП,b漢あカПお",
+   10.3,
+   13
+  ],
+  [
+   " ",
+   0.6,
+   1
+  ],
+  [
+   "示いXcクП2-YYéい、dケfañ-Пううd1-,cキ-ÁgコおрegПÁZ表X0カコ12字agaカXb0XПñ-。bg2-2う,Áああ- 21カ.d00漢-  示おр2おé字0c3рカ2お1Y1f",
+   67.6,
+   100
+  ],
+  [
+   "コПña -、カ.えÁえ漢1 3ーeあコクコ漢dえーZ1表えñр0う2f。表ーあрZいñい3いbカéいéYéい示 おカうクあf。0キXあbYПキ示3-éあ-、あおーY.いえY、bあр.é、おコfコ d漢a",
+   79.5,
+   102
+  ],
+  [
+   "f1рc表-2ケー.キZ-Zえ、えXр1示。рーb漢aa。cÁ。、  。рcクcYおYaえーfキéケ示うedg表示Zñdお0漢2,漢bおーd示、 ñcクケП.コd示fいaZ示3示f、Áクケいカ0",
+   73.2,
+   97
+  ],
+  [
+   "表fあfクрZYあ1dーキ表カえ漢ñé-字あfあZあg3cコ字。ZañあÁÁーいfいケg.-いП- 示い2cZ0ケÁe。eПケ字ケ3a示う、fいー",
+   55.9,
+   73
+  ],
+  [
+   "éeÁいПbZいgー3d、Zクク示a表рb示рーコ,字いえdeÁñПキр示 あZ X30示コおえ03c3-表。字2クおあc2う3ñ漢カカ-あgfg、Áa2いあおafП示é,カ漢aП字ーYYbZcрえXрあрカい表。fYえ。コういXー表漢éケコÁ",
+   92.8,
+   122
+  ],
+  [
+   "1Yク。-cПあ,é漢2表カあいーいñ,gПñg  。示ÁZク02Yあカおaお。あañbñé3字 2-Áfコéd,キdう1あコえ.3カZいZ23b漢2カр2-d3、キр0fПキ表32Áケ い1、gZ.お0gañケ,1、漢、ÁえカПX。d クggえbコÁ",
+   90.9,
+   126
+  ],
+  [
+   "3bП2ケXf1、X e2キえbñZ漢あコbÁYZПeÁaえ-dお字Y。字うい表gク。,Z表。あーaう表3カ,2ñ0字ええП.1ケZカ漢",
+   50.9,
+   68
+  ],
+  [
+   "Y漢d。ñY クbÁcbcカ1あé字.1。2eう3えрあ3ñキXYうYÁ33あ21Ábキdカあ示おZクeZgおge示字コ。 ПdПおdカカПfbeー-f,キÁП1Z表、えYbÁ,Z。dいうa、コñXa",
+   71.7,
+   100
+  ],
+  [
+   "eb示2XXbñ-カえケ1Пñーb0dキカYПY,ñП1-Áあお1X dfb カケ字gあ、キ ",
+   32.6,
+   47
+  ],
+  [
+   "b3c漢えb-。aZコ漢キ表cПYgいX。ÁうおあえキおZ漢3ーПークあー0,漢fdクрXうfñ。い示1gうdd示eéXカYY3eñケい2ーрcキ、,,。éñカ-X-カрおñう-1Xbgキ",
+   70.2,
+   94
+  ],
+  [
+   "ー-X示お-ÁいYキえ3é,おfおbéZコうbÁ,рカ表d2Áaa.Áb",
+   25.2,
+   36
+  ],
+  [
+   "3あdñY表、ñ0ケe.Пg-eあ。dПa字。cñ.Пgあeñ0あeрう示,éえ表示.いed",
+   32.5,
+   46
+  ],
+  [
+   " 漢-YgX字ケ字1カX,d漢コ、-b字カZ表c。ñПあÁa",
+   22.4,
+   30
+  ],
+  [
+   "33é示1bgрYいfえéXクY-クf漢。3表be,,Пクあキうf,Zf字あ漢カÁクa,ñクキ0漢0コカーgfX1",
+   41.7,
+   57
+  ],
+  [
+   "Прケ-,い示コ漢クрーーケ2gñ1コXキc表表1漢 déおコXクñg-Á2キククZ2fgキ。コカéZa 。gカ。a0ケY字fケ3ーÁ-a1bdクaa.aggい0bあケカ-、1うZXgY漢ZaキÁ,-eefいコ表a ",
+   78.8,
+   108
+  ],
+  [
+   "カ-Zрñお,0рキー。.Xケ。Y1。キe0ZXーg3YあП 漢、表р字рÁキcñ1fカÁПいキñП f あ1р、YÁえXうい-お03示ñう3ク、コeキ 、キ表Пbキ cПgYコ1漢 Áрー-カコéケc0表a3d Прおうカ、g.gYい",
+   86.0,
+   118
+  ],
+  [
+   "キ。おb1ー,えñd -gい2コaケ, 。Xeg,f示Z23ñXーZ漢あ、うZñ0X21Yえ32うПП32рf0a2Á.р1あ",
+   42.8,
+   63
+  ],
+  [
+   "b漢、Zカeク1e-f示e、コ示dお,ーいррキXaケ1示カXいag,えe  3字1あ字0。30bいñあП表b3a.字カいñgう漢-e示éaケ漢р XgÁр31 aキ字ケーéキ2コÁéークeYあZñ beZクПあ1表,キカケрいえ 。コ字cい3字f漢う漢dコ",
+   97.0,
+   129
+  ],
+  [
+   " -c漢f Yf-aーい おケ110あお2ÁП表あÁ表éう  表字う Z表ケ字1漢ñрあ3bキ表dカgY漢",
+   39.5,
+   53
+  ],
+  [
+   "é edお3。,.éXgいd3fd",
+   10.7,
+   17
+  ],
+  [
+   "字おÁ漢bおあ字Пお漢gキ表あcえ2Z-あ3 表キケéf-1ñ3。漢うケ",
+   28.8,
+   36
+  ],
+  [
+   ".aえbécZррf3ク1g1あa c.コYキ-表2d表П1Пえ字漢aéf",
+   24.9,
+   37
+  ],
+  [
+   ",fおコ1あf表éう2Xケカーキ表表うñé。ええカあい",
+   22.9,
+   27
+  ],
+  [
+   "",
+   0,
+   0
+  ],
+  [
+   "キ,ーお示,gコbい.c表рケféÁ2いう字X漢a1aえあÁ表éいあП0漢、コfПdé",
+   32.6,
+   43
+  ],
+  [
+   "Прa字、0.コÁ3字Xbb.Áー,gク0字.表Ya2р.a字3ケ-、-クX表2いクおeY漢漢コe0コ漢Yカbр漢示クÁÁXZñお3あーー3えd.キカう1eコおfcc,bba-キрa2П1Áうおc2うY.d。.,aえé1,お",
+   80.5,
+   112
+  ],
+  [
+   "ーコいéケ1表Пあ字Zケえg1ÁdカYb表ココあカZñgお3Áfbうコрケfいー表cñ..、.-いあc31dえbキあ漢Xキ3eーおdÁキ、éÁYc0gクコあZあeいうー",
+   64.7,
+   84
+  ],
+  [
+   "XZ1おfZр,あ.お。Xキいfキ-ñd表cX、f字XcрcYあカрキdー-,Xg示お0Yクキ3えコX表、うg1キПケbキ",
+   45.2,
+   61
+  ],
+  [
+   "字。-b、ケZX-Zう011いY g2g キえр-aい示0カéñーéñXñ,Yb-ПZX表",
+   30.6,
+   45
+  ],
+  [
+   "ÁÁÁ表えYf",
+   4.8,
+   7
+  ],
+  [
+   "Пカceキcー漢Á示aお.表、示カう2-ñÁあZ。キ0ZZXZb2え。0カ示Yーえ,Zえ漢g2fーキキうe.ñП漢字カрクb-ñう示カケaうb2字.え1ーéカケZえカうZ0。c漢-eé漢3表うdZY3カク Z表",
+   80.7,
+   105
+  ],
+  [
+   "Yあ字カ-。YÁZП。ーコいえ、2",
+   13.8,
+   17
+  ],
+  [
+   "gコえ,-22ケいрうカ漢ggПf。feé,。c字2cПえb、YП 3-XñÁПd示Zññ2。ク示0あП表Zキ いd表え1Z2う2XいfーXZケéク3Xキé表ケカgおえコ-Z -字aお1Yケ。ーー、クおY漢-b0a1f漢い3示ñ漢ー0字ñ,0fYfZう字い3キ2-",
+   96.9,
+   132
+  ],
+  [
+   "Ád.、d-e",
+   4.3,
+   7
+  ],
+  [
+   "字Áう2.20éb表表acfケいY2.Zカうカカe字ПーうcあX2.、ククña-漢。éfYП表ñ字いdÁ1キe字,漢い0表。-aacキ漢рñカう示0П。Xg YПdおПc1aññf表字 fえ0,カ22えÁ,ケ。XñрXカカéキfрgあ-示рクрZYñXÁр,.é示、gX",
+   96.8,
+   135
+  ],
+  [
+   "字表Ycカ3-ñココキ Á0.ППYb示コXY",
+   16.2,
+   23
+  ],
+  [
+   "キ0、,ÁdコbcП。2Zコえe,うコÁうg、X字e。、お,カ3-漢Y3えあ漢bう、f-eい0cいカeえ表f2eП,gc表,クコえéрキ示.おカカ、、 えgñé、cおéク",
+   65.2,
+   85
+  ],
+  [
+   ".ケ3ébカ1お表-éケーñ字示お、キ1ñр,ー20えケ1ー30漢表,え。ク0、222表漢dクY コ0お1漢ーキク。ー-あZキ.漢Y。コéd字漢 cПカ,ー",
+   61.4,
+   78
+  ],
+  [
+   "コfZb。キX示い0aクПY- うY.うé示示cр2é3うÁ1c-。ZdおZga-",
+   28.4,
+   41
+  ],
+  [
+   "表カ示うY漢ceおコé0。Ágケーあ漢う字Z3-おégcあケ.コYZПÁあ字g うПYうc カー字、いうおおあfd表 a。コ、Y、22ZÁカрいう,う",
+   59.2,
+   75
+  ],
+  [
+   ".クうX,うクПうéa-c、ー示コgfgр示Yク1ク2gあコZñいうい漢ad漢お、、キ字えケク表2Á示1Á漢お示0い示 漢 ñXキ表ーY aいé表.Yえ。 カコÁ。、漢-gYg。えうコえр3П 示ñeク2字。漢表ケdZケe 示いé0Xカefー1うc,Y3р2",
+   100.2,
+   129
+  ],
+  [
+   ".えいÁ-0.キg0えП0e.Y字d Yええ あñ-ПbーいéカケП,2Xい、e 示d漢示1П表df31.お3コПおえ,  -2Zうf,カ字dcaうd。eコdい0表コうえ3クbcgdX示,éñいdeYコfc-示ーe漢cрえうあ示0é3カ3 Á1 い2.,ПXおZカキ示ク、ケ3Zケ",
+   101.3,
+   140
+  ],
+  [
+   "えc、お,acー,,3ーdeYクいñクあbb1,クコ2 Z2、カYうい3éb字カegあーc1р示。コケキdい0いYうрうéい表ーcーキ3カえéクge",
+   56.9,
+   74
+  ],
+  [
+   "YおfП表",
+   3.7,
+   5
+  ],
+  [
+   "d示クい、d.表0ZーZキ2漢3カカafc、3Á字キd3-示",
+   22.8,
+   30
+  ],
+  [
+   "示あdカケ。キ",
+   6.5,
+   7
+  ],
+  [
+   "いおéédあ31-П2クキрр1-。。ñZ表キ0い3-0お漢、字рéÁうクecおaYキZうgカえ2、d1い",
+   39.5,
+   53
+  ],
+  [
+   "dgZ3漢2X。X示。cec,示2g2えコ2あ示a3d。カ示えあ ПgceПコ。おカ漢рgb.漢,あdーお0",
+   40.1,
+   54
+  ],
+  [
+   "0カрあÁキcfрe0ーПf。Yec.3おeコカケ2Yおーうfb3コ3示カケ1表gえ3おえコ.1。漢aÁ,漢ケ漢クク,e2漢-gおdgXク,ñYケー、23字bYYeえd3cおñ",
+   65.0,
+   88
+  ],
+  [
+   "Y表ーえПfñÁ 1bcカコうÁ33うおéい示うcП.рÁおgdZクé1示ー0カ、ケ漢表おYdうÁñf0コえgえÁ0漢字f,рコdр0dクーd。えあカいいえ字ñあ.字コ表表コ,クXういケえクお。示クあg、キddñcZñY рあeキ0adカ示.ケbaクケコおcb",
+   101.2,
+   130
+  ],
+  [
+   "fZ-ケカÁク表ク漢a3字おрf,e",
+   13.5,
+   18
+  ],
+  [
+   "示ーXfbあ3eケカ1ñ。bZÁ、あいXfYg233р漢3 ñdクр2ñあ23キ字",
+   28.9,
+   41
+  ],
+  [
+   "字表eク漢.Á示gい表Áい11éうgрあクお-表示,キ。рf漢漢ZaコZ、あ表示い",
+   33.4,
+   41
+  ],
+  [
+   "い2いaク字漢ー.cうaーーg0キéñ示字П字表う。",
+   21.5,
+   26
+  ],
+  [
+   "gう",
+   1.6,
+   2
+  ],
+  [
+   "、1。-0うf表ー,dad表Xクgcーおéc字eñ cお-あY、Zケcр,fえcXПñ,ー1.-、クY示.d ク漢gaカ1Пр キрおううbé示漢--0表é1géコ2Пdう表-beñПい0Z、П3ñcéあ",
+   71.9,
+   102
+  ],
+  [
+   "ーコ漢e",
+   3.5,
+   4
+  ],
+  [
+   "ZéカÁク、あa、,クc。 。X、1カケX1.Yカ2表dーb表うb.р、。baéーYケ示うコПñc-表お3р 0ケあg2おПあおコえd示3d ー字。ППf2お、ñéおケえいコ表漢-クÁ1ーdcコ3ーい1コー漢 。bキ.うキ示3あd。écga.。рéいcうX1fキYーg",
+   103.0,
+   134
+  ],
+  [
+   "漢、キ.表ーПé.ーé1é1うc字,f-,0漢えg.コ3 Áキ3рケケ,おケ いgр1f0えカéc漢0р, ,.。キ,рbfbñ201コ0ÁZg,Áーケケ,字-ñПXカXキрYカ あ2示うП、ーう表.é示-bY、é0おおc表0aXZ。c、Ád字クa2おー3П2Z1。d2キ",
+   97.3,
+   136
+  ],
+  [
+   "fbY-cdaaeえカ漢Y キdñおいいП32aキfクいПdb,XーーñキcYクdX、えーÁÁキeé、ÁおキXПe-あПー10ーd0表。Zgé示。2ケZ。クd、キ漢カーXクeあ. 字Z おー é",
+   71.8,
+   97
+  ],
+  [
+   "2écあ表う,Y3.コ字。e表うケébコYいÁ2えñ1。-fキいZc.3Áéいえ。キgПいYg1.afキケdクaa、Zあ表d0рうーрクcрcр1字Xキñ,éf表おé0-cえーÁ2クñП3おあadÁカр、おXコ30-い3、コр字dうケ。0cdい,1",
+   90.7,
+   124
+  ],
+  [
+   "キédññク3クー漢示2キaéいおカ,Á-X0П、示1Á  Y0、3えÁY0表Y1クgうおXえ1カYあYabお。。П表e字ーe字ケ-0 Y。рaПカうう字カb。éрキカクg、キ2bÁd漢cえ-aコ2.あえ。2、1dいココ.。-おñÁ表クあ示えコ クac、éえé示",
+   100.4,
+   131
+  ],
+  [
+   "うあ漢コ,コ. 3表いgおdいYbいZ",
+   14.9,
+   19
+  ],
+  [
+   "うbYケ2え表3.漢.ПZÁY示表3eキ23、рあ2ñ、10р あ Zdク.  コ.g0いgcñクd22рーいお0え eキYーおコeZgñ,2示字うえ.,。キ漢aおfい。クaいキえク3カキр3c漢カ字おПコП",
+   77.9,
+   104
+  ],
+  [
+   "あ2 X,0.3cY漢あbПgaいケ。b0字cé、表gいbあい3字キ。1。2-カ字うX.fcñéーgрおえコ示0うえfキaえー。。コ。おfé0Yéココえケコbキ、b,えfрbえeZーéー字Áaрキー1Yククいー示ga.gケクおрえр-カa、 cÁfXZYあお",
+   98.4,
+   129
+  ],
+  [
+   ",é示Y、漢YZ,漢、13ケ-カ,ク-e字22ddXあう 1fえgПXf。.gい。。b漢キ漢Á示カ2рefÁ1éケeおdおえコえПい字e0漢g表,ーc0Zカ0示Xカキfa-1afgf表ПカーあéÁ漢お漢d1c表Ycр お,,うdñキ001あカおあ示、-示éÁcカ2",
+   97.4,
+   132
+  ],
+  [
+   "お。ZZううい。、えX。表-あうク0dおÁZ。字3字示キgfXaお表bd0bbおうf表bク.0あーdキY3クいー.いcПい表え表表キ-aいÁeрY -。うПdあ2えbПY表い字,aうññé. gZ示Пa bキZ表c、X,キ0dYр.Zお示ク漢g。21eク、acY",
+   98.6,
+   131
+  ],
+  [
+   "、う21キお",
+   5.1,
+   6
+  ],
+  [
+   "示お2表.",
+   4.1,
+   5
+  ],
+  [
+   "dПcf,b。",
+   4.3,
+   7
+  ],
+  [
+   "-Áeрコ",
+   3.2,
+   5
+  ],
+  [
+   "fケZケ。コ示c3ク1Ydー,Z1うe-ñー331éおр2éキ、ー-表コeえ2Á1あd示cあYおう。Zрあ示表3ÁカXbケカ éコ-漢e,表クfうカあえZあ1gYおñ3b示1ñf.あ。Xク,Á f.dfケdbc1 。ううお漢ー3えñécb,えé,bあÁコあいあé31рー",
+   99.9,
+   135
+  ],
+  [
+   "Z2XYあおコ おegコケクあрX字漢うい示bédあñc1gXク漢1、Áう字、え-おdñXいÁ1 -表Z漢キé1рZ表、、рПb表gい0рえ漢表Á0,Z 、字b表dカ.Пーb3cf-お字カキП-表ñadXX、dYカケeコ1あ",
+   83.7,
+   112
+  ],
+  [
+   "表あ Yカ ク字1ad,Xg.。e.う示рあケ3キfう,3漢漢1ーeeク11XZ表キc",
+   31.8,
+   43
+  ],
+  [
+   "。.,、éあc、。示キカdえÁba0ñ-рñ.漢cÁYe10漢。Á2XーーÁ,ー表あ2fñ-うa字漢ñいcП漢Z-字cケcお漢fa示ケキ",
+   50.5,
+   68
+  ],
+  [
+   "示あñ漢漢,コXdaカa字漢漢g示ee キあр",
+   18.1,
+   23
+  ],
+  [
+   "dé。キ字YÁYカbおe字3。a表Áケいé2 えZ示-あX表0えZコーрeX 字コケa。",
+   33.6,
+   44
+  ],
+  [
+   "えÁあコYÁえYП2X字eaー字うÁお3字カ2,.表Xうク字3,ÁXПY カYd-ケfa あñ3.bカр,. рい-,2キрéコрZケコ,ケ漢Á示0。р1コ,表2éえñ2あえb02,cñПキeあ,カクgр",
+   72.8,
+   102
+  ],
+  [
+   "あキう字рñう3f漢",
+   8.2,
+   10
+  ],
+  [
+   "Ygaお2キキ2d字いZZfー1dおÁケ、01fр.рX1。カ.aa0X。3示ークрお表bbコ字X示,ケZ-表bgрいa0gg漢Áaéえfég表あ3Z示ÁZ示0漢Пお,1Áーñい2えー2П03、bお2bрキえあキ-う示漢-示.ケ cカキあZ3dー。g",
+   91.7,
+   125
+  ],
+  [
+   " あうПカdcрéあf。ーcc3ケうa2éーÁケXXéカあdéП2ПfПb字2うキコ- f gXーコgおクお、П2f0ーカ,bYXfーgえ gケaeキ1",
+   54.4,
+   76
+  ],
+  [
+   "2コ,Пお2示ПeYf00Xdう,,ñお3キZ0b示c.Z、あ。2fあ。gXえ字ー0いa cgedП漢ecрえ-bお表う表b",
+   44.0,
+   62
+  ],
+  [
+   "ク字表e2いカカああうえП0ÁZgg рココ0ñえ-eカf字,ケYえカ",
+   27.4,
+   35
+  ],
+  [
+   "cカZÁñdfbカ字コc表,b表字、ПコYえ示1éカク示表é.ÁñいПーÁ漢éb。うeク示-f2、2、示1a漢ñー0dおえ,Ze コéコクコ字漢 おZéキeZb漢fbgeい0П-e表Пキえクあ 字2Zえ-2ー20。c漢ク。e 1cП",
+   86.8,
+   116
+  ],
+  [
+   "コñコ表ーПaカY1 b- cう2,漢い、ーケ,ケえ漢コ.é表ケ-漢-ケあÁgケおコcПa漢XП 表コ示あ示キ",
+   43.8,
+   55
+  ],
+  [
+   "3ñ字コ1。おクegdコZおaおキ3р漢dcZ示ク。1Y,a-éあお0ca3あ2キえр.dえ eカé表 ケ字、Пケ3、カクñココf表表。カ0",
+   53.8,
+   70
+  ],
+  [
+   "eg示クー漢0うf,3うコクあgр 漢漢",
+   16.0,
+   20
+  ],
+  [
+   "ñキÁい0えコお2、dあー。クえ,Yあ0キ3",
+   17.9,
+   22
+  ],
+  [
+   "えY,Y、aいおう 0aケYegcX漢ZaあZい3ПÁ示ケaX2ee  fég表お表-eafcあ1fカf.é表Ádキ。ZZ-р。Yケー.キd00X3XXキgррえ",
+   55.8,
+   81
+  ],
+  [
+   "クñーーえおケ1キ表ーケおお,ー a1рク示表うñ表cXaП.éZ2カdgYПÁg,ーdegおあ示コー示カ0cgえ漢gZ字、コр表、表cрーÁ3字aい漢字。ケbコ.表1漢コ.字 Yうキé,、33え示あうZクÁキfZ0コY漢",
+   87.2,
+   111
+  ],
+  [
+   "。カaキр0あaうe表рd漢コaX,えП、f1、キ表aいgケうd1ーキあー、,.カa-рe示ク漢示",
+   38.6,
+   49
+  ],
+  [
+   "えケう,表-ええYéZ,р表。cー、bうケ漢ñcg.XП.b。ーÁX.П示0ÁX、あ示ケ。.3コ,0あññbÁeケキ0ñ。3Ácー,eお。あé-1うX3クーう",
+   58.8,
+   79
+  ],
+  [
+   "カ2えZ- eカ。えう--0示g,éecー1,ñ表。é表ñ0ZПП- Z",
+   24.8,
+   36
+  ],
+  [
+   "お字ー漢Xdコ-ПbZ字ク示字。--ñ1рいX表gXお字ケb。キe漢漢表f漢П1カaeおコカ2éケ示クク1c3コキああいZ",
+   48.9,
+   61
+  ],
+  [
+   "Á。おc字うcП 2р,aрケカク示。П。字ñ.ク字d字f-рXケうcП字ñキ表X漢カ1b、ーaÁZコПいgП3ÁZрおZX示dおПキ2、示b示キ コ c。gク-2字aПおñケ1カedXXい表い. ..ПXあc 0 えр3ー、おñae,3カYgÁdコいZあ,р示р",
+   96.5,
+   132
+  ],
+  [
+   "0キ-a、ecケ。рbe-う表字0ñあ",
+   14.1,
+   19
+  ],
+  [
+   "Zéコー漢字fg2示。0コñZケ漢Ybえ漢fケéーケZクb,ケー。-Z3キあП漢gf、Xd,いZfコキ.2Xキ3お.コお1表c漢3рケПрcd、-コYうf漢漢うa、字おeñおaカ、キрいfÁい3g3おYケX、いgf示.П2おe.0",
+   87.1,
+   115
+  ],
+  [
+   "-g1ーキÁう.bfい表aコПー示g表漢漢ケgケffクa,ークー示b3いZ字ー2efa示,。20,bb漢3いXカー3,い表.aあcケクあXéXñ0eaキZcZ3a2Á、Áカ2a表ñ ーa1ñ",
+   69.4,
+   95
+  ],
+  [
+   "ク示キ-字b2ケefおbXあéククП 、コacキおÁY3示é字Yえé-キえコ-コ1Yрaクえ-Yクカ-キい3。1キÁうおe、ñdaえカe",
+   52.2,
+   68
+  ],
+  [
+   "うfg2П30キクaéーZ字cえÁカ",
+   13.1,
+   18
+  ],
+  [
+   "fñX、漢g Z,ñ 。b3ZcXキいおр。0-gрうa1bП--、え示、ZXおえée、Xñ0字い漢キ表。,Áñえb字bカe表。ク-ケY3eb.П0ñПd字,gカー,ケ0Пc",
+   62.2,
+   87
+  ],
+  [
+   "。c表рYX1,fあ。é,рZ0い字ケあお表-Zお00Xgbe表ñfコbПおい1eケコカコbZb.クコñYрÁ。bdお。XñケえZ2fb示YeコП表é0カケおeえういd示Á表。dbagéY表カ1おeケ表Y。Z字232ñbÁcク1漢カい,。cうZ2e表クおe ",
+   95.2,
+   129
+  ],
+  [
+   "クрñ。ーコお, -П.漢-示2dñZ漢あX2漢.Пb表ク-クい3рク2クeéーケ、おうカé、コdП-1えいb字fñあ2ーПрコ漢a示Z2Ycお、YーうZあ,カaケ",
+   62.6,
+   82
+  ],
+  [
+   "キ字キいéーc2cÁケコクーお",
+   12.8,
+   15
+  ],
+  [
+   "漢おdあbキ,字рXa漢c-ー-漢Пd字",
+   15.1,
+   20
+  ],
+  [
+   "aé2e",
+   2.2,
+   4
+  ],
+  [
+   "dえコfク.0ーa-Xケ1。キZa0漢Xр示え字1 gカ- Y、",
+   23.4,
+   32
+  ],
+  [
+   "XXñ示あカÁ3рコケうカaY3ケえおケカb.Zう表éÁえdрbZdрeキ表。い.d",
+   31.7,
+   42
+  ],
+  [
+   "ñXdgーえbあe示d。31ー 示fcうcコ0 .クfП字XうX1éYキ漢.12ÁおケーコクうÁ,ク0ー。0いX2う2bgケaeÁキр22ケZa3字3f字fいрあc表いa字。ーcククう。字1ケñキ表Yクおр",
+   77.8,
+   103
+  ],
+  [
+   "3.え あ-Á,おf1あÁキ2。d3示お、ÁÁ.字cえ,",
+   20.4,
+   28
+  ],
+  [
+   "р表カcカZ1ー ケ.f示0éñ0漢おрÁfいd,Y。お、YX示カ表いおい漢fZ。-。,示ク。カ表a.ñ-р表字",
+   43.4,
+   56
+  ],
+  [
+   "-311,。bÁÁ.23示コ、い,b3bgあbfd。cおр0ク。fあÁéñ。キ3aコe.2рc表cーYいY.キñññ,fñええクキ2é0e。Y,示Zおー、31漢dえ,漢キおfあc2。ーカрñfÁ,おX2おd キ示2dgーう0,。.いおケg漢2Y",
+   88.2,
+   122
+  ],
+  [
+   "ñあいXcfえ0ZYXa.示クÁ3ñПキお字1うキ0gーZいb-Y漢。gケ字クー漢カZ1.うYあfe0 .П示1. 示ñ字X.,cZ-、рキうéーえé示-表1おY.П カYクcいいgbえ2ZПあ.2クキクうeおY0うdféおーñ2字Zい",
+   87.0,
+   118
+  ],
+  [
+   "表",
+   1,
+   1
+  ],
+  [
+   "é3えbクーÁ表П漢字あfコええーeカカえ2キクрーcППрbZbe漢,Áキカカケケコb。a、あc2示コ12示3ñéПYクコ漢рa,XおえÁケÁいいd1aケed漢22おXÁf表ñce示dコ",
+   71.5,
+   94
+  ],
+  [
+   "10Á,コーe-2-2うcう表漢いñカfい0漢ー,キー えー.示e示X ñ2字キ,表eeZX表ecñeYおーう,éコいケ。コキ。表",
+   50.1,
+   65
+  ],
+  [
+   "表コ3字。,aコおキ、0。おケaえ13あр.0あキおb2g漢ケрクXYñ.いaр表23お0-あケコрéう ñあYf字いケeキ表ñ31cd漢éキいрコñ-いe",
+   59.6,
+   78
+  ],
+  [
+   "Пd-XXクc2ÁÁ示-あーXgえe漢fえñカ-1Yうd3feコキいクお-",
+   26.7,
+   37
+  ],
+  [
+   "Пaケクコカdef、Пeéケé表aeコр-キbケ1Áñーggdーfい1コcー,0い-0カ20漢。漢ーbYクケ漢漢、キeñП,表3字字d.いZケあb-Áコ示 あ0a1db3字ケあПY.Z-",
+   68.7,
+   93
+  ],
+  [
+   "コク Zク表示,キf示ーрY表YПa,0ef1ППキコ,コ3おカegあbYう fケ字Z-カカc10b,2.dÁffÁc表bえc.キコ示コ1示e-Пé漢ПÁg示表、b。Áキ キ漢",
+   64.2,
+   88
+  ],
+  [
+   "X字えc、う1eう-えgaéキ-ñdYえa、écお. 漢ñう",
+   21.9,
+   30
+  ],
+  [
+   "é3コñーYお字é2カ1あ表-2字示0cあいe 3ーcfY1字えÁП字eえ1字fПfいい、  うケé示0féーр,Z表eaいccg0。dрいр.字うお示1示ク漢いYキうーX、dZYd表クキ0d,ñgcう2ZX3ZП0 e",
+   80.3,
+   110
+  ],
+  [
+   "1ZÁコ示Xc漢c,-あーf3d",
+   11.1,
+   16
+  ],
+  [
+   "。,コñ31cd1表 ñコé2えfYdキ、漢あコ3カé-クZfあf漢え。ffdX .-g。bケーコ0eabコ-.コ漢0ケZあ カ漢р。,おえーえрいあ2おYcい.ーaeÁXコfр表ー2えX",
+   70.2,
+   94
+  ],
+  [
+   "表 カñf2あ、b-cおcé字 1 Á0うおカdX0ÁXXр.いケg.。Yd,1うaキ1カうéYñe漢。dcgコ,2beYegクケПe3い示р示キういケう-ZbXéコ0b漢ZZあeeXf.",
+   66.1,
+   94
+  ],
+  [
+   "3e .X2",
+   3.3,
+   6
+  ],
+  [
+   "字e-ecクñえYcいあカ,ррр。キ漢a、ケYコえa字字コрーd2-漢33キ表-、cdコ30a 、-漢い3表рПb。gbケ-1Ád示いéあYえ",
+   54.0,
+   72
+  ],
+  [
+   "f漢d字2aX.えaé0字2Zあbー0漢。ククñ-0表ñケ., Yd1Xb。Áa。えコbあ22え1。漢う字,0Á。dñうÁZ字キ、2b表Áカc",
+   52.1,
+   71
+  ],
+  [
+   ",あZé表、お漢éえ,ケクc示うZ1示d,漢ケÁ示あケéZaクÁ漢d.éー漢bc字Á2dÁ表cd-、e0 ñaYd表カ,XрПいg0Ág 3e d2え,あec クaéクñ,えeñdZÁé  1",
+   66.8,
+   96
+  ],
+  [
+   "ーééÁec表Пf漢おрП字ñコ表2いbク。YキYうcー3あZÁい33お示g,。3。ケ ñカgé2ク",
+   37.4,
+   50
+  ],
+  [
+   "お漢漢3-ーク3示キいП,示ケeñお字ケñえY0-.ffコÁ表カクXaYX1お3表Пр3キXcрカ0éお示 ,c示c。рあ aП表カe.、お1ケñ.ーあd,,,ああ表ÁキagX字示,cコケキf漢dÁあ示表あe表。1é漢Áfーおé",
+   86.5,
+   114
+  ],
+  [
+   "Áー いいgdd、fe П3eZえa字bおえ。表éおY。e2Y,え字é1いキうクケ字うdd、、コ10ーcefaあП1Z えX .示c-cえ2.表示クÁZキケÁ漢3カéñ-é漢-1c示3cケcñ3",
+   70.9,
+   97
+  ],
+  [
+   "f.ーい0f21漢cac",
+   8.0,
+   12
+  ],
+  [
+   "",
+   0,
+   0
+  ],
+  [
+   "b1-ーコ32、表Yあ表Zgカいケc表カ示01えeク2П0ケいうクケカカécÁ。。。",
+   33.9,
+   42
+  ],
+  [
+   "いコー、bÁ.2キ表-え示あ,é示字ZП コc示漢0お0ーрag字うП3ケé。示あお.р字カ Zキ1X1示おYえf クうр,いé。1漢キ。字 .-ケdーр.р字おクg表字あfおあ",
+   70.1,
+   89
+  ],
+  [
+   "示表e2b。-eZZ。d2、-éf漢YキП,f字カÁーい漢カ00cカa3bé,クÁ、字ケY23漢 キc-いク、Xe 3f2ええeコfdZ字おX0ggーお。Z漢キ0Zいñ.Xおあbコう表キрfおお0Zー,ーキ",
+   76.9,
+   103
+  ],
+  [
+   "。示ZXク,ケケコ示1,3い字Áñ.cカ字キ あП-コ0fあカe、bー",
+   27.4,
+   35
+  ],
+  [
+   "aコgc2Ábク2コПおえー示a字3Áい表d漢3dX0fキÁ",
+   21.9,
+   30
+  ],
+  [
+   "示0字YXfあ.Z字aク3。bおあう0ÁéーいケケクコbえいX,ÁgcdaいえÁカ表ñXc示え.えeр3Yカg表1あgキZé3gえい、、うあコéコ",
+   56.4,
+   73
+  ],
+  [
+   "ああПZc。 П.éé3 えр1dZ示ケ.gコ-ケいえ漢bう-рa示うe。ク-2cXあケe,2Z示いカ eрえр2、Á表-えc示1。表1ー0.コdaいbZ 表示3。Yfうb、キコ-XうX.-えрえgbキZe表示ÁÁ示d表カéえega,Прえ1b漢",
+   90.2,
+   123
+  ],
+  [
+   "カ表示お0あ示1い字ñ漢漢ク字,0é漢あいえg1cクé示え表ñ,П1ー字ÁbZケZえП3fえÁケい。漢ケキfYキZ漢いク字ーрé,表-2字cコ。,3うキ字2dccカZÁクñ0é2キい1字カ、表Y3cf、コあZ。うf-b-gいgう示 Ágえ示f0、Yキ。c表おいお2",
+   103.7,
+   132
+  ],
+  [
+   ".ñ-示コéÁ カYクZe。0cée示d、-うあ表ñケ表示0f3bキñdーク-クñ示f3字あ。カ.示カbいñえcaÁ示рbÁう示Z漢えcfえ漢Á ÁX、Áカegケ b0,字2c.-dbキ20g0eрÁbええ32いク ",
+   78.3,
+   108
+  ],
+  [
+   "カ。fー.",
+   4.1,
+   5
+  ],
+  [
+   "うdXZZcカお2YいキYY字d漢П、3漢クdé漢cfg-。コ漢うe1、é3カケ,Пえあdbfえ3-bПcクgXg1キ.えaあケZ、表カ2ñ2Á0漢。eÁえY表П2字b示р1",
+   63.6,
+   87
+  ],
+  [
+   "クー示、ñいñр 。Á-え0ñキfXキZクÁえg-字.0。Xー-X3,ñgc表ああいYケéえ,.,.d,。示漢あfえXコケ3Zñク",
+   48.4,
+   65
+  ],
+  [
+   "Y。f2あおрП-1р。字ーコ。b。うあccfおXñ,,éYおрうf.あうお0-ñ3うーeg表ク2示 .いうカ-YéえーdうрカeXd1コお表表コ示。 aa、Y,.éカbZefク,3、クいПケカeПク-2cП",
+   77.5,
+   104
+  ],
+  [
+   "12カ.、ーコeケ0ПÁ,Zコ字.cカeeキ2ケ0。eYeYYed0рク ñfうカXgfñYお表Áé、рうñÁいコbコクaキgうg bお。ケgおbカあXbえ-р,ña。あう2",
+   63.2,
+   87
+  ],
+  [
+   "Áケ,.。コg表い表é。おキ、お.éケXえ1añZ-Zキー示Zー2い漢コー。、Zう示 、カキП -カÁX3рg22表あÁ3 いコXb、,cdZÁП,Пコрe字рえう漢f0。漢Y示3bクえYfあ,aおg示あ表cé",
+   79.8,
+   105
+  ],
+  [
+   ",コ.うケ30漢  、う表3.cd1表gクcケZ。いf漢、- ーaケ。р漢a字キえク1,X0字え示カ1あe22eП2キÁabケZñ2,aうキb13クう、ケカ、1クadéケÁえキケXc,ccd示aあおコ0キc.dfaf、いПいbお。3YcécXc1.カd,い,dーあえñ",
+   99.4,
+   134
+  ],
+  [
+   "。表えク表ggケÁ0fYbedあいdce示ーY表П1X、YÁ漢01お示、。X表,Yい,うZカあр示ケYクbい",
+   41.4,
+   54
+  ],
+  [
+   "いYZあ示 dあお2é2,Xコ表ケрクいc1f示dZéañ0,表d漢Y-おカ-ケ",
+   29.2,
+   40
+  ],
+  [
+   "うd13fg0ケ表р表XYa。キ3рb キーキр キр。aう表示1deクうケ23カZ-eedПéÁП,キdうрえ字,d。Á表Y-ク.キXYクYcう。。あgZーああクあgキYÁケ-Zñ1示П3コ31g,ррf3あbい-うカ示2afПdd,1Zお-Пd",
+   88.9,
+   124
+  ],
+  [
+   "é.,おおえ。fい-bb,",
+   9.4,
+   13
+  ],
+  [
+   "f示Zcñ-dえПe f-いg,e示3c.う33いえY、egあコ字.コ,.fa表",
+   27.9,
+   40
+  ],
+  [
+   "Xg,éX、示b字漢2示",
+   8.8,
+   12
+  ],
+  [
+   "いY漢Пceb字おいfñcケg、Z0えcY、р2。示字えーр-dр3bクXПg-えñрカÁ11éおカお.え、ZÁbрキお0ク,字え漢Y表.eg2ZZクП3表ーいñéceÁ.Z表コ2ggXZケ あ2ココñ2éク-おéZ、あクえーう",
+   83.9,
+   114
+  ],
+  [
+   "。いfえ3ñあfうう、2字édお,コ30、.い示Zカñ2あ。e-géaう3f0お示コbéケークgÁク字-コ eカキおえYgク",
+   48.1,
+   62
+  ],
+  [
+   "a3。ñXク2рキ示g1ÁZーYfYр字.1コgあ キ.gカX-うおfカÁeキケ-d字0クÁ2カZ1キ- 、クコ1あ、р,カZ aカcあ-П。。ga-お漢漢キ3うコрÁう1字カ.éc あñ0f表字dキрd.c2.ク2字 0、キdう。fケX。ebうコ字",
+   92.6,
+   125
+  ],
+  [
+   "。é漢X漢3рdうe、うfうрП、、漢カ表表ñрZカ。コП、カ3示gр字表表gーい漢ÁПdYeケえ,a 字漢dñX1géお漢  gfрあキe、2。ケc-gえーfいあeうコあ",
+   66.7,
+   86
+  ],
+  [
+   "рd20éク3表.gbeクキf,ñ02Xa字、.-b,ケーbカ1.コf3、、ケП漢Yコ示é",
+   32.0,
+   45
+  ],
+  [
+   "表рあキedce.表X2示Y,.カÁé表bキПdcb。あうクZd.カコП,П1dÁñ-eカ3cお,カ3ñaう示aクおñ0ー1ー漢う表éカcé0П。 表géaケケaП、う-рケ示.ク.表,Áお カ字YbいクーコcZキコ2漢字キb。ーキg表 Y.bc。.Y edП",
+   95.8,
+   130
+  ],
+  [
+   "Zd、Y、クÁÁー字漢0р、20c",
+   12.5,
+   17
+  ],
+  [
+   "é р-gdうケ.Xcé字рébケcgカーZカクf",
+   17.4,
+   25
+  ],
+  [
+   "Á.カカbg,ーñYe-Пー1eZ示Á1gキX,",
+   15.9,
+   24
+  ],
+  [
+   "、13 cX-ケう示dカ-Á。0ñП表いeñ コрр、コaa。c示字Пカf2ÁZーÁいXXcXa、bケe示ag2рキa。e0ñb2お、 eコÁX示рZえええñえ,表コ2キ示ー0-Пえр示おae、漢お2cd漢Yあ。3-うebいX示キñ0おñ表00あécえc2ク0-3ー示",
+   98.5,
+   134
+  ],
+  [
+   "漢コZg.2 クう。é.ñ3fケ漢ñbYカいÁ1表31eいfおケキ,。ケр、-adfg3.ñр示2おカ.1 クカñ、Áé1.示bП3gПケaカ。う. é20é2 Z、3X、い0い表,g字X。ーñПé2bb、Y.キefえcあÁ、漢Yえe、えdカ-漢Yい示キ",
+   92.4,
+   127
+  ],
+  [
+   "。示ククZ.ク、キ0.cコ.eñキキ漢.カf",
+   17.5,
+   22
+  ],
+  [
+   "ケキY Yう,dñgd示キ表。eーg,gc示aYういうbX漢ñП1d,う",
+   26.1,
+   36
+  ],
+  [
+   "-ケ.é.漢漢éおクカ2a.fр、Xga 漢éÁ 0コえ0Y.示YfÁ-キZ-おうa-YÁ-YXfПfー漢いえ. 表ñー,キクYいП3ñケ1Yケ、рえケdÁe-gう2éa0ケf-Xf示eう,ーー字01クé、示い示XП ñーcケññéр3漢ケいfう",
+   88.4,
+   123
+  ],
+  [
+   "表bク漢表表いキ-うf,字キ。dあñр.cbd12示d,字ケ、2ПZe2え表0déY fbdクキП3Z1漢ーdрéおa0cgdfgコ,ーfрZ表字Zえfお示cおクカお,",
+   61.5,
+   84
+  ],
+  [
+   "漢fいb3gあ、. ク字f 、いb20。、Zう0é-a。表cbあ.いb、Zña表Yg,ñえ字ñいク表efaéZñd -字コおおa0 éр1表お字рYYd表Пキキキ2示b字.2カ、、d-eYコ字3クZ-えケ.うñあрう。おñрfお ーえ 1あえ0キ-рカキÁ Пいカ。0字Yク",
+   102.8,
+   137
+  ],
+  [
+   "f-3字ケ2dbX0クうZお,え、Z1キ0。.。キ1Xр01ケ。gえカうрYおfえfgー, 2320ケ3い3Zキc、face字3g,-П示cZYdキあÁfキ ZあZ。3おd3Á示gあ。bカ2え1ñZうケр。1aー漢Zーカ.3bfコ、b3字表い,コ2Áa",
+   91.4,
+   126
+  ],
+  [
+   "eb gいffキXXケXい-eカ..、い3う示gZ ー0e0afクカ字漢Á表う2、い0c字漢キbクキおbZおed表32f1コえ1aコ1-漢.ー2",
+   53.6,
+   72
+  ],
+  [
+   "ñ、コ3カク1 いZ0いカキ3え、рcXc漢お3.1う",
+   20.7,
+   27
+  ],
+  [
+   "c éYa表acカキaいクXケあZП3,Пñ0示字漢bc3gう1é,-Z Á X0gカZYéc示漢ñ.eebケeccあé-dえПf31おあag、漢ーケカbbい。",
+   55.7,
+   80
+  ],
+  [
+   "ÁカñY1gd示ケ1bコーキbうéY示ああ示あうク,漢gрZキカbZい1字い3表漢ñbg 0漢あうクd、いc、表2.キ,う、Y字рcñえ字いえc表.ケキ,いfクYカ ーbccおいーククおキ-0あ0,é30ケ.キgキ1.1gñケ、表fÁр1示キ漢カ表gY示ee",
+   100.2,
+   129
+  ],
+  [
+   "П-あdcрコПカcキうg漢ケ、 gрaZgÁdagñaコÁあおПéeXc0おXbケう字ñ。ケ。、ケ-c3dキ漢2dい0dケ,示クZ .ac漢a XXXXお2ク-2.漢1い表キYaいう0Пcあ1漢クfa3漢キ",
+   75.2,
+   104
+  ],
+  [
+   "aÁコ0おあ、.añケケ2キe1Y Zf,1é、П、3,カケé字Xい.え.gケ e,ク、えcñY-表Y2ク表ZñÁg ZПрケñ2ケYえキ0あコいXいg表ケキbおb.aaXfえeえdコgg0キ字ñbé,Xあñ рbコ",
+   77.4,
+   108
+  ],
+  [
+   "示f.eYYえ、ケ,aおП0、表キうYZbÁ字コ。d32クéПрÁ字Yい、d,。 fキÁう。ZーZé字,fYコ-あ表クe示gcケあ,あうПaえ,漢ñ2b",
+   56.6,
+   76
+  ],
+  [
+   "рgXc字示Xfコ2ПÁあf。fおキf,字Zb、,、gケXbキfñd1いb d示Xいクfdé漢 クaПc.ケe,クあрカコZeZ0ZココカcZ  。字、Áceうケ.",
+   59.1,
+   82
+  ],
+  [
+   "、aZーf,c表d字30eあр12.Á字う.рZうрaé漢コ10aYカПXZ示-,bZg漢g、字р示2-d3コéコ。ー3ñéう3Xe、a,表a.キ表ーñ。ーYf0、、é漢ううfdコe。П2うП漢うクñcコー.é漢-示えーい ",
+   82.3,
+   112
+  ],
+  [
+   ".bÁ2クaf うコ,い.ク.e .2X1いカb、eお示あ0fÁ2f漢.漢0g示ーéc0-字ñр3示2dケрf字、3い 1え漢gñ.0  お2YYП0cd fe32éクあう字0え、コ表П-Áえ",
+   67.7,
+   96
+  ],
+  [
+   " 。,キeケПa.ーÁdee。いñ3示あc漢クfえ-。-Xd1キ",
+   23.4,
+   32
+  ],
+  [
+   " 表。éい 漢2えb、Пキ0、c-Z漢,。ZXП字 .g漢fd3 0うYd表Yéあ 1 カキい示f。2ええg-いZéあ,éーク示Ygあク3XeZYカbキc 。カ.字う、ケコaÁうééYカр33dZ。b3漢рうお.おカ、Áéeお2コケうキ1aうbcうお表、 рñbXñ。é3-ケ",
+   102.5,
+   138
+  ],
+  [
+   "р漢,ク 、П表eカéÁ0ñいП,表ーZ .aZрカe漢.ーX表-é3えe。affケコÁい03ああgП示 あZおいおb。e漢ñ3ñ示クコ-bーgキ。ケあコbÁ。32、Zf。漢え、おa、d、р表。字うcあ0お。b。ー32",
+   83.8,
+   109
+  ],
+  [
+   " aZ.おñ表0いc-YéいП表漢dキ1.Áрeえ2 Zキ、",
+   21.0,
+   30
+  ],
+  [
+   "カ, 漢ZXお",
+   5.2,
+   7
+  ],
+  [
+   ",うケ-、。 あえ 0い2、Yed33Á示gd表eag,ーいÁñgfーbgñ。ñ。ñb-えe-漢おcZf漢示あ。- ー3漢e,cXうーa-YcZ,示ñ 1d。表é漢い表カう",
+   62.6,
+   86
+  ],
+  [
+   "キПef漢えい1ÁコeafZ、クрfñ0cお-あおр、égñ漢Xéうbコg,。d示0Á表ПX,2えПa-1Yク,ケ2 ケクあb3ПクрクfX0b示カПク表Zいfe漢рe",
+   60.2,
+   84
+  ],
+  [
+   "字おéあdрーー g表漢adY 。.ーñdcケcうgfーXカ漢X3、113ПbX,YY漢.いÁクgр",
+   35.6,
+   50
+  ],
+  [
+   "字ñ-2表キY漢e、Áfおa0132dクcキñXうあ0キП0カП字dキ字おコñあク表X字a字コーケgおéキaПeÁ字,e コXYÁカ3aえfおう ñZc表3ーおb2cコキ-Áうい字-d表あいカñП0cい 漢,Yfク,コbf漢 рgう,Z1表éb3Yñ",
+   92.2,
+   125
+  ],
+  [
+   "お漢、Пうお クー 表3a。р.表П。お字漢2カー -う,あ,eр漢ñ示ПZーう0Xコcba-fñー33漢aクコ、ーgПえéク0éえé表。2うあキ。ーあキ,カc.漢b,П漢Y0キf。bYñ3eeZfñおいZcрccП.",
+   81.5,
+   109
+  ],
+  [
+   ",0YÁコ.aÁケ0ffい1ケрgカ。2コ-お332 。 コрコあ.",
+   24.1,
+   34
+  ],
+  [
+   "3。1  beコ1éケ。お2р.dコ字XZ 表ケY30Zーコ3カeお示.Ádおキ示コ字b.,ーbgX",
+   36.5,
+   50
+  ],
+  [
+   "。おおÁ漢示ПXY3b字2、Áр,Yクう漢カcX漢ーー-。えー1、示あgÁケY3р字f,キcП表gg。ñññYÁああ字。é0gdクÁ示Xおえр、f-いgfeY。え.クあf、cコキbñ、ークb,ーaケÁケケ 、2П0ケñe",
+   83.5,
+   110
+  ],
+  [
+   "a示3-漢éう31コé3Yрケキрいc.-いb,.Á字1字漢g漢漢示gYc。うおрケ-ñf2cY",
+   34.5,
+   48
+  ],
+  [
+   "Yカ,Z字キい表おえ1う0XeいおрÁーe.22é、、示0字fac1ПÁ2キ3示ñ漢ーケコПf表1あÁあ表-П,рcdコ漢字ケр., キ é-示2ああ1字 13d gg0示カー,字キコg。ーカおeр.Áい示。ーdр 、ーいféXあñd,表g3うрいdd、30あカ",
+   98.2,
+   131
+  ],
+  [
+   "рクПÁdÁ漢X-c表あПコケ-ケY2Yрークg。12.1.рÁいあ。ñ字e示ー0-漢ケdрク,キb1うb示お-あクーcfケfbfういeYケX3表023f 示Ác2é。a,表Áい字カケ ПクうÁcé漢ク表0-0いd",
+   78.7,
+   107
+  ],
+  [
+   "de- おY字13gケク表、П、X字a漢рñÁX032XeÁココ3Z3ñカY2ñケg-ñカコ,1字い示Z表ーÁрえ1",
+   41.4,
+   58
+  ],
+  [
+   "ñ",
+   0.6,
+   1
+  ],
+  [
+   "рbコé00Xあおケ.0éク示-いク,a、0ññYうキ、クa。漢Zc 2あÁXПbケ1コcえÁケfgいカカZ、b。0字ÁZ2",
+   45.8,
+   62
+  ],
+  [
+   "クg、d2あううfрféお、3うY、gрあ。2cñYXキい1カe-え字ク,ーえféい字3gg,。あカПggい示漢Á示ケÁd表う示Yー3-ーÁXé",
+   54.9,
+   72
+  ],
+  [
+   "、キお.géケカ",
+   6.7,
+   8
+  ],
+  [
+   "クcキ-ーd示ー表カ.3XカキÁ.П字表e.X0、2ケП,eceい,,Пeコー3。eえあ,fえfПーZケd -カあ示XコgZeXコ。うbfX.gXコéeキ02ÁカÁおррお23.éキé12aY1カ",
+   70.1,
+   98
+  ],
+  [
+   "aケ2fZéÁ、bコe3,Y、é",
+   10.6,
+   16
+  ],
+  [
+   "カé示,ーÁ字。a.コクÁZПgいñえñZおaクい-deY3é漢Á示3漢示示あXうa.字あ表Z0efいキcう ,あfacクいえ3。d.。字П ",
+   53.5,
+   71
+  ],
+  [
+   "あいaeX.0ケ示Á3ece字いキあadXコb-ñー2gえYおñあキeaПコZク漢ー,クキY 3 0.2 字-ケXbe.aおр示-ÁあПク3カaa。クéいY bé,Á 示、рキXр3漢YПg.e漢cYcbコ1éПaう コあ示",
+   79.6,
+   112
+  ],
+  [
+   "aa2ñーXZコ0あdク表XZ,カ、f字d示",
+   16.2,
+   22
+  ],
+  [
+   "いあ漢Xカ-Пおéえ。YうクaZいПdえbえ字コおいう.コうрПñZY字えaうÁ。おコП0eYキfZ-字dコc1ggрXケb示1ñÁaПクbcえÁ",
+   54.6,
+   73
+  ],
+  [
+   "えうñ漢カ示g示カ表。ケーあ.示-ー.ba0aabf1Áケ0YZ,cカZé。カー3ーケ示キñПрお3えキ字クf2рefキdケ",
+   47.6,
+   62
+  ],
+  [
+   "あおñ3え示え,20いÁZee字表表e。р字カ1お,ケ,,.おf3.2うddあえ字 クク、示Пe.féあケПÁ、いケXーÁ,えあクーcÁ。コeéうПえYコ。 。",
+   62.0,
+   80
+  ],
+  [
+   "éacaーée漢.ーういgÁ示。dX0クñ漢é示いX31eキー3示、キ g.キお、あ1ПÁрX3dрd,ñコ0Xd-Y",
+   41.9,
+   59
+  ],
+  [
+   "aうX.コe漢ケ漢漢dñ表漢うケadр表いП.gcえ3クいあYeい おÁえ10ーcキр",
+   33.1,
+   43
+  ],
+  [
+   "a示Xあ,漢 ういええ02あddП字g示1ーfd示1,ea2。f漢--Пクキ コ、漢示 キ-abえb3",
+   38.0,
+   51
+  ],
+  [
+   "コ示表3コ漢。e-キえПい字bクZ0a表1あg表えXcキいお10.Пうい1Áカfキa",
+   33.0,
+   42
+  ],
+  [
+   "字e。gあキコおカéé0a字.うZ表ñコえコおカ字クあYgケgX示0ñあY.。おYコクあр漢ーうあ、ñいaП2おカ-あ1カ0クコあ.",
+   53.9,
+   66
+  ],
+  [
+   "gaÁf字gカ3あ,Áえクрр表bキ表a.いーケえ示aーキ, -ケрeПcÁ-示-cgeーé",
+   33.4,
+   46
+  ],
+  [
+   "示い1.漢カキñgう えキñ.Xgケ示ZÁéXいf字 dうコXえeé3dcおーcaう示2d.字表10g示あ2,a、-р3ÁeああおdY。01ーケコрa、,クYgdcb3い-あおあ2表クーう示.ab、a1Y.ーうケcカ字XY0ー0、",
+   85.8,
+   115
+  ],
+  [
+   "Á、,ケéコ",
+   4.7,
+   6
+  ],
+  [
+   "おうZ1,d。いZ表え.af.えキ.えe.いキéÁ。コ漢21うク、.",
+   26.4,
+   34
+  ],
+  [
+   " 2X字示рケ、ca示0クcfa2カ表dÁコg字いカ字Xケあbр0漢カñ表ーg おいーр1Z,dキカZ、aおa示cコ.3-字う3,рfa ー表。1Yコ0 bfコカ",
+   60.8,
+   81
+  ],
+  [
+   "クñg。え示表、 ,カカ、Yñー字é表2-0éうaカXキ漢クрñb示ケコbébÁうカéえ-Пébおbい。えcク,2あdр2Пbキe表表表aー1,cうZZー字e漢お 00キ漢表X示c、03あfキ漢、YcクーÁうZ漢3漢Zク",
+   84.8,
+   110
+  ],
+  [
+   "e1カおc01-お. рーおX字b表い",
+   14.1,
+   19
+  ],
+  [
+   "コ-漢うñコX.カカgc2おg字カーр表コbおZéー漢р.e。、eえdえbaaрーceい20fケ-えY Xケ表漢3ZYbé,fえc示ñ表рあП 、g示う0字ZYケ-g字bクケ3。、、うÁおクр33.2 10いae漢b字рÁñ字eÁ.Пあ0え",
+   88.5,
+   120
+  ],
+  [
+   "a3Z.ー0あ0字рZÁ2いП。ク漢う,1aコ0、,ñ0カ、示Á表表Пgい示ク,コ。クキfいカñÁf示ñ、р 表d a30ÁXg示えZXうéえf表示、えb-キ、d2, 1éр2あおX2いおÁ。カb漢203,a1うコ示.Пbコ2おおカあéキ えÁ,コ、0えコagП。表クé",
+   101.7,
+   135
+  ],
+  [
+   "3,、XÁ示字 漢dXY-表,カお",
+   12.5,
+   17
+  ],
+  [
+   "お,3.お",
+   3.7,
+   5
+  ],
+  [
+   "ク-コ。Zñ字カ表ebYf示d示2.。表ce1",
+   17.2,
+   23
+  ],
+  [
+   "ーキa,X2コ2コZe éf示e あ0コÁ。gdaПいY漢カÁ。、ae-,ПZ2字示あZ示い0b字b.3。Пd、カe0ケÁaX1XП.,お-ПeXgク表表eaYケ示2示egケ-示dПキキ-fうg字рカé.、dう漢い、漢d0 -a示ñ漢いいgÁうクÁキ表カ",
+   93.2,
+   127
+  ],
+  [
+   "。.示Y0a1Пケñ,cク032 Y字字féキé示3b示 b.3ケрおñ字cコいキ.示え表рーカ示0字いキ0、d。Zコあf.ー1Пー-3aうえe,é",
+   55.1,
+   74
+  ],
+  [
+   "うZいfZe0egえg3漢cキé ーう、うрgZddえ0fキ字字bコ、рカb-字、-字キfク0,示éÁーあdカg",
+   42.1,
+   56
+  ],
+  [
+   "表b示.30クう3-X3カクé表 Пクコ。f表字g示e0fえÁcカえう2dрク,gいYク。ケПカカ,。3П示カ字いa3。ケココé0、キc示。cZ2うbbñ Xeキー示表ñ.310,,рñcえあñコZПgdcbコ。aーいcZ表漢おおい。お示Пう",
+   92.7,
+   121
+  ],
+  [
+   "ccえ ñキカカ0,,3-おおa0é.ー2ñgeé Ád。ñ,рÁYgd表0fえñ字字表示Y02ケ、ケ漢Áñ.ーcケZ-Zキ2あf漢あカXキうZ20Áb。Zbdお0g,ーb,-字字ñあ表うр13、f字ÁYdcうキcケfケ10ПカZfあ",
+   83.7,
+   117
+  ],
+  [
+   "表ケ-рキ。ñgП01、-g示b,dカÁク0рÁeПñ0XYaいab3éキП",
+   25.4,
+   38
+  ],
+  [
+   "い。おZ、рZeコ111fd1é2表。éf1漢Yd0、e。-ケ字0漢XYコ.2X.ñ示0ñー.うag3fféñрgрf字ケcрéf示示eうえキ クうb1ñクéコ示表рр0eいÁYカрうコ,0クрXええあg字рñ表ケ、Á- Zキ3П3Пéうfe",
+   86.4,
+   121
+  ],
+  [
+   "いрÁうキñрg表eП示bПñ字bZ-рр, 2рПケ1f2cあカ漢b0Áーー3Y0おえY示cク1eXカ3コ表ケbーfa1ñ示ggクーe示ñ1キ",
+   51.3,
+   72
+  ],
+  [
+   "お.eおa éd-、字漢コaおあ1ñキZdYgい字示Xう.ケ。字.-お1キカÁクñdÁeég-おÁ表Á-カadクgégー,aーあー.Zえ2d表X表キÁ0ーケc表示ーeキあ。.Xbえお-カ2いう1示あおee表Áe-рgg232Z12П0。c お3c字表示。コé",
+   96.2,
+   129
+  ],
+  [
+   "ПおÁえeあいfケカカñ. 。- あコ表う。feXーfーカ.ПXfキfい.う字1",
+   31.0,
+   40
+  ],
+  [
+   "X、クcX字い1d表。Z0eadYéрいう",
+   15.2,
+   21
+  ],
+  [
+   ",рキク2Áfあおeうñfñ おZえéクéい表示р-カ示 、f、gXegр。クaう3表b字示Á0コ表示3XいX。うあПñ3Á字 コgПカXー。Yb示うe1aПрñクYÁお é3ケÁП。.いお、示Áコい0、い漢П3示Y表う2カ23キYé.い.Пう,eéa10えカキケ表。",
+   101.2,
+   134
+  ],
+  [
+   "う。ñコう 、えéрケコ漢カd 3ÁП示-。c32ーÁрaク,ー示あcおZebрーコY3 f13e表お3a。П",
+   40.6,
+   55
+  ],
+  [
+   "うéえ、漢カうaいр示YñコーうZキ1ПZカカéあd1Yカa漢ПÁe示う、-ég0、示0Zえコ示カdXр",
+   40.3,
+   52
+  ],
+  [
+   "2うZñb.3ñ。cーケ、ZーケあgÁ",
+   14.1,
+   19
+  ],
+  [
+   "おé。Y1あX e漢ñaaコf0カーbキ2Пñコ キdえПーおcキい漢1. キカキñーПé示X示Пéf1。コクféd漢.ケ-,eあ字あ表2キカいいケfgc漢ケあ表dケeñр2-カキ字cえおñZdケ、,ñ 1f,geカ2ケコい1Xéおf示X-X示ÁYあー示、あZ-П1お3-e",
+   102.8,
+   137
+  ],
+  [
+   "-b クえ表e3 カ、Áうーお2示b 示f.表字abecうXdコgあXa1aр-1XコПgñÁd-。ケキコaé。р漢d表。ココeコ",
+   47.9,
+   65
+  ],
+  [
+   "キ3表おあa字クカfケうрe,Zー1あéПXク3aう2コñ gaケÁПあいZうコdー示,b3示えdキ.え2рコカキコいXクZ。えクр表え示クg、-Yキキрうрキ.aえクñ うY-コé字 3dう-b コbカ",
+   79.0,
+   102
+  ],
+  [
+   "-a表.あ0YñXacうÁクXクbdÁПcXいéc13。X,c表コうр、da1Áあ,рケañクーキああカ。рい表ーПあdg ,いZーaあXa1 、、おいク表字fñ字XYカП-0漢0d示ZdえあП2рeえカgコbgい漢示ーえZうXY3あクaaコ0éaーコ,cfZ р示efÁ",
+   99.5,
+   136
+  ],
+  [
+   "漢。XZf-ñYfケ.うb-.えケキあキ.3,お,おaケd.、示ーaПい クあc。П3Y漢カ0c.字2Zbー示,.р表字ケえ、0、いえfÁcうーПカーgケññXおрébク0ñいeクcーÁ р11П字。",
+   74.8,
+   100
+  ],
+  [
+   "え-b示Zー、fÁa2キgeカd1キコbあ3fdcéえg表gえーあgいコ,ー3",
+   29.1,
+   39
+  ],
+  [
+   "。g3éb、bb1gえい.ー3え,いgうñいキП2Zéfいñクークキカキい,dрケ.,bクキfいケクコÁ2あ、X。Yあえ0表éうñ漢字Y1あケ字рП,Yううbう1eY示a表Zf00",
+   68.4,
+   90
+  ],
+  [
+   "Xd漢うキ字éZ-漢ea漢カ、おY示egい漢X",
+   18.1,
+   23
+  ],
+  [
+   "1,示カケ字,f1-えcg漢クcえédいYキええYñé",
+   20.2,
+   27
+  ],
+  [
+   "漢Z.bYあ2,お、3ー表cえ。cクあえいお,b.d示ñ字1XÁ,えП",
+   26.4,
+   35
+  ],
+  [
+   "、、 、Y0いñZ,Yえf-あ2YいYefおYク漢e。カZえПYc キрa表ñÁうーa0漢。gрZ2Yク漢おカ",
+   40.6,
+   55
+  ],
+  [
+   "Z示コ、31おあe示ココおーークおÁeカñ字d-,ñえキgd1おca漢コー",
+   29.8,
+   37
+  ],
+  [
+   "g2示、Z2ZケコカрいП3いeーéクéрZ2ク3コう示ñあ字ñéいカdカカbお表クえ0Xキ漢うр. キÁコえ3うコう3おXー0Y クー3あ示g表 ,あcケ,-漢ñ示おрカ字ええケ1dあコfえc1字3,eП漢ケ3カカdñПえf、fキXaéうéキcクaお字fрdñ表b2えe",
+   105.0,
+   136
+  ],
+  [
+   "カ",
+   1,
+   1
+  ],
+  [
+   "",
+   0,
+   0
+  ],
+  [
+   "字2ーр示う0baZc。e0gXお,cñéc-ñYggñXbカコ、3dあПケ示字ñ、表漢Áあ.う Ácーaコa ーe f1キdえ21-う表ー2カcX",
+   52.9,
+   74
+  ],
+  [
+   "é,12,示1bい2ケ0.、あコクう2お、Yー表キう1cキПgc-aa おうあc,ñ示おÁ2おZgрadケéY0X0いえ-ー0おÁ",
+   47.5,
+   65
+  ],
+  [
+   "コケ漢3b字え,.-ケ漢añ2,ケうー漢31お1表おñb. a。Zbお-П313éい23,キ あXコÁd3 gいbрZ3",
+   42.5,
+   60
+  ],
+  [
+   "示0クП漢カえおÁあ1cééクカ表ー おaうbÁ漢b2ケñキñー字-示0fÁaYññgー表キXZY,い1éa,、3キр211うキZ.eb字.3漢dÁカbいーcい。рgあ、、Yé ,-3あeク、0お示。ーX漢XXécコZ字-ーñえé、édいコ",
+   89.4,
+   120
+  ],
+  [
+   "。éキ-コZfX.3cコXñ、,eñカカ.1cПñ示ñÁ示fいキYé1ーい ñZうeいケ0ケac3示漢表ーケ。-カうお示漢えñいdコXgあ示éc.0。cうÁрc2クd",
+   61.9,
+   83
+  ],
+  [
+   ",ケあうケ。1р3コXecー表 П、いあcYé-XébрカYZ.示漢あおお示漢b,ñ漢、ÁーコZカあ 0aえコあce、 カ、,コークZキ.e3р02表éいbé表示0示い11cうe g示c-いおう漢ケрeé0ÁÁ",
+   79.4,
+   105
+  ],
+  [
+   "えÁケeZéf33Xégd,う-コ。漢コ-ñ3ー3表р.cbコf",
+   22.1,
+   32
+  ],
+  [
+   "ココ,キ字,00ク漢字。gいbр.え--3ー字字.え éキうX,d示 表 gÁ漢示おXキaПあ1éeあ",
+   38.9,
+   51
+  ],
+  [
+   "П",
+   0.6,
+   1
+  ],
+  [
+   "お 表éZ字字. fП字1-う3漢漢えキbП eコー eñYYク1コ0dいケр ク漢Áb字Пa,ーカ表キ字é,いコY,ÁX03。ク1ñ.aキ字0いう,e1、X13Y。Á漢éケa。カ",
+   66.6,
+   90
+  ],
+  [
+   "。お、0Y,  2ZbcXÁ2いおえdñZク示рー0漢-2えéクおう-",
+   25.6,
+   35
+  ],
+  [
+   "Y3あおfПñ表示いー表Áうcñc字いрあ- р1いÁ3表1aéーY,2",
+   26.1,
+   36
+  ],
+  [
+   "あПカキéおf-お2字0キ字3eコX0ークÁee.Áク ñカр10おクéñПñbÁ。 ーcÁYZうZ字d,、.うYZПケZ漢-0う、0bg示コえ ",
+   52.8,
+   73
+  ],
+  [
+   "-ク.Z字.ÁカクX漢字f.d字おコ1Zうgコbうa示é,Xキい0字YÁココрg-。1éñ字0あ示dffрf、字3いПéう、bÁ,1、ПÁ,1おéПeい示え漢-ÁXうdいcうПケ。 示00ク。うカ示キébク-、示字eいお23。あX",
+   87.1,
+   115
+  ],
+  [
+   "f3あgえ。カ。g0ケ Y-XрbZb。р.",
+   15.2,
+   22
+  ],
+  [
+   "afр12ñおえク-32Áキ。 ZおZ1Z字クコYП漢,fZえgク,漢あい-ñП カñcрeえ11うーbc。、ーうd示bクうカ02字コうZ表うb、字示egクÁ示え字ñ0eр22 Xあーー。、 c",
+   73.2,
+   97
+  ],
+  [
+   "え漢。ク漢bПaééあYéXd-0字-eー字.e うキ 表d。e.Z字うクf1あe dgXク-漢あク0ПÁÁff。éカП え示eZf,2Xc0ff0П、bカおрgキf。é、é字ñおÁ漢 カ",
+   67.5,
+   94
+  ],
+  [
+   "字Yf.示。0カ、ク0コうgcfXd、- 表3表1ñ.dえ-a.ク字。рПケ、1コ キ.gé。3示d23Пあ表geえgeケa-1dいe。うキZい2YYрП.d1X 表aカコрクc 3Yb表1",
+   68.0,
+   95
+  ],
+  [
+   "X1えあП2ククう-ñカX,表 aП-f1YрñfYケgカgうf3agZお,.aク。1クZñケキ0Zうñ示。 21Xg漢あZ字うYコX、Z漢рb0YZあキ,キえñケあeéうcY1ああÁa表おeクあaf Пfあa示Z ñお ーおおf漢",
+   84.5,
+   116
+  ],
+  [
+   "f漢表.c2eZ3字示aZーXg、Á字dÁg示g1 ーПコ示字0ー字あ字,.ПXcbñdうキaカÁ字あ表 え字-aaコ1示ううあ3クe字表éZéケfう1рbeい示,1bÁр。あカñc漢い0gbキe",
+   72.8,
+   98
+  ],
+  [
+   ",あうÁキコ2bfクう1ク ,うb3ケう-字お コケうあケ-お3é0コX。ПYい、Пa3ebdÁ,キcbbb1ñ字ZcキYケあ表.3ÁXПрcクケキ-.e.Xegキケあ示。ーキあeー3 рZ2.,ñgキZ1П",
+   75.7,
+   104
+  ],
+  [
+   "。お示。ーいキ,e-bg2Z示、é表gえeXあ.えーおいえ字おケ-おカ、Пc2éクコfa表ケbрXYf示f2f.d。eрg0aあおП.cー字字キéZbaケgрéé表う、éキー表、Пgあ.Zf0。XÁÁcあ-ñañ.Xрコg,b",
+   83.3,
+   113
+  ],
+  [
+   "うX 示 クいdク示bd0Xbえ,dÁ示d, 0ec 字YПク2- う,ケ字えe0カ クaXZñクカe,cいえñクéZえbXYñc 、字ー.Áf1cカ1字えП表a字示f字Ygbbééえ表キddケあa。お,",
+   73.7,
+   102
+  ],
+  [
+   "2Пケé,2え3",
+   5.3,
+   8
+  ],
+  [
+   "うYbお2Y.漢 ク",
+   7.3,
+   10
+  ],
+  [
+   "コい2cbÁク1П1-ーcう表fZ dカえрうあ3いf.漢ケbñ.Á",
+   24.6,
+   34
+  ],
+  [
+   "cf3字éい,あ3aケ écおgクコ3示おYg.,gい,表Yケうカう。ケ字い示2é。えY,、XaрケXПーZ示字、2キ-字YПあ0ー漢あいケXXZagカ表あク2Á0ケf-.ññ0-表32рおX字2e表示éf キП1рfg示fe、お1うあおc、ケ。カ2ケキあ3カ cい漢え1",
+   103.6,
+   136
+  ],
+  [
+   ",Yあé3カ。 1。bñ表表Zf示é.えbクéカ3gおコe b3,、da1う3表Пgafキケ表表П示dñ. a示2キカрñコ2,1え03 漢クñい.gYeéー、a0c2、示う.bcd、カXえコ漢20表Yい.рeおー。漢え",
+   80.8,
+   110
+  ],
+  [
+   ".漢あ3い、aおé0漢ー.Z表Yキ。d1a、カ漢コ.字g。1、f-カ字Xいc表féÁ2おえ字キ3ク1あ-dーñキbうÁ-カÁケクおeク、えカ0Y",
+   56.7,
+   72
+  ],
+  [
+   " あ.bあgコZうéク ñク1bおいdXクク",
+   16.6,
+   22
+  ],
+  [
+   "キd,えあg、Zañрカbfケ2ーñクb,рいП、ーрYX0コえZ漢い",
+   26.0,
+   35
+  ],
+  [
+   "-,表お,ZクfXfñéカ3ケdñケ1うクaえaカc示示おクр。ée字。うZПーZおXcfÁ02Xキ-1カキコケbñYрあお2カñc。いク1い、表。表",
+   57.5,
+   75
+  ],
+  [
+   ".é表3a .ÁÁ 1クeクZえ,3ケgY漢ケaコカ1あえケコク字えいえÁñあ表キ 1fé e 示b漢うgカう、eクお漢ああカー漢字おおéカdク-3,éえéa,おeうgケ",
+   66.5,
+   85
+  ],
+  [
+   "é示3 ーうñ31漢漢ZZえ3Xー2ーカ漢 、おg表Á、cケ漢、Zケうé0キキケえñお、あÁ字ケZおfПП Y3キa-aefcう..d.おうY,déえ、Zあいcう 、ñうコ1éう字2X0YaÁ字П2aキÁ0",
+   76.9,
+   103
+  ],
+  [
+   "え漢0-コ示Zカカébコ漢表えc。。рb示,2Yいコ あう-ñ示3ZXñいрケbñカおñえZ。おñ1表表2.ケーdñcクク示.カ。コfédキZ漢éク.ああ表示Áb表YクYコdÁ1,0",
+   70.3,
+   91
+  ],
+  [
+   "表コ cいえda0ケコ03bキZいcédc字ñ示cー0キПbрcac 表éé2.漢",
+   28.9,
+   41
+  ],
+  [
+   "11キПfクbd。字cfXZ字コ,表3 あeeZañえ-.éc0рークb、う1ー ef0。aa-ñキfいカcПう-bケク00,ー-3漢Yカ.egр-d漢fÁXカ漢ZПbケcÁ3お.20ñg、",
+   65.8,
+   95
+  ],
+  [
+   "示うa0ggお示aП.ういあ、クñ表gあYрいクÁ,",
+   20.1,
+   26
+  ],
+  [
+   "YПコあY漢eおケえ示2いZ2.ñコ1П,漢cbféキあお 。いñbう字ケう-Xうあ,ñZÁあ1-YXい",
+   39.0,
+   52
+  ],
+  [
+   "eaあ キ.示Xケb2あ- e1コb,字あПいーeク3d  えいaクП-cー0う。1eキ、コおキコbÁ р、éコf漢カ、おえaaY0ケПП3-ー0キ示表ケおé字р3おcえ  えXрう2Zうキーbクdc3示-3рー漢g",
+   81.5,
+   108
+  ],
+  [
+   "う",
+   1,
+   1
+  ],
+  [
+   "cZ eY,2eクé漢2コ.eク-.f2、え表Пコ表お2dbーd 1、いПクーおée2gえdー.うえ1コ--コXおXいeb0g、aコY表aおいコПクX -。ケー.eXebd beXY字Áカf え漢f,XXあ. éÁégYい。 示カあキうキコキおーc、a,рクña",
+   95.9,
+   131
+  ],
+  [
+   ".漢,カcdgカ、П表-Xカう3表0ー、お,Xb漢0b. bケーf0あいf2П,- ñ3キキ漢、Xg、ケいYaÁéZ",
+   42.2,
+   58
+  ],
+  [
+   "XaПfabbañキYえgXケ3cクd字Y,え、-い3é0g2Á2ク3えПうえZクd3dあb2あうコあ。ZПbZ、0Y0ÁñうおおY,ケfコ2ZケXZ,あcカケd表あコfキ.c",
+   63.2,
+   88
+  ],
+  [
+   "、gYカえZコgコр、31acあ2キf示カg。Xé字キ、.ー2é3漢ПおdaXあケffcう、え,ココ22g2aコр-gあ字-.Z示おク0e31うbgえb.2db表-e、ÁaÁañ .あÁ,cう0Y。表g",
+   72.7,
+   101
+  ],
+  [
+   "え.рうい2キ字い2dおクい カおうク、ñ",
+   17.9,
+   21
+  ],
+  [
+   "キ",
+   1,
+   1
+  ],
+  [
+   "ケケ.、é Пgカ漢a、b2カрいケ2う bい-2eXあおあf漢字ココZおケZX示Xい.おПあg-、漢-いcクb. -おキÁdéc いÁfрX表コーコXう1dケクいXあb 、ñ.Xケ3f字cクーーПえрえあZ漢0 ",
+   81.4,
+   107
+  ],
+  [
+   "うえрba表рケキコカーb cр字ケ1рZ,。0рdр,カéÁいdрX示 ",
+   26.7,
+   37
+  ],
+  [
+   "字c字e漢bキ-、キ漢éПあう0いé1aう示рf 示。0おр,示13éコク1",
+   29.0,
+   38
+  ],
+  [
+   "П1Zえécc。0あñé.あ。 えbb漢3X1表ceえé、aП,コ、。ケ3ああdcクY-え表0р表1字ñg-ケ-うП c、クП漢XXb、-",
+   50.1,
+   69
+  ],
+  [
+   "dПgcdーキéYクñbÁ2。fい22えéカZрfお字ZeX字うZрé、a,ケ字えあカÁカ漢0П、Пコ、いbY。2c,.Áおコ、2édcコ字ーeああafñÁ3字カd3Y-コお。漢ク、.えcgg。ーー-,いええa -ーうрZ示ーう3рうc-示XえП",
+   92.4,
+   123
+  ],
+  [
+   "えcZ10。3d2Á表表字,カキ,Yいa.クébお",
+   18.2,
+   25
+  ],
+  [
+   "おbい-eZ,ÁaうY、えd,gXカ漢10,П漢カキ、,ーー,ÁYeggeああ表コ3g,Yeキ、3。gрい。ク示。表クП,Áケc2キ、示--。dー、.,dうキbク。ええX,う-、表c字dр。ー漢ceрケé表eケ、漢漢0f字字字ク,.Y-い 。ñあ表 Y表",
+   97.8,
+   127
+  ],
+  [
+   "Xgケう3コあ漢gП表Áケキ字いрい漢e字Z。漢ー",
+   20.9,
+   25
+  ],
+  [
+   "П YX3 ー3gカ。1é表示cケdcYa 、ケ.、。",
+   19.4,
+   27
+  ],
+  [
+   "1えケ表.ñÁ-あр示、 eрg0Xコ-ケおクコeえ示漢Áうe33Zgいéコ.ZいうdbeéÁ表キfZfY漢Ágeーい。あ 1dfコえZр、ñ.クe3e。いÁ.、。.表、示お1aX示fいキXーaX30カうXZコñéZ。キaéfXррーeえрケ1カ示bーXÁおéÁ0コケう漢3",
+   101.5,
+   137
+  ],
+  [
+   "deé2cうe,、Z.fいc 。e字X 漢カYZП,い示あ、表П1dXdキ",
+   26.2,
+   37
+  ],
+  [
+   "Z、cXbえーーえXП -クク-ÁbY漢cafe0d字Yрケ字Пf.éーрえc示2示ZXZ字--1コー,い.コ -2c。d",
+   43.0,
+   61
+  ],
+  [
+   "いécébう1キÁう字e漢えÁ.-e漢-字、示c,ケa。クa2漢éé、字あ,、cZおaコ2あ1キ.クb1コうい.b。。ZケaÁ表カé、gXあÁキрZ キケ表あ示 漢漢い表b3ケう.おbñaい",
+   73.9,
+   95
+  ],
+  [
+   "表。éあえXр字eいbクПZb2,カ3コYクーñ-eZZ2ーÁПcéキ.-ーおé",
+   28.8,
+   40
+  ],
+  [
+   "р1カbcdd。 字g1b字dñcーeZ,.ррおgケコcケd字Y éクe、,示コおeÁコ字3ククbキégあ字キfXいgр表g,.ーおい字う,1.faX ce",
+   57.0,
+   79
+  ],
+  [
+   "字 1dえ表fc示字、éいc2うПう漢éおbケéえキ1-dX、2コéうおgÁf示Á.ー字2Y-c3クeいрÁうキ表。うe示う1クП表cコキ字示é、eÁП2おおd,bc ÁーрcいZY f、う、う Á示キ b2おケр",
+   80.9,
+   107
+  ],
+  [
+   "ñ3コПえ、1р,ñ01あ1漢、 コY,1cおgー。ク.字abÁcñП。Áfあ-え0ク-2あ.字漢bコÁーえ.X1カ あcキ示bお1ううク字Za3Zキgc0あキ-ZñdーП3キXお aケ示-,キfいXう字dキカ1示daお.、1YZeおコうク,d.ケ0え,あ、b3a",
+   97.8,
+   132
+  ],
+  [
+   "ce表,.う。字b0キキaカéカYb示",
+   14.5,
+   19
+  ],
+  [
+   "表Á示おクうコーえZ",
+   9.1,
+   10
+  ],
+  [
+   "déキ。dう2XいZ0、キえ。e, YdえeÁр01fc2,漢おあ えe漢漢b éコрY表ñケ,ge.рXZfキcbケ3漢字2geY、あえ-カ漢-",
+   52.3,
+   73
+  ],
+  [
+   "お-示dXÁー漢示Z-表dñeé0クカрいえカcéコgキ字Ácキ-.。おa.表dñうえfキ、aコ0é3お示3Zg。、,é--aあр え,fコр漢f0П、コいa漢é 表ZZ表ff.示い3",
+   68.2,
+   92
+  ],
+  [
+   ".bÁ示Y3漢2クXあÁ.fケcdXコdえクÁbeПXクえカ。漢ケコ01Yキ示カキ,eケ、コ、 Z 字,字コ示い表0X0おрac示Y3 ,。キカケキあうお,",
+   60.5,
+   78
+  ],
+  [
+   "aрY12キcg。ケカ漢.表2キ,",
+   12.5,
+   17
+  ],
+  [
+   "キéコПéあ。,クeeいコñおいうé3aП カえ0aa表 う,おキdキZコおうéケ漢Y1ーbカgXf-3-aрZbー0コéあコ漢あZおПg字ПあXc1Xえ2あf 表お",
+   62.3,
+   83
+  ],
+  [
+   "Xあ,,,示漢bおрカрe2g,é3- ..ÁコおX30、g-コ",
+   21.7,
+   32
+  ],
+  [
+   "-うコb2céお2р,cgÁ1表字ñキÁZ -2eéカ漢字うПYX示ケ13、-Y、bお表表Yр漢漢П31dñZ.コfXaZあ示ñキZ カ-béÁえお0,漢2Xキいあケaa0。d字fП、Z,ad",
+   68.1,
+   96
+  ],
+  [
+   "ZカbキaうXdeコ2,,カい0カé字Xーあa漢aいdcññ",
+   21.9,
+   30
+  ],
+  [
+   "Zえg.Áケdえñ-表ー20クeコaП.YおあええーП.ククーケケうeえdカр2う漢カー é キ字あ漢Áえ表 コf2漢いñ示dお示cb,X,ーカZえ。2字dあce字,a1。え2éceY,ñ示え漢示0キあgéうクfgコcр う表ー、3キ いé示-う表おえキおクカ0-示e示。0う0",
+   109.3,
+   139
+  ],
+  [
+   "0あПケП.。.a表ñカрコрÁÁ2,bb。П表Ze漢bXПえキÁÁ31示コい漢おー。示é クÁ字うПZえYおあ-2あр 漢え0Yキ。afう1えケaa0aう1。3é0р.うYあえ字3.Пク。表漢ПキあbえあXう2字クああ字df漢いケñX.2bfクgр示-漢クえca.Zコ3",
+   102.7,
+   136
+  ],
+  [
+   "f表ココeeク 、fZ,ZñfeクXえコー0示ーYfえコうd",
+   22.8,
+   30
+  ],
+  [
+   "ñいZ示表3。gコ漢え 字2d.eおÁñ字р,2 2g.、コc、いПコa3-gあカ字字ク字éXÁfケ、-コ21ПうfXカa。Y示fXYñ-éc、う示、 12コい2表Zコ,0",
+   63.5,
+   86
+  ],
+  [
+   "Y表b字aええうaキ漢1ébーéカПえgñ,ZcПea.カ1aÁñ2.カカーccd,eい3X3ケП,ーあケ01ー1П2示い,éカ.g、Z、1、eZbおfПあb表fe.bコ表3う.表カb,3。2い字Пおえクあ.字クcg,ケえeegお.お、.",
+   87.0,
+   119
+  ],
+  [
+   ",cé-ÁfZ、ПXい-d3g",
+   9.2,
+   15
+  ],
+  [
+   "Á3ПaY示いa-漢いaÁキあcーb1表e示,рク.。cYрd0カaéc",
+   25.2,
+   36
+  ],
+  [
+   "ーрb字Zfc0。キキうキcケ表ef-Áク1いП漢ñう0рケ0コéー-0、3。ÁXрい字fbcカрcYgーうい。キ字え,いg表c、字いd。字コécい漢XY0表,0aおZf",
+   64.8,
+   85
+  ],
+  [
+   "1ÁZXa字漢カ0、ñコ、é éd。Xお1Xg.dおケコおZ表Пéおfgあーc0カY. р字示おbういbY 2うカba字b2Zñ0aケ é字あdクa1漢キーfÁ3。、Z --ケ1aーé漢いえ0い、Áé字。漢X,3gク,,う漢",
+   82.8,
+   112
+  ],
+  [
+   "01.YZff1い示gaр0う。ーX0dえ示あéY.2adい,dあーñcあXcケ。示いー字c。うクe字漢e漢カク-示あaрケ漢рケfケ。c-1",
+   53.9,
+   71
+  ],
+  [
+   ".é.,ÁcケeキああПえПcXcう-3ac示1。-カ。字コÁd表2 。表0bZae1コキeaПーXПÁあXキÁキ1おfあf0gココクY30рケキ、カえクいケ3漢gd",
+   61.4,
+   83
+  ],
+  [
+   "ケП3рañーedカケ,é.字漢漢表、dケうb。Y -カÁÁ.a漢ーお1a示écケ表bg.コえрe示1Y,Y.b表いーñ.g  -0ク-あYええПXdコカキ-0うえéf。 cП,カ漢え示ケbコée",
+   72.4,
+   98
+  ],
+  [
+   "うbケ3-c字eい.aう 示3漢g示Áクd0,キe。,f3キケb表えー漢fおお.g漢ク表0いカ漢表2クYрケf -ク2cあa,",
+   48.1,
+   63
+  ]
+ ]
+}

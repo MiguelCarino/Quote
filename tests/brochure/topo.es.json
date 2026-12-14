@@ -1,0 +1,77 @@
+{
+  "slug": "topo",
+  "name": "Topo",
+  "domain": "topo.carino.systems",
+  "dir": "Topo",
+  "kicker": "Redes · Herramienta web",
+  "headline": "Dibuja una red que se revisa sola.",
+  "lede": "Un registro de red que tú dibujas o importas. Coloca los dispositivos, sus direcciones y los cables entre ellos; Topo revisa la red sobre la marcha y la convierte en un informe de sitio imprimible.",
+  "facts": [
+    {
+      "l": "Funciona en",
+      "v": "Todo navegador",
+      "s": "App de escritorio sin internet"
+    },
+    {
+      "l": "Precio",
+      "v": "Gratis",
+      "s": "Sin cuenta"
+    },
+    {
+      "l": "Tus datos",
+      "v": "En tu equipo",
+      "s": "O en un servidor tuyo"
+    },
+    {
+      "l": "Licencia",
+      "v": "AGPL-3.0",
+      "s": "Formato de archivo publicado"
+    }
+  ],
+  "features": [
+    {
+      "t": "Revisa mientras dibujas",
+      "d": "IP y MAC duplicadas, gateways inalcanzables, bucles de conmutación, fallas de VLAN, PoE, Wi-Fi y zonas de firewall."
+    },
+    {
+      "t": "Importa lo que ya tienes",
+      "d": "Lee configuraciones de MikroTik, Cisco, pfSense y OPNsense, exportaciones y escaneos, revisados antes de aplicar."
+    },
+    {
+      "t": "Informe imprimible",
+      "d": "Un resumen de una página en palabras sencillas para el cliente, más detalles técnicos con inventario y diagrama."
+    },
+    {
+      "t": "Racks y ubicación",
+      "d": "Alzados de rack con puertos y lista de conexiones; Ubicar muestra dónde está conectado cada dispositivo."
+    },
+    {
+      "t": "Verificación y alarmas",
+      "d": "La app de escritorio verifica que los equipos marcados respondan, halla la causa de una caída y da la alarma."
+    },
+    {
+      "t": "Un servidor propio",
+      "d": "Mantiene el sitio al día entre el cliente y sus proveedores, cifrado de extremo a extremo, con visitas por revisar."
+    }
+  ],
+  "audience": [
+    "Técnicos que documentan la red de una clínica, centro de imagen, oficina o casa",
+    "Personal no técnico que solo necesita decir qué está conectado a qué",
+    "Quien entrega a otra persona un informe de sitio, etiquetas o un archivo de red"
+  ],
+  "steps": [
+    {
+      "t": "Coloca los dispositivos",
+      "d": "Dibuja equipos, subredes y cables, importa una configuración o escaneo, o usa Configuración inicial."
+    },
+    {
+      "t": "Corrige lo que encuentre",
+      "d": "Revisa la pestaña Hallazgos y corrige cada uno, o acéptalo con un motivo."
+    },
+    {
+      "t": "Entrégalo",
+      "d": "Imprime el informe de sitio y las etiquetas, o guarda un respaldo .json que otros pueden abrir."
+    }
+  ],
+  "note": "AGPL-3.0. Corre en tu navegador y ahí se autoguarda; conserva respaldos .json. El sitio consulta a GitHub la última versión de escritorio. Las apps de escritorio para Windows, Mac y Linux funcionan sin internet."
+}

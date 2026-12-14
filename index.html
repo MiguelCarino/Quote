@@ -476,6 +476,7 @@
                 <button type="button" class="cs-menu-item" role="menuitem" onclick="document.getElementById('config-input').click()"><span>📂</span> <span data-i18n>Load config…</span> <span class="cs-menu-note">.json</span></button>
                 <button type="button" class="cs-menu-item" role="menuitem" onclick="QuoteCatalog.openEditor()"><span>✎</span> <span data-i18n>Edit catalog</span> <span class="cs-menu-note">.json · .csv</span></button>
                 <button type="button" class="cs-menu-item" role="menuitem" onclick="QuoteCatalog.printActive()"><span>⎙</span> <span data-i18n>Price list</span> <span class="cs-menu-note">.pdf</span></button>
+                <a class="cs-menu-item" role="menuitem" href="brochure.html"><span>▤</span> <span data-i18n>Brochure editor</span> <span class="cs-menu-note">Letter</span></a>
                 <div class="cs-menu-div"></div>
                 <button type="button" class="cs-menu-item danger" role="menuitem" onclick="resetAll()"><span data-i18n>Reset All</span></button>
             </div>
@@ -1333,6 +1334,7 @@
 
             // B. Overwrite with LocalStorage if exists (Persistence)
             loadState();
+            receiveBrochurePrices();
             const catBoot = QuoteCatalog.boot();
 
             // C. Setup System (language itself is owned by carino-lang.js + i18n.js;
@@ -1378,6 +1380,32 @@
             }
 
             if(json.catalog) appState.catalog = json.catalog;
+        }
+
+        /* ---- Brochure handoff --------------------------------------------
+           brochure.html (same site) leaves a service offer's price rows in
+           localStorage as quote items, each with the catalog stamp it carries,
+           and opens this page. They become the quote, once, after asking when
+           the quote already has items. */
+        function receiveBrochurePrices() {
+            let p = null;
+            try { p = JSON.parse(localStorage.getItem('quoteFromBrochure') || 'null'); } catch (e) { /* ignore */ }
+            localStorage.removeItem('quoteFromBrochure');
+            if (!p || !Array.isArray(p.items) || !p.items.length || Date.now() - (+p.at || 0) > 10 * 60 * 1000) return;
+            const ask = t('Start the quote from the brochure\'s prices?') + (p.name ? ' (' + p.name + ')' : '') + '\n' +
+                p.items.length + ' ' + t('items') + '. ' + t('The items on the current quote are replaced.');
+            if (appState.items.length && !confirm(ask)) return;
+            const str = (v, n) => String(v == null ? '' : v).slice(0, n);
+            appState.items = p.items.slice(0, 500).map(i => {
+                const item = { id: nextId(), desc: str(i.desc, 500), price: isFinite(+i.price) ? +i.price : 0, qty: Math.max(1, +i.qty || 1),
+                    currency: /^[A-Z]{3}$/.test(i.currency) ? i.currency : 'MXN', provider: str(i.provider, 200),
+                    link: /^https?:\/\//i.test(i.link || '') ? str(i.link, 500) : '', note: str(i.note, 1000), stripVat: !!i.stripVat };
+                if (i.cat && i.cat.label) item.cat = { key: str(i.cat.key, 20), label: str(i.cat.label, 120), rev: str(i.cat.rev, 60), date: str(i.cat.date, 10) };
+                return item;
+            });
+            if (!appState.availableCurrencies.includes('MXN')) appState.availableCurrencies = appState.availableCurrencies.concat(['MXN']);
+            saveState();
+            try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) { /* ignore */ }
         }
 
         function loadState() {

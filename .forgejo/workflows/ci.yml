@@ -1,0 +1,31 @@
+# Forgejo CI: on the Beelink's runner, for every branch pushed to Forgejo, so a branch is checked
+# before it is merged. The job image (node:22-bookworm) has Node, which is all these need: no npm
+# install, no browser.
+#
+# tests/*.test.js: the PDF preview, the HTML reports, and the brochure generator (carino-brochure.js)
+# against the HTML and check() results the Python builders in Brochures wrote (tests/brochure/).
+name: CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch: {}
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: docker
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      # A glob, not the directory: Node 22 takes `--test tests/` as one file and fails.
+      - name: Node unit tests
+        shell: bash
+        run: node --test tests/*.test.js
