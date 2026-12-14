@@ -7,11 +7,6 @@
       "name": "Sucursal de imagen"
     },
     {
-      "id": "g_sede",
-      "kind": "building",
-      "name": "Sede central"
-    },
-    {
       "id": "g_camp",
       "kind": "custom",
       "name": "Unidad de campaña"
@@ -29,14 +24,14 @@
       "name": "Tomógrafo",
       "x": 80,
       "y": 80,
-      "group": "g_suc",
       "interfaces": [
         {
           "id": "i1",
           "name": "eth0",
           "ip": ""
         }
-      ]
+      ],
+      "group": "g_suc"
     },
     {
       "id": "m2",
@@ -44,14 +39,14 @@
       "name": "Rayos X (a carpeta)",
       "x": 80,
       "y": 200,
-      "group": "g_suc",
       "interfaces": [
         {
           "id": "i1",
           "name": "eth0",
           "ip": ""
         }
-      ]
+      ],
+      "group": "g_suc"
     },
     {
       "id": "m3",
@@ -59,46 +54,21 @@
       "name": "Carga manual (USB, CD)",
       "x": 80,
       "y": 320,
-      "group": "g_suc",
       "interfaces": [
         {
           "id": "i1",
           "name": "eth0",
           "ip": ""
         }
-      ]
-    },
-    {
-      "id": "sw",
-      "type": "switch",
-      "name": "Switch",
-      "x": 230,
-      "y": 200,
-      "group": "g_suc",
-      "interfaces": []
+      ],
+      "group": "g_suc"
     },
     {
       "id": "gw",
       "type": "carinodicom",
       "name": "Carino DICOM",
-      "x": 230,
-      "y": 330,
-      "group": "g_suc",
-      "interfaces": [
-        {
-          "id": "i1",
-          "name": "eth0",
-          "ip": ""
-        }
-      ]
-    },
-    {
-      "id": "rt",
-      "type": "router",
-      "name": "Router",
-      "x": 380,
+      "x": 240,
       "y": 200,
-      "group": "g_suc",
       "interfaces": [
         {
           "id": "i1",
@@ -110,13 +80,34 @@
           "name": "eth1",
           "ip": ""
         }
-      ]
+      ],
+      "group": "g_suc"
+    },
+    {
+      "id": "pacs",
+      "type": "pacs",
+      "name": "PACS de la sucursal",
+      "x": 400,
+      "y": 200,
+      "interfaces": [
+        {
+          "id": "i1",
+          "name": "eth0",
+          "ip": ""
+        },
+        {
+          "id": "i2",
+          "name": "eth1",
+          "ip": ""
+        }
+      ],
+      "group": "g_suc"
     },
     {
       "id": "net",
       "type": "cloud",
-      "name": "Internet / VPN",
-      "x": 530,
+      "name": "Internet",
+      "x": 560,
       "y": 200,
       "interfaces": [
         {
@@ -142,52 +133,11 @@
       ]
     },
     {
-      "id": "rt2",
-      "type": "router",
-      "name": "Router",
-      "x": 680,
-      "y": 200,
-      "group": "g_sede",
-      "interfaces": [
-        {
-          "id": "i1",
-          "name": "eth0",
-          "ip": ""
-        },
-        {
-          "id": "i2",
-          "name": "eth1",
-          "ip": ""
-        },
-        {
-          "id": "i3",
-          "name": "eth2",
-          "ip": ""
-        }
-      ]
-    },
-    {
-      "id": "pacs",
+      "id": "cpacs",
       "type": "pacs",
-      "name": "PACS central",
-      "x": 830,
-      "y": 130,
-      "group": "g_sede",
-      "interfaces": [
-        {
-          "id": "i1",
-          "name": "eth0",
-          "ip": ""
-        }
-      ]
-    },
-    {
-      "id": "ws",
-      "type": "pc",
-      "name": "Estación de lectura",
-      "x": 830,
-      "y": 280,
-      "group": "g_sede",
+      "name": "PACS en la nube",
+      "x": 720,
+      "y": 200,
       "interfaces": [
         {
           "id": "i1",
@@ -201,23 +151,22 @@
       "type": "dicom",
       "name": "Equipo de campaña",
       "x": 80,
-      "y": 540,
-      "group": "g_camp",
+      "y": 500,
       "interfaces": [
         {
           "id": "i1",
           "name": "eth0",
           "ip": ""
         }
-      ]
+      ],
+      "group": "g_camp"
     },
     {
       "id": "cg",
       "type": "carinodicom",
-      "name": "Carino DICOM portátil",
-      "x": 230,
-      "y": 540,
-      "group": "g_camp",
+      "name": "Carino DICOM",
+      "x": 240,
+      "y": 500,
       "interfaces": [
         {
           "id": "i1",
@@ -229,15 +178,15 @@
           "name": "eth1",
           "ip": ""
         }
-      ]
+      ],
+      "group": "g_camp"
     },
     {
       "id": "lte",
       "type": "router",
       "name": "Módem LTE",
-      "x": 380,
-      "y": 540,
-      "group": "g_camp",
+      "x": 400,
+      "y": 500,
       "interfaces": [
         {
           "id": "i1",
@@ -249,88 +198,74 @@
           "name": "eth1",
           "ip": ""
         }
-      ]
+      ],
+      "group": "g_camp"
     },
     {
       "id": "mon",
       "type": "vpn",
       "name": "Monitoreo Carino",
-      "x": 680,
-      "y": 540,
-      "group": "g_car",
+      "x": 720,
+      "y": 500,
       "interfaces": [
         {
           "id": "i1",
           "name": "eth0",
           "ip": ""
         }
-      ]
+      ],
+      "group": "g_car"
     }
   ],
   "links": [
     {
       "id": "l1",
       "source": "m1",
-      "target": "sw"
+      "target": "gw"
     },
     {
       "id": "l2",
       "source": "m2",
-      "target": "sw"
+      "target": "gw"
     },
     {
       "id": "l3",
       "source": "m3",
-      "target": "sw"
+      "target": "gw"
     },
     {
       "id": "l4",
       "source": "gw",
-      "target": "sw"
-    },
-    {
-      "id": "l5",
-      "source": "sw",
-      "target": "rt"
-    },
-    {
-      "id": "l6",
-      "source": "rt",
-      "target": "net"
-    },
-    {
-      "id": "l7",
-      "source": "net",
-      "target": "rt2"
-    },
-    {
-      "id": "l8",
-      "source": "rt2",
       "target": "pacs"
     },
     {
-      "id": "l9",
-      "source": "rt2",
-      "target": "ws"
+      "id": "l5",
+      "source": "pacs",
+      "target": "net"
     },
     {
-      "id": "l10",
+      "id": "l6",
+      "source": "net",
+      "target": "cpacs"
+    },
+    {
+      "id": "l7",
       "source": "cm",
       "target": "cg"
     },
     {
-      "id": "l11",
+      "id": "l8",
       "source": "cg",
       "target": "lte"
     },
     {
-      "id": "l12",
+      "id": "l9",
       "source": "lte",
       "target": "net",
       "medium": "wireless"
     },
     {
-      "id": "l13",
+      "id": "l10",
       "source": "net",
       "target": "mon",
       "medium": "vpn"

@@ -5,7 +5,7 @@
   "dir": "Carino-DICOM/docs",
   "kicker": "Imagen médica · Soporte mensual",
   "headline": "Sus estudios siguen llegando aunque el PACS falle.",
-  "lede": "Implementamos el gateway Carino DICOM en cada sucursal de imagen y unidad de campaña, y lo atendemos cada mes. Si el PACS falla, los estudios se guardan y se entregan al volver; mientras, su personal puede enviarlos a mano.",
+  "lede": "Implementamos Carino DICOM en cada sucursal de imagen y unidad de campaña, y lo atendemos cada mes. Funciona sin internet: si el PACS o la red fallan, guarda los estudios y los entrega al volver, y su personal puede enviarlos a mano.",
   "facts": [
     {
       "l": "Cobertura",
@@ -18,9 +18,9 @@
       "s": "Retiene y entrega al volver"
     },
     {
-      "l": "Carga manual",
-      "v": "Desde el panel",
-      "s": "O copiando a una carpeta"
+      "l": "Sin internet",
+      "v": "Sigue operando",
+      "s": "Funciona sin conexión"
     },
     {
       "l": "Modalidad",
@@ -30,8 +30,8 @@
   ],
   "features": [
     {
-      "t": "Implementación por sede",
-      "d": "Instalamos y configuramos el gateway en cada sucursal y campaña, con sus equipos, destinos y reglas de ruteo."
+      "t": "Sabe qué falló",
+      "d": "Le dice a su personal si no responde el PACS, un equipo DICOM o el internet, sin llamar aún a un proveedor."
     },
     {
       "t": "Conmutación de emergencia",
@@ -73,7 +73,7 @@
       "d": "Monitoreo diario, horas de soporte incluidas y actualizaciones, remoto o en sitio."
     }
   ],
-  "note": "Carino DICOM es software libre (AGPL-3.0) y corre en sus equipos, sin nube. No es un dispositivo médico ni es para diagnóstico primario; quien lo despliega valida su uso clínico. Precios en la página 2.",
+  "note": "Carino DICOM es software libre (AGPL-3.0) y corre en sus equipos, sin nube. No es un dispositivo médico ni es para diagnóstico primario; quien lo despliega valida su uso clínico. Precios en la página 3.",
   "prices": {
     "title": "Precios",
     "intro": "Pesos mexicanos, antes de IVA. El trabajo en sitio incluye el traslado en la Ciudad de México y su zona metropolitana; fuera de ella se suman viáticos al costo.",
@@ -178,15 +178,15 @@
   },
   "map": {
     "title": "Cómo viajan sus estudios",
-    "intro": "Un mapa hecho en Carino Topo. En el levantamiento dibujamos el de su red: cada sucursal, cada equipo, el PACS y dónde queda el gateway Carino DICOM.",
+    "intro": "Un mapa hecho en Carino Topo: de los equipos DICOM al gateway Carino DICOM, al PACS de la sucursal y, por internet, a su plataforma PACS en la nube.",
     "scenarios": [
       {
         "t": "Un día normal",
-        "d": "Cada equipo envía al gateway de su sucursal, y el gateway entrega al PACS central."
+        "d": "Cada equipo envía a Carino DICOM, que entrega al PACS de la sucursal y de ahí a la nube."
       },
       {
         "t": "El PACS se cae",
-        "d": "El gateway sigue recibiendo, guarda los estudios y los entrega solo cuando el PACS responde."
+        "d": "Carino DICOM sigue recibiendo, guarda los estudios y los entrega en cuanto el PACS responde."
       },
       {
         "t": "Carga manual",
@@ -194,7 +194,7 @@
       },
       {
         "t": "Campañas",
-        "d": "El gateway portátil recibe en el lugar y envía cuando hay internet; nada se pierde sin señal."
+        "d": "Carino DICOM funciona sin internet: recibe en el lugar y envía en cuanto vuelve la señal."
       }
     ],
     "topo": "continuidad-imagen.topo.svg",
