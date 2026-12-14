@@ -5,6 +5,7 @@
     'use strict';
     var B = {
         es: {
+            'build.py wants this many': "build.py espera esta cantidad",
             "too large for this browser's storage (over about 1 MB): make it smaller first": "demasiado grande para el almacenamiento del navegador (más de 1 MB aprox.): redúcela primero",
             "Map picture set": "Imagen del mapa puesta",
             "Topo's SVG export is still used while it is here": "mientras esté, se sigue usando el SVG exportado de Topo",
@@ -100,6 +101,7 @@
             'Export': 'Exportar', 'File': 'Archivo', 'PDF': 'PDF', 'Runs in your browser. Nothing you add here is uploaded.': 'Funciona en tu navegador. Nada de lo que agregas aquí se sube.'
         },
         'pt-BR': {
+            'build.py wants this many': "o build.py espera esta quantidade",
             "too large for this browser's storage (over about 1 MB): make it smaller first": "grande demais para o armazenamento do navegador (mais de cerca de 1 MB): reduza antes",
             "Map picture set": "Imagem do mapa definida",
             "Topo's SVG export is still used while it is here": "enquanto estiver aqui, o SVG exportado do Topo continua sendo usado",
@@ -195,6 +197,7 @@
             'Export': 'Exportar', 'File': 'Arquivo', 'PDF': 'PDF', 'Runs in your browser. Nothing you add here is uploaded.': 'Roda no seu navegador. Nada do que você adiciona aqui é enviado.'
         },
         ja: {
+            'build.py wants this many': "build.py が求める数",
             "too large for this browser's storage (over about 1 MB): make it smaller first": "ブラウザーの保存領域には大きすぎます（約 1 MB 超）。先に小さくしてください",
             "Map picture set": "地図の画像を設定しました",
             "Topo's SVG export is still used while it is here": "Topo の SVG があるあいだはそちらが使われます",
@@ -290,6 +293,7 @@
             'Export': '書き出し', 'File': 'ファイル', 'PDF': 'PDF', 'Runs in your browser. Nothing you add here is uploaded.': 'ブラウザー内で動作します。ここに追加したものはアップロードされません。'
         },
         ru: {
+            'build.py wants this many': "столько ожидает build.py",
             "too large for this browser's storage (over about 1 MB): make it smaller first": "слишком велико для хранилища браузера (больше ~1 МБ): сначала уменьшите",
             "Map picture set": "Изображение карты задано",
             "Topo's SVG export is still used while it is here": "пока он здесь, используется SVG-экспорт Topo",
