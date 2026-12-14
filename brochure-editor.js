@@ -413,25 +413,37 @@
         p.appendChild(field('kicker', T('Kicker')));
         p.appendChild(field('headline', T('Headline')));
         p.appendChild(field('lede', T('Lede'), { multi: true, rows: 3 }));
-        p.appendChild(sec(T('Facts')));
-        (c.facts || []).forEach(function (f, i) {
-            p.appendChild(el('div', { class: 'be-item' }, [el('div', { class: 'be-item-h', text: n('Fact', i) + (i === 0 ? ' · ' + T('highlighted') : '') }),
-                el('div', { class: 'be-grid3' }, [field('facts.' + i + '.l', T('Label')), field('facts.' + i + '.v', T('Value')), field('facts.' + i + '.s', T('Detail'))])]));
+        var L = st.kind === 'offer' ? B.OFFER_LABELS : B.LABELS;
+        // A list the page draws: items added, removed and moved here. build.py wants a fixed count of
+        // each (CarinoBrochure.COUNTS); another count is allowed, shown in the header and in the check.
+        var list = function (key, title, blank, item) {
+            var arr = c[key] = Array.isArray(c[key]) ? c[key] : [];
+            var want = (B.COUNTS.filter(function (x) { return x[0] === key; })[0] || [])[1];
+            var tally = el('span', { class: 'be-n' + (want && arr.length !== want ? ' err' : ''), text: arr.length + (want ? ' / ' + want : ''),
+                title: want ? T('build.py wants this many') : null });
+            p.appendChild(sec(title, [tally, smallBtn('＋ ' + T('Add'), function () { arr.push(blank()); renderForm(); changed(); focusField(key + '.' + (arr.length - 1) + (typeof arr[0] === 'object' ? '.' + Object.keys(blank())[0] : '')); })]));
+            arr.forEach(function (x, i) { p.appendChild(item(i, listTools(arr, i, renderForm))); });
+        };
+        var head = function (text, tools) { return el('div', { class: 'be-item-h' }, [el('span', { text: text }), el('span', { class: 'be-sp' })].concat(tools)); };
+        list('facts', T('Facts'), function () { return { l: '', v: '', s: '' }; }, function (i, tools) {
+            return el('div', { class: 'be-item' }, [head(n('Fact', i) + (i === 0 ? ' · ' + T('highlighted') : ''), tools),
+                el('div', { class: 'be-grid3' }, [field('facts.' + i + '.l', T('Label')), field('facts.' + i + '.v', T('Value')), field('facts.' + i + '.s', T('Detail'))])]);
         });
-        p.appendChild(sec('01 · ' + T((st.kind === 'offer' ? B.OFFER_LABELS : B.LABELS).en.does)));
-        (c.features || []).forEach(function (f, i) {
-            p.appendChild(el('div', { class: 'be-item' }, [el('div', { class: 'be-item-h', text: n('Feature', i) }),
-                field('features.' + i + '.t', T('Title')), field('features.' + i + '.d', T('Text'), { multi: true })]));
+        list('features', '01 · ' + T(L.en.does), function () { return { t: '', d: '' }; }, function (i, tools) {
+            return el('div', { class: 'be-item' }, [head(n('Feature', i), tools),
+                field('features.' + i + '.t', T('Title')), field('features.' + i + '.d', T('Text'), { multi: true })]);
         });
-        p.appendChild(sec('02 · ' + T((st.kind === 'offer' ? B.OFFER_LABELS : B.LABELS).en.works)));
-        (c.steps || []).forEach(function (s, i) {
-            p.appendChild(el('div', { class: 'be-item' }, [el('div', { class: 'be-item-h', text: n('Step', i) }),
-                field('steps.' + i + '.t', T('Title')), field('steps.' + i + '.d', T('Text'), { multi: true })]));
+        list('steps', '02 · ' + T(L.en.works), function () { return { t: '', d: '' }; }, function (i, tools) {
+            return el('div', { class: 'be-item' }, [head(n('Step', i), tools),
+                field('steps.' + i + '.t', T('Title')), field('steps.' + i + '.d', T('Text'), { multi: true })]);
         });
-        p.appendChild(sec('03 · ' + T((st.kind === 'offer' ? B.OFFER_LABELS : B.LABELS).en.who)));
-        (c.audience || []).forEach(function (a, i) { p.appendChild(field('audience.' + i, n('Audience', i), { multi: true })); });
+        list('audience', '03 · ' + T(L.en.who), function () { return ''; }, function (i, tools) {
+            var f = field('audience.' + i, n('Audience', i), { multi: true });
+            f.querySelector('label').appendChild(el('span', {}, tools));
+            return f;
+        });
         p.appendChild(sec(T('Bottom band')));
-        if (!('note' in c)) c.note = '';
+        // A file without a note keeps none until one is typed (build.py prints an empty band then).
         p.appendChild(field('note', T('Note'), { multi: true, rows: 3 }));
     }
 
@@ -774,6 +786,13 @@
             return T('Prices') + ' · ' + T(ps[1] === 'intro' ? 'Introduction' : 'Title');
         }
         return path;
+    }
+    // A field just added: into view and focused, the drawer left as it is.
+    function focusField(path) {
+        var f = document.querySelector('[data-field="' + path + '"]'), input = f && f.querySelector('.input, .textarea');
+        if (!input) return;
+        f.scrollIntoView({ block: 'center' });
+        input.focus({ preventScroll: true });
     }
     function tabOf(path) { return /^map\./.test(path) ? 'map' : /^prices\./.test(path) ? 'prices' : 'page'; }
     function goTo(path) {

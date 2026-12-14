@@ -106,7 +106,8 @@ and keys the editor doesn't know are kept.
   styles pages from (`documents/plantilla-documento-blanco.html` and `documents/fonts/`). Don't edit the
   copies.
 - **Limits and fit.** Each field shows its count against the limit `build.py` checks (Japanese counts by
-  width). The preview shows the white, black and blue themes, and the fit check measures each one the way
+  width). Facts, features, steps and audience can be added, removed and reordered. `build.py`
+  wants 4, 6, 3 and 3: another count is allowed, shown in red in the section's header and named by the check. The preview shows the white, black and blue themes, and the fit check measures each one the way
   Brochures' `render.mjs` does: content ends above the bottom band (or the footer) and nothing is wider than
   the page. When text doesn't fit, it names the fields to shorten, and about how many characters free a line.
   Type is never made smaller to make text fit.
