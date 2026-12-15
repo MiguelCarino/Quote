@@ -152,10 +152,84 @@ and keys the editor doesn't know are kept.
   template's network becomes an unprotected Topo link (`map.url`), so it opens in Topo to be redrawn. Fields
   still holding sample text are tagged *sample*, and the fit bar counts them. File › *Save as template…*
   keeps the open brochure as one of *My templates*, in this browser only.
+- **Markdown.** The *Markdown* tab shows the whole brochure as one Markdown file (`carino-brochure-md.js`).
+  Typing there changes the brochure as soon as the text reads without mistakes; until then the mistakes are
+  listed by line and the page keeps the last good version. File › *Save Markdown* writes it, and File ›
+  *Open* reads a `.md` file back. The shape:
+
+  ```markdown
+  ---
+  kind: offer
+  lang: en
+  slug: support-plans
+  name: Support plans
+  domain: carino.systems
+  kicker: Support plans · Month to month
+  ---
+
+  # The headline
+
+  The lede: the paragraph under the headline.
+
+  ## Facts
+
+  | Label | Value | Detail |
+  |---|---|---|
+  | Plans | Three | Basic, Standard, Priority |
+
+  ## Features
+
+  - **Monitoring**: We watch your servers…
+
+  ## Steps
+
+  1. **Review**: We list your equipment…
+
+  ## Audience
+
+  - Offices with no IT person…
+
+  ## Note
+
+  The bottom band.
+
+  ## Prices: Plans
+
+  The intro paragraph.
+
+  ### Basic
+
+  | Concept | Description | Each month | Unit |
+  |---|---|---|---|
+  | Basic plan | Monitoring, monthly updates… | 1,200 | per office |
+
+  Notes:
+  - Unused hours do not carry over.
+
+  ## Map: How your office connects
+
+  The intro paragraph.
+
+  ![Topo link](https://topo.carino.systems/#~…)
+
+  - **A normal day**: Everyone works on the server…
+
+  Legend:
+  - solid #94a3b8 Network cable
+  ```
+
+  The section names (`Facts`, `Features`, `Steps`, `Audience`, `Note`, `Prices:`, `Map:`) are English in
+  every brochure language; the text under them is in any. The price table's third heading is the price
+  column's heading. The map takes `![Topo SVG](file)`, `![Picture](file)` and `![Topo link](url)`. What
+  Markdown can't show (a price row's catalog stamp, keys the format doesn't know, a line break inside a field,
+  the key order, the JSON's indent) rides in the front matter's `exact:` line, so JSON → Markdown → JSON gives
+  back what Save JSON would have written. Each entry there carries the text it was written against and is
+  dropped once that text is edited, so an edit always wins. Brochures' Python builders read the JSON only.
 - **Nothing leaves the device.** The one exception is *Refresh* in the catalog picker, which reads
   `shop.carino.systems/catalog.json` when you press it.
 
-`node --test tests/*.test.js` also checks every template (`check()`, counts, rendering, translations), and holds `carino-brochure.js` to the HTML and `check()` results the Python
+`node --test tests/*.test.js` also round-trips every fixture and template through Markdown, checks the
+Markdown's error reports and the LibreJS labels, checks every template (`check()`, counts, rendering, translations), and holds `carino-brochure.js` to the HTML and `check()` results the Python
 builders wrote for `tests/brochure/` (a product page in English, Spanish, Japanese and Russian, and the
 `continuidad-imagen` offer with its map and prices). It also checks the link decoding and the drawing, and that the
 icon tables are Topo's (`tests/brochure/topo-icons.json`). When a Brochures builder changes, regenerate them with
@@ -168,6 +242,11 @@ Tests: Node.js 20+, `node --test tests/*.test.js`, no browser (Fedora `sudo dnf 
 Debian/Ubuntu `sudo apt install nodejs`, Mac `brew install node`, Windows `winget install --id OpenJS.NodeJS.LTS`).
 
 ## Licensing
+
+**GNU LibreJS.** [`jslicense.html`](jslicense.html) lists every script Quote runs, with its licence and source,
+as [JavaScript License Web Labels](https://www.gnu.org/software/librejs/free-your-javascript.html); each page
+links to it with `rel="jslicense"`, and each inline script carries `@license` / `@license-end` comments. A new
+script means a new row there in the same commit (`tests/librejs.test.js` fails otherwise).
 
 **Mine — GNU Affero General Public License v3.0 or later.** Everything in this
 repository *except* the paths listed below. Copyright © 2026 Miguel Carino.
@@ -182,6 +261,7 @@ relicense. Each keeps its own terms, and each carries its own notice.
 | [`fonts/`](fonts/) | IBM Plex Mono, IBM Plex Sans, Noto Sans JP, Red Hat Display | SIL OFL 1.1 | [`fonts/OFL.txt`](fonts/OFL.txt) |
 | [`documents/fonts/`](documents/fonts/) | IBM Plex Mono, IBM Plex Sans, Red Hat Display (the brochure template's) | SIL OFL 1.1 | [`documents/fonts/OFL.txt`](documents/fonts/OFL.txt) |
 | [`vendor/`](vendor/) | third-party JavaScript | per package — see the notice | [`vendor/README.md`](vendor/README.md) |
+| [`carino-html2canvas.js`](carino-html2canvas.js) | html2canvas 1.4.1 (Niklas von Hertzen), with Microsoft's tslib helpers inside, as Branding ships it for `carino-pdf.js` | MIT (tslib: 0BSD) | the header of the file |
 
 Those files travel with any fork, mirror or repackaging of this repository, and
 their notices must travel with them.

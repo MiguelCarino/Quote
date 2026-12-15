@@ -713,6 +713,8 @@
         if (!t) throw new Error('no template ' + key);
         var use = t.text[lang] ? lang : 'en';
         var c = JSON.parse(JSON.stringify(t.text[use]));
+        // The Brochures files' order: the prices, then the map.
+        if (c.map && c.prices) { var mp = c.map; delete c.map; c.map = mp; }
         var network = null;
         if (t.net) network = net(t.net.names[use], t.net.layout[0], t.net.layout[1], t.net.layout[2]);
         return { kind: t.kind, lang: use, content: c, network: network, fallback: use !== lang };

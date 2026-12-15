@@ -43,6 +43,7 @@
          (shared across *.carino.systems) > localStorage > Gold & Black. -->
     <meta name="theme-color" content="#050505" id="carinoThemeColor">
     <script>
+    // @license magnet:?xt=urn:btih:0b31508aeb0634b347b8270c7bee4d411b5d4109&dn=agpl-3.0.txt AGPL-3.0-or-later
     (function () {
       var d = document.documentElement, t = null;
       function pick(v) { return v === 'gold' ? 'gold' : (v === 'color' || v === 'colour') ? 'color' : null; }
@@ -55,6 +56,7 @@
       var meta = document.getElementById('carinoThemeColor');
       if (meta) meta.content = t === 'gold' ? '#050505' : (dark ? '#0e1420' : '#eef3fc');
     })();
+    // @license-end
     </script>
 <link rel="stylesheet" href="fonts/carino-fonts.css">
     <link rel="stylesheet" href="carino-ui.css">
@@ -459,6 +461,7 @@
 <!-- What this page must say: the navbar shows it in its About window. -->
 <div data-carino-about hidden>
   <p><span><span data-i18n>Runs in your browser. Nothing you add here is uploaded.</span> <span class="pl-also" data-i18n>Exchange rates come from the ECB (Frankfurter) and open.er-api.com; nothing you type is sent.</span></span></p>
+  <p class="pl-js"><a href="jslicense.html" rel="jslicense" data-i18n>JavaScript licence information</a></p>
 </div>
 
 
@@ -712,6 +715,7 @@
     <div id="cat-toast" class="toast ok" translate="no" role="status" aria-live="polite"></div>
 
 <script>
+        // @license magnet:?xt=urn:btih:0b31508aeb0634b347b8270c7bee4d411b5d4109&dn=agpl-3.0.txt AGPL-3.0-or-later
         // --- 1. DEFAULT EMBEDDED CONFIGURATION ---
         // This acts as your "hardcoded" JSON file.
         const DEFAULT_CONFIG = {
@@ -2575,6 +2579,7 @@
             const modal = document.getElementById('cat-modal');
             if (modal && modal.classList.contains('open')) renderCatalog();
         };
+        // @license-end
     </script>
   <script src="catalog.js"></script>
   <script src="carino-bridge.js" defer></script>
@@ -2584,6 +2589,7 @@
   <script src="i18n.js" defer></script>
   <script src="carino-ui.js" defer></script>
   <script>
+  // @license magnet:?xt=urn:btih:0b31508aeb0634b347b8270c7bee4d411b5d4109&dn=agpl-3.0.txt AGPL-3.0-or-later
   /* The empty state's second doors. The Export menu and the form rail's
      drawer (900px and below) are carino-ui.js's. */
   (function () {
@@ -2614,6 +2620,7 @@
       renderTable();
     });
   })();
+  // @license-end
   </script>
 </body>
 </html>
