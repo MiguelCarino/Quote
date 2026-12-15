@@ -20,6 +20,7 @@
 (function () {
     'use strict';
     var B = window.CarinoBrochure;
+    var MD = window.CarinoBrochureMd;
     var T = function (s) { return typeof window.t === 'function' ? window.t(s) : s; };
     var $ = function (id) { return document.getElementById(id); };
     var LS_LIB = 'quoteBrochures', LS_CUR = 'quoteBrochureCurrent', LS_VIEW = 'quoteBrochureView';
@@ -37,6 +38,7 @@
     var tab = 'page';
     var view = lsGet(LS_VIEW) || 'all';
     var lastFit = {};     // theme -> CarinoBrochure.fit() result
+    var mdDraft = null;   // { id, text }: the Markdown tab's text while it has mistakes
 
     /* ───────────── small helpers ───────────── */
     function lsGet(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
@@ -213,7 +215,7 @@
         $('rail').hidden = false;
         $('beKind').value = st.kind;
         $('beLang').value = st.lang;
-        if (tab !== 'page' && st.kind !== 'offer') tab = 'page';
+        if ((tab === 'map' || tab === 'prices') && st.kind !== 'offer') tab = 'page';
         renderForm();
         renderPreview();
         save();
@@ -336,13 +338,20 @@
             var text = texts[i];
             if (isRaster(f)) { pics.push({ name: f.name, url: text }); return; }
             if (/\.svg$/i.test(f.name) || /^\s*(<\?xml[^>]*>\s*)?<svg\b/i.test(text)) { svgs.push({ name: f.name, text: text }); return; }
+            if (/\.(md|markdown)$/i.test(f.name)) { brochure = { name: f.name, md: text }; return; }
             var j;
             try { j = JSON.parse(text); } catch (e) { toast(f.name + ': ' + T('not a JSON file'), 'err'); return; }
             if (looksBrochure(j)) brochure = { name: f.name, json: j, text: text };
             else if (looksTopo(j)) topos.push({ name: f.name, text: text, json: j });
             else toast(f.name + ': ' + T('neither a brochure nor a Topo document'), 'err');
         });
-        if (brochure) {
+        if (brochure && brochure.md != null) {
+            var r = MD.fromMarkdown(brochure.md);
+            open({ id: newId(), kind: r.kind, lang: B.LABELS[r.lang] ? r.lang : 'en', content: r.content, files: {}, mark: null,
+                indent: r.indent, newline: r.newline });
+            if (r.errors.length) { tab = 'md'; mdDraft = { id: st.id, text: brochure.md }; renderForm(); }
+            toast(brochure.name + ' · ' + (r.errors.length ? T('opened with mistakes: see the Markdown tab') : T('opened')), r.errors.length ? 'warn' : 'ok');
+        } else if (brochure) {
             var c = brochure.json;
             var indent = /^\{\n( +|\t)"/.exec(brochure.text);
             open({ id: newId(), kind: B.isOffer(c) ? 'offer' : 'product',
@@ -482,7 +491,7 @@
         var y = $('rail').scrollTop;
         box.innerHTML = '';
         document.querySelectorAll('.tabbtn').forEach(function (b) {
-            var off = b.dataset.tab !== 'page' && st.kind !== 'offer';
+            var off = (b.dataset.tab === 'map' || b.dataset.tab === 'prices') && st.kind !== 'offer';
             b.hidden = off;
             b.classList.toggle('active', b.dataset.tab === tab);
             b.setAttribute('aria-selected', b.dataset.tab === tab ? 'true' : 'false');
@@ -491,9 +500,54 @@
         box.appendChild(pane);
         if (tab === 'map') formMap(pane);
         else if (tab === 'prices') formPrices(pane);
+        else if (tab === 'md') formMarkdown(pane);
         else formPage(pane);
         $('rail').scrollTop = y;
         markFit();
+    }
+
+    // The whole brochure as Markdown (carino-brochure-md.js): typing here changes the brochure as soon
+    // as the text reads without mistakes; until then the mistakes are listed and the page keeps the
+    // last good version.
+    function mdText() { return MD.toMarkdown(st.content, { kind: st.kind, lang: st.lang, indent: st.indent, newline: st.newline }); }
+    var mdTimer = 0;
+    function formMarkdown(p) {
+        p.appendChild(el('p', { class: 'be-note', text: T('The whole brochure as Markdown. Edit it here or in any text editor (File › Save Markdown), and open the .md file again. Section names stay in English in every language.') }));
+        var errs = el('div', { class: 'be-md-errs', role: 'status', 'aria-live': 'polite' });
+        var ta = el('textarea', { class: 'textarea be-md', id: 'beMd', spellcheck: 'false', 'aria-label': T('Markdown'), translate: 'no' });
+        ta.value = mdDraft && mdDraft.id === st.id ? mdDraft.text : mdText();
+        var paint = function (r) {
+            errs.innerHTML = '';
+            if (!r.errors.length) return;
+            var ul = el('ul');
+            r.errors.slice().sort(function (a, b) { return a.line - b.line; }).forEach(function (e) {
+                ul.appendChild(el('li', {}, [el('button', { type: 'button', class: 'be-go', text: T('line') + ' ' + e.line, onclick: function () { goLine(ta, e.line); } }), ': ' + e.message]));
+            });
+            errs.appendChild(el('div', { class: 'alert warn' }, [el('b', { text: T('Not applied yet. Fix these first:') }), ul]));
+        };
+        var read = function () {
+            var r = MD.fromMarkdown(ta.value);
+            paint(r);
+            if (r.errors.length) { mdDraft = { id: st.id, text: ta.value }; return; }
+            mdDraft = null;
+            st.content = r.content; st.kind = r.kind; st.lang = B.LABELS[r.lang] ? r.lang : st.lang;
+            st.indent = r.indent; st.newline = r.newline;
+            $('beKind').value = st.kind; $('beLang').value = st.lang;
+            changed();
+        };
+        ta.addEventListener('input', function () { clearTimeout(mdTimer); mdTimer = setTimeout(read, 350); });
+        if (mdDraft && mdDraft.id === st.id) paint(MD.fromMarkdown(ta.value));
+        p.appendChild(errs);
+        p.appendChild(ta);
+        p.appendChild(el('div', { class: 'be-acts' }, [smallBtn('⤓ ' + T('Save Markdown'), function () { saveMd(); })]));
+    }
+    function goLine(ta, n) {
+        var lines = ta.value.split('\n'), start = 0;
+        for (var i = 0; i < n - 1 && i < lines.length; i++) start += lines[i].length + 1;
+        ta.focus();
+        ta.setSelectionRange(start, start + (lines[n - 1] || '').length);
+        var lh = parseFloat(getComputedStyle(ta).lineHeight) || 18;
+        ta.scrollTop = Math.max(0, (n - 4) * lh);
     }
 
     function formPage(p) {
@@ -989,6 +1043,12 @@
         download(fileName(), toJSON(st.content), 'application/json');
         if (st.content.map && st.content.map.topo && st.files[st.content.map.topo] == null) toast(T('Saved. The map file it names is not here: keep it next to the JSON.'), 'warn');
     }
+    function saveMd() {
+        if (needOpen()) return;
+        var text = tab === 'md' && mdDraft && mdDraft.id === st.id ? mdDraft.text : mdText();
+        download(baseName() + '.md', text, 'text/markdown');
+        if (mdDraft && mdDraft.id === st.id) toast(T('Saved as typed, mistakes included'), 'warn');
+    }
     function saveSvg() {
         if (needOpen()) return;
         var m = st.content.map;
@@ -1040,6 +1100,7 @@
         else if (name === 'open') $('openInput').click();
         else if (name === 'load') { var b = lib()[btn.dataset.id]; if (b) open(b); }
         else if (name === 'json') saveJson();
+        else if (name === 'md') saveMd();
         else if (name === 'svg') saveSvg();
         else if (name === 'delete') removeCurrent();
         else if (name === 'pdf') exportFile('pdf');
@@ -1096,6 +1157,7 @@
     }
     window.QuoteBrochure = { open: openFiles, state: function () { return st; }, json: function () { return st && toJSON(st.content); },
         html: function (theme) { return st && html(theme || 'white', false); }, fit: function () { return lastFit; },
+        markdown: function () { return st && mdText(); },
         template: useTemplate, samplesLeft: samplesLeft };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

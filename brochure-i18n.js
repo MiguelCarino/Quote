@@ -505,6 +505,50 @@
         }
     };
     Object.keys(TPL).forEach(function (l) { Object.keys(TPL[l]).forEach(function (k) { B[l][k] = TPL[l][k]; }); });
+    // The Markdown tab (carino-brochure-md.js).
+    var MDS = {
+        "es": {
+            "Markdown": "Markdown",
+            "Save Markdown": "Guardar Markdown",
+            "Open a JSON or Markdown file": "Abrir un archivo JSON o Markdown",
+            "opened with mistakes: see the Markdown tab": "abierto con errores: revisa la pestaña Markdown",
+            "The whole brochure as Markdown. Edit it here or in any text editor (File › Save Markdown), and open the .md file again. Section names stay in English in every language.": "Todo el folleto en Markdown. Edítalo aquí o en cualquier editor de texto (Archivo › Guardar Markdown) y vuelve a abrir el archivo .md. Los nombres de las secciones quedan en inglés en todos los idiomas.",
+            "line": "línea",
+            "Not applied yet. Fix these first:": "Aún no se aplica. Corrige esto primero:",
+            "Saved as typed, mistakes included": "Guardado tal como está escrito, con sus errores"
+        },
+        "pt-BR": {
+            "Markdown": "Markdown",
+            "Save Markdown": "Salvar Markdown",
+            "Open a JSON or Markdown file": "Abrir um arquivo JSON ou Markdown",
+            "opened with mistakes: see the Markdown tab": "aberto com erros: veja a aba Markdown",
+            "The whole brochure as Markdown. Edit it here or in any text editor (File › Save Markdown), and open the .md file again. Section names stay in English in every language.": "O folheto inteiro em Markdown. Edite aqui ou em qualquer editor de texto (Arquivo › Salvar Markdown) e abra o arquivo .md de novo. Os nomes das seções ficam em inglês em todos os idiomas.",
+            "line": "linha",
+            "Not applied yet. Fix these first:": "Ainda não aplicado. Corrija isto antes:",
+            "Saved as typed, mistakes included": "Salvo como foi digitado, com os erros"
+        },
+        "ja": {
+            "Markdown": "Markdown",
+            "Save Markdown": "Markdownを保存",
+            "Open a JSON or Markdown file": "JSONまたはMarkdownファイルを開く",
+            "opened with mistakes: see the Markdown tab": "誤りがあります。Markdownタブを確認してください",
+            "The whole brochure as Markdown. Edit it here or in any text editor (File › Save Markdown), and open the .md file again. Section names stay in English in every language.": "パンフレット全体をMarkdownで表示します。ここで、または任意のテキストエディター（ファイル › Markdownを保存）で編集し、.mdファイルを開き直せます。セクション名はどの言語でも英語のままです。",
+            "line": "行",
+            "Not applied yet. Fix these first:": "まだ反映されていません。先に次を直してください：",
+            "Saved as typed, mistakes included": "入力したまま、誤りも含めて保存しました"
+        },
+        "ru": {
+            "Markdown": "Markdown",
+            "Save Markdown": "Сохранить Markdown",
+            "Open a JSON or Markdown file": "Открыть файл JSON или Markdown",
+            "opened with mistakes: see the Markdown tab": "открыт с ошибками: см. вкладку Markdown",
+            "The whole brochure as Markdown. Edit it here or in any text editor (File › Save Markdown), and open the .md file again. Section names stay in English in every language.": "Вся брошюра в Markdown. Редактируйте здесь или в любом текстовом редакторе (Файл › Сохранить Markdown) и откройте файл .md снова. Названия разделов остаются на английском во всех языках.",
+            "line": "строка",
+            "Not applied yet. Fix these first:": "Ещё не применено. Сначала исправьте:",
+            "Saved as typed, mistakes included": "Сохранено как набрано, вместе с ошибками"
+        }
+    };
+    Object.keys(MDS).forEach(function (l) { Object.keys(MDS[l]).forEach(function (k) { B[l][k] = MDS[l][k]; }); });
     var root = typeof window !== 'undefined' ? window : globalThis;
     if (typeof I18N !== 'undefined') {
         Object.keys(B).forEach(function (l) {
