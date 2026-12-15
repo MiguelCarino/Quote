@@ -23,6 +23,7 @@
     var T = function (s) { return typeof window.t === 'function' ? window.t(s) : s; };
     var $ = function (id) { return document.getElementById(id); };
     var LS_LIB = 'quoteBrochures', LS_CUR = 'quoteBrochureCurrent', LS_VIEW = 'quoteBrochureView';
+    var LS_TPL = 'quoteBrochureTemplates';
     var LS_MINE = 'quoteMyCatalog', LS_SRC = 'quoteCatalogSource', LS_RAW = 'quoteCatalogRaw', LS_SHOP = 'quoteShopCatalog';
     var SHOP = 'https://shop.carino.systems';
     var DOCS = new URL('documents/', location.href).href;
@@ -227,6 +228,97 @@
         toast(kind === 'offer' ? T('New service offer') : T('New product brochure'));
     }
 
+    /* ───────────── quick templates (brochure-templates.js) ───────────── */
+    // Text a template put in: a field still holding it is tagged "sample", and the fit bar counts them.
+    function isSample(v) { return !!(st && st.samples && v && st.samples.indexOf(v) >= 0); }
+    function strings(o, out) {
+        // A legend's line style and colour are settings, not wording.
+        if (typeof o === 'string') { if (o.trim() && !/^(solid|dashed|dotted|#[0-9a-f]{3,8})$/i.test(o)) out.push(o); }
+        else if (Array.isArray(o)) o.forEach(function (x) { strings(x, out); });
+        else if (o && typeof o === 'object') Object.keys(o).forEach(function (k) { if (k !== 'cat') strings(o[k], out); });
+        return out;
+    }
+    function samplesLeft() {
+        if (!st || !st.samples || !st.samples.length) return 0;
+        return strings(st.content, []).filter(isSample).length;
+    }
+    function b64url(bytes) {
+        var bin = '';
+        for (var i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+        return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+    // A Topo share link for a network, as Topo writes it (#~ and deflate-raw); the old form where the
+    // browser cannot compress. Either opens in Topo to be changed.
+    async function topoLinkOf(doc) {
+        var json = JSON.stringify(doc), base = 'https://topo.carino.systems/';
+        if (typeof CompressionStream === 'function') {
+            var cs = new Blob([json]).stream().pipeThrough(new CompressionStream('deflate-raw'));
+            return base + '#~' + b64url(new Uint8Array(await new Response(cs).arrayBuffer()));
+        }
+        return base + '#' + btoa(unescape(encodeURIComponent(encodeURIComponent(json))));
+    }
+    function tplLib() { return lsGet(LS_TPL) || {}; }
+    function openTemplates() {
+        var TP = window.CarinoBrochureTemplates, sel = $('tplLang');
+        if (!sel.options.length) LANGS.forEach(function (l) { sel.appendChild(el('option', { value: l[0], text: l[1] })); });
+        sel.value = (st && st.lang) || (window.CarinoLang && window.CarinoLang.current) || 'en';
+        if (!sel.value) sel.value = 'en';
+        var list = $('tplList');
+        list.innerHTML = '';
+        TP.list.forEach(function (t) {
+            var kind = t.kind === 'offer' ? T('Service offer') : T('Product brochure');
+            list.appendChild(el('button', { type: 'button', class: 'be-tpl', onclick: function () { useTemplate(t.key, sel.value); } }, [
+                el('span', { class: 'be-tpl-k', text: kind + ' · ' + t.langs.join(' · ') }), el('b', { text: T(t.title) }), el('span', { text: T(t.desc) })]));
+        });
+        renderMine();
+        window.CarinoUI.modal.open('tplModal');
+    }
+    function renderMine() {
+        var box = $('tplMine'), all = tplLib(), ids = Object.keys(all).sort(function (a, b) { return String(all[b].saved).localeCompare(String(all[a].saved)); });
+        box.innerHTML = '';
+        if (!ids.length) { box.appendChild(el('p', { class: 'be-note', text: T('None yet. File › Save as template keeps the brochure you have open as one, in this browser.') })); return; }
+        ids.forEach(function (id) {
+            var t = all[id];
+            box.appendChild(el('div', { class: 'be-tpl mine', role: 'button', tabindex: '0', onclick: function (e) { if (!e.target.closest('.be-x')) useMine(id); },
+                onkeydown: function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target === e.currentTarget) { e.preventDefault(); useMine(id); } } }, [
+                el('span', {}, [el('span', { class: 'be-tpl-k', text: (t.kind === 'offer' ? T('Service offer') : T('Product brochure')) + ' · ' + t.lang }), el('br'), el('b', { text: t.name || T('Untitled') })]),
+                smallBtn('✕', function () {
+                    if (!confirm(T('Remove this template from this browser?'))) return;
+                    var a = tplLib(); delete a[id]; lsSet(LS_TPL, a); renderMine();
+                }, 'danger', T('Remove'))]));
+        });
+    }
+    async function useTemplate(key, lang) {
+        var m = window.CarinoBrochureTemplates.make(key, lang), files = {};
+        if (m.network) {
+            var link = await topoLinkOf(m.network);
+            m.content.map.url = link;
+            files[link] = JSON.stringify(m.network);
+        }
+        window.CarinoUI.modal.close('tplModal');
+        tab = 'page';
+        open({ id: newId(), kind: m.kind, lang: m.lang, content: m.content, files: files, mark: null, samples: strings(m.content, []) });
+        toast(m.fallback ? T('This template has no text in that language yet: it opened in English.') : T('Template opened: replace the tagged sample text with your own.'), m.fallback ? 'warn' : 'ok');
+    }
+    function useMine(id) {
+        var t = tplLib()[id];
+        if (!t) return;
+        var b = JSON.parse(JSON.stringify(t));
+        window.CarinoUI.modal.close('tplModal');
+        tab = 'page';
+        open({ id: newId(), kind: b.kind, lang: b.lang, content: b.content, files: b.files || {}, mark: b.mark || null });
+        toast(T('Template opened') + ': ' + (t.name || T('Untitled')));
+    }
+    function saveTemplate() {
+        if (needOpen()) return;
+        var name = prompt(T('Name of the template'), st.content.name || '');
+        if (name == null) return;
+        name = name.trim() || st.content.name || T('Untitled');
+        var all = tplLib(), id = 't' + newId().slice(1);
+        all[id] = { name: name, kind: st.kind, lang: st.lang, content: JSON.parse(JSON.stringify(st.content)), files: st.files || {}, mark: st.mark || null, saved: new Date().toISOString() };
+        if (lsSet(LS_TPL, all)) toast(T('Saved as a template in this browser') + ': ' + name);
+    }
+
     /* ───────────── opening files ───────────── */
     function looksTopo(j) { return j && typeof j === 'object' && (Array.isArray(j.nodes) || (j.doc && Array.isArray(j.doc.nodes)) || j.kind === 'nettopology' || j.kind === 'nettopo-binder'); }
     function looksBrochure(j) { return j && typeof j === 'object' && !Array.isArray(j) && ('kicker' in j || 'headline' in j || 'facts' in j); }
@@ -360,15 +452,19 @@
             ? el('textarea', { class: 'textarea', id: id, rows: opts.rows || 2, 'data-path': path, spellcheck: 'true', lang: st.lang })
             : el('input', { class: 'input', id: id, type: 'text', 'data-path': path, autocomplete: 'off', lang: st.lang });
         input.value = value == null ? '' : value;
+        var tag = el('span', { class: 'be-sample', text: T('sample'), title: T('Sample text from the template: write your own'), hidden: !isSample(input.value) });
         var f = el('div', { class: 'be-f', 'data-field': path }, [
-            el('label', { for: id }, [el('span', { text: label }), el('span', { class: 'be-n' })]), input]);
+            el('label', { for: id }, [el('span', {}, [label, tag]), el('span', { class: 'be-n' })]), input]);
         input.addEventListener('input', function () {
             put(st.content, path, input.value);
             paintCount(f, path, input.value);
+            tag.hidden = !isSample(input.value);
+            f.classList.toggle('is-sample', !tag.hidden);
             if (opts.onInput) opts.onInput(input.value);
             changed();
         });
         paintCount(f, path, input.value);
+        if (!tag.hidden) f.classList.add('is-sample');
         return f;
     }
     function sec(title, extra) { return el('div', { class: 'be-sec' }, [el('span', { text: title }), el('span', { class: 'be-sp' })].concat(extra || [])); }
@@ -828,6 +924,8 @@
     function paintFit() {
         var box = $('beFit'), probs = fitProblems(), check = B.check(st.content, st.lang), shown = Object.keys(lastFit);
         box.innerHTML = '';
+        var left = samplesLeft();
+        if (left) box.appendChild(el('div', { class: 'alert info', text: T('{n} fields still hold the template\'s sample text.').replace('{n}', left) }));
         if (check.length) {
             var a = el('div', { class: 'alert warn' }, [el('b', { text: T('Over the limits build.py checks') + ': ' }), check.join('; ')]);
             box.appendChild(a);
@@ -937,6 +1035,8 @@
     function act(name, btn) {
         if (name === 'new-product') startNew('product');
         else if (name === 'new-offer') startNew('offer');
+        else if (name === 'templates') openTemplates();
+        else if (name === 'save-template') saveTemplate();
         else if (name === 'open') $('openInput').click();
         else if (name === 'load') { var b = lib()[btn.dataset.id]; if (b) open(b); }
         else if (name === 'json') saveJson();
@@ -995,6 +1095,7 @@
         if (b) open(b);
     }
     window.QuoteBrochure = { open: openFiles, state: function () { return st; }, json: function () { return st && toJSON(st.content); },
-        html: function (theme) { return st && html(theme || 'white', false); }, fit: function () { return lastFit; } };
+        html: function (theme) { return st && html(theme || 'white', false); }, fit: function () { return lastFit; },
+        template: useTemplate, samplesLeft: samplesLeft };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

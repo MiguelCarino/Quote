@@ -90,6 +90,17 @@
         .be-pick b { color: var(--text); font-weight: 600; }
         .be-pick small { display: block; color: var(--text-muted); font-size: var(--fs-sm); }
         .be-pick .num { font-family: var(--mono); color: var(--text); white-space: nowrap; }
+        .be-tpls { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin-top: 10px; }
+        .be-tpl { display: flex; flex-direction: column; gap: 6px; text-align: left; padding: 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-card); color: var(--text-sec); font: inherit; font-size: var(--fs-sm); line-height: 1.45; cursor: pointer; }
+        .be-tpl:hover, .be-tpl:focus-visible { border-color: var(--accent); }
+        .be-tpl b { color: var(--text); font-weight: 600; font-size: var(--fs-body); }
+        .be-tpl .be-tpl-k { font-family: var(--mono); font-size: var(--fs-micro); text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); }
+        .be-tpl.mine { flex-direction: row; align-items: center; }
+        .be-tpl.mine > span { flex: 1; min-width: 0; }
+        .be-sample { font-family: var(--mono); font-size: var(--fs-micro); letter-spacing: 0.06em; text-transform: lowercase; color: var(--accent); border: 1px solid var(--accent-glow); border-radius: 4px; padding: 0 5px; margin-left: 6px; }
+        /* Sample text: muted and slanted; narrow fields (facts, price rows) show only that, no tag. */
+        .be-f.is-sample .input, .be-f.is-sample .textarea { color: var(--text-muted); font-style: italic; }
+        .be-grid3 .be-sample, .be-row .be-sample { display: none; }
         .be-cat-group { font-family: var(--mono); font-size: var(--fs-micro); text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin: 8px 0 0; }
 
         @media (max-width: 900px) {
@@ -113,12 +124,14 @@
         <div class="cs-menu-panel" id="fileMenu" role="menu" aria-labelledby="fileMenuBtn" hidden>
             <button type="button" class="cs-menu-item" role="menuitem" data-act="new-product"><span>＋</span> <span data-i18n>New product brochure</span></button>
             <button type="button" class="cs-menu-item" role="menuitem" data-act="new-offer"><span>＋</span> <span data-i18n>New service offer</span></button>
+            <button type="button" class="cs-menu-item" role="menuitem" data-act="templates"><span>▦</span> <span data-i18n>New from template…</span></button>
             <button type="button" class="cs-menu-item" role="menuitem" data-act="open"><span>📂</span> <span data-i18n>Open…</span> <span class="cs-menu-note">.json · .svg</span></button>
             <div class="cs-menu-div"></div>
             <div id="libMenu"></div>
             <div class="cs-menu-div"></div>
             <button type="button" class="cs-menu-item" role="menuitem" data-act="json"><span>⤓</span> <span data-i18n>Save JSON</span> <span class="cs-menu-note">Brochures</span></button>
             <button type="button" class="cs-menu-item" role="menuitem" data-act="svg"><span>⤓</span> <span data-i18n>Save map SVG</span> <span class="cs-menu-note">.topo.svg</span></button>
+            <button type="button" class="cs-menu-item" role="menuitem" data-act="save-template"><span>▦</span> <span data-i18n>Save as template…</span></button>
             <div class="cs-menu-div"></div>
             <button type="button" class="cs-menu-item danger" role="menuitem" data-act="delete"><span data-i18n>Remove from this browser</span></button>
         </div>
@@ -165,7 +178,8 @@
             <h1><span data-i18n>A brochure that fits</span><br><span class="gold" data-i18n>on one Letter page.</span></h1>
             <p class="sh-lede" data-i18n>Write a product brochure or a service offer with its map and prices, see it in the three Carino themes, and save it as PDF, HTML or the JSON the Brochures repo reads.</p>
             <div class="sh-input"><div class="lh-actions">
-                <button type="button" class="btn btn-primary" data-act="new-offer" data-i18n>New service offer</button>
+                <button type="button" class="btn btn-primary" data-act="templates" data-i18n>Start from a template</button>
+                <button type="button" class="btn" data-act="new-offer" data-i18n>New service offer</button>
                 <button type="button" class="btn" data-act="new-product" data-i18n>New product brochure</button>
                 <button type="button" class="btn" data-act="open" data-i18n>Open a JSON file</button>
             </div></div>
@@ -209,8 +223,28 @@
     </div>
 </div>
 
+<div class="modal-scrim" id="tplModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="tplTitle" style="width:min(760px,94vw)">
+        <div class="modal-head">
+            <div><div class="modal-title" id="tplTitle" data-i18n>New from template</div>
+                <div class="modal-sub" data-i18n>A whole brochure with sample wording that fits the page. Fields still holding it are tagged until you change them.</div></div>
+            <button type="button" class="modal-x" data-close aria-label="Close">✕</button>
+        </div>
+        <div class="modal-body">
+            <div class="be-head">
+                <div class="field"><label for="tplLang" data-i18n>Brochure language</label><select class="select" id="tplLang" translate="no"></select></div>
+            </div>
+            <div class="be-tpls" id="tplList"></div>
+            <div class="be-sec" style="margin-top:18px"><span data-i18n>My templates</span><span class="be-sp"></span></div>
+            <div class="be-tpls" id="tplMine"></div>
+        </div>
+        <div class="modal-foot"><button type="button" class="btn" data-close data-i18n>Cancel</button></div>
+    </div>
+</div>
+
 <div id="beToast" class="toast ok" role="status" aria-live="polite"></div>
 
+<script src="brochure-templates.js" defer></script>
 <script src="brochure-editor.js" defer></script>
 <script src="carino-navbar.js" data-app="Quote" data-repo="Quote" data-license="AGPL-3.0" defer></script>
 <script src="carino-theme.js" data-mark="logo.svg" data-mark-color="logo-color.svg" defer></script>
