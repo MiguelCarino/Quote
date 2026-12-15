@@ -245,8 +245,10 @@ Debian/Ubuntu `sudo apt install nodejs`, Mac `brew install node`, Windows `winge
 
 **GNU LibreJS.** [`jslicense.html`](jslicense.html) lists every script Quote runs, with its licence and source,
 as [JavaScript License Web Labels](https://www.gnu.org/software/librejs/free-your-javascript.html); each page
-links to it with `rel="jslicense"`, and each inline script carries `@license` / `@license-end` comments. A new
-script means a new row there in the same commit (`tests/librejs.test.js` fails otherwise).
+links to it with `rel="jslicense"`, and each inline script carries `@license` / `@license-end` comments. The page
+is generated: Carino-Systems/baseline/apply.py writes it for every Carino site, with the shared `carino-*.js` files
+under their canonical repository's licence (Branding's are MIT) and each library under its own. A new script
+means running `apply.py --write` in the same commit (`tests/librejs.test.js` fails otherwise).
 
 **Mine — GNU Affero General Public License v3.0 or later.** Everything in this
 repository *except* the paths listed below. Copyright © 2026 Miguel Carino.
