@@ -135,10 +135,27 @@ and keys the editor doesn't know are kept.
   `CarinoPdf.download`, at Letter size from the template's `@page`. The PDF is a picture of each page, so its
   text can't be selected; Export › *Print / Save as PDF* (Chrome or Edge, margins none, background graphics
   on) gives a PDF with real text.
+- **Quick templates.** File › *New from template…* (or *Start from a template* on the empty page) opens a
+  whole brochure with sample wording that passes `check()` and fits its pages in the three themes. The
+  templates live in `brochure-templates.js`:
+
+  | Template | Kind | Languages |
+  |---|---|---|
+  | Carino app | product page | en, es, pt-BR, ja, ru |
+  | Self-hosted service | offer: map (office network) and prices | en, es |
+  | Medical imaging | offer: map (Carino DICOM at every site) and prices | es, en |
+  | Equipment and installation | offer: prices only | en, es |
+  | Support plans | offer: prices only (Basic, Standard, Priority) | en, es |
+
+  Offers come in English and Spanish only, because their page labels and the price page's headings exist
+  only in those two. A template opened in a language it lacks opens in English, and the editor says so. A
+  template's network becomes an unprotected Topo link (`map.url`), so it opens in Topo to be redrawn. Fields
+  still holding sample text are tagged *sample*, and the fit bar counts them. File › *Save as template…*
+  keeps the open brochure as one of *My templates*, in this browser only.
 - **Nothing leaves the device.** The one exception is *Refresh* in the catalog picker, which reads
   `shop.carino.systems/catalog.json` when you press it.
 
-`node --test tests/*.test.js` holds `carino-brochure.js` to the HTML and `check()` results the Python
+`node --test tests/*.test.js` also checks every template (`check()`, counts, rendering, translations), and holds `carino-brochure.js` to the HTML and `check()` results the Python
 builders wrote for `tests/brochure/` (a product page in English, Spanish, Japanese and Russian, and the
 `continuidad-imagen` offer with its map and prices). It also checks the link decoding and the drawing, and that the
 icon tables are Topo's (`tests/brochure/topo-icons.json`). When a Brochures builder changes, regenerate them with
