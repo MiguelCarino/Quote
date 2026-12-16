@@ -53,7 +53,8 @@ test('brochure.html loads only files of this site, and the generator before the 
   for (const m of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
     if (m[1].startsWith('https://quote.carino.systems/')) continue;   // the canonical link
     assert.ok(!/^[a-z]+:/i.test(m[1]) && !m[1].startsWith('//'), `outside file: ${m[1]}`);
-    if (!m[1].startsWith('#')) assert.ok(fs.existsSync(path.join(ROOT, m[1])), `missing: ${m[1]}`);
+    // A link may carry a query (./?open=catalog): the file is the part before it.
+    if (!m[1].startsWith('#')) assert.ok(fs.existsSync(path.join(ROOT, m[1].split(/[?#]/)[0])), `missing: ${m[1]}`);
   }
   assert.ok(html.indexOf('carino-brochure.js') < html.indexOf('brochure-editor.js'));
   assert.ok(fs.existsSync(path.join(ROOT, 'documents/plantilla-documento-blanco.html')));

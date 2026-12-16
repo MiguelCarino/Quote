@@ -10,10 +10,12 @@
 
 const I18N = {
     es: {
+        "Brochure": "Folleto",
         "Start the quote from the brochure's prices?": "¿Empezar la cotización con los precios del folleto?",
         "items": "conceptos",
         "The items on the current quote are replaced.": "Se reemplazan los conceptos de la cotización actual.",
         "Brochure editor": "Editor de folletos", "JavaScript: every script this page runs is free software, listed with its licence and source for GNU LibreJS.": "JavaScript: cada script que ejecuta esta página es software libre, listado con su licencia y su código fuente para GNU LibreJS.",
+        "Start": "Inicio", "quote · catalog · brochure": "cotización · catálogo · folleto", "What do you want to do?": "¿Qué quiere hacer?", "Everything stays in this browser. You can come back here from Export › Start.": "Todo se queda en este navegador. Puede volver aquí desde Exportar › Inicio.", "Make a quote": "Hacer una cotización", "Pick items from the Carino shop's catalog, with its current prices, or type your own. Export a PDF, a spreadsheet or an image.": "Elija artículos del catálogo de la tienda Carino, con sus precios actuales, o escriba los suyos. Exporte un PDF, una hoja de cálculo o una imagen.", "Edit or import the catalog": "Editar o importar el catálogo", "Start from the Carino shop's items and change them, import a CSV or JSON file, or connect a catalog published at a web address.": "Parta de los artículos de la tienda Carino y cámbielos, importe un archivo CSV o JSON, o conecte un catálogo publicado en una dirección web.", "Edit the catalog": "Editar el catálogo", "Import a file or connect a URL": "Importar un archivo o conectar una URL", "Prepare a brochure": "Preparar un folleto", "A one-page product brochure or a service offer with a map and prices, from a template or from scratch.": "Un folleto de producto de una página o una propuesta de servicio con mapa y precios, desde una plantilla o desde cero.",
         "Price list": "Lista de precios",
         "Nothing to print: every category is hidden": "Nada que imprimir: todas las categorías están ocultas",
         "Print this catalog as a price list (hidden categories are left out)": "Imprimir este catálogo como lista de precios (sin las categorías ocultas)",
@@ -242,10 +244,12 @@ const I18N = {
         "Could not create the HTML file.": "No se pudo crear el archivo HTML.",
     },
     'pt-BR': {
+        "Brochure": "Folheto",
         "Start the quote from the brochure's prices?": "Começar o orçamento com os preços do folheto?",
         "items": "itens",
         "The items on the current quote are replaced.": "Os itens do orçamento atual são substituídos.",
         "Brochure editor": "Editor de folhetos", "JavaScript: every script this page runs is free software, listed with its licence and source for GNU LibreJS.": "JavaScript: cada script que esta página executa é software livre, listado com sua licença e seu código-fonte para o GNU LibreJS.",
+        "Start": "Início", "quote · catalog · brochure": "orçamento · catálogo · folheto", "What do you want to do?": "O que você quer fazer?", "Everything stays in this browser. You can come back here from Export › Start.": "Tudo fica neste navegador. Você pode voltar aqui em Exportar › Início.", "Make a quote": "Fazer um orçamento", "Pick items from the Carino shop's catalog, with its current prices, or type your own. Export a PDF, a spreadsheet or an image.": "Escolha itens do catálogo da loja Carino, com os preços atuais, ou digite os seus. Exporte um PDF, uma planilha ou uma imagem.", "Edit or import the catalog": "Editar ou importar o catálogo", "Start from the Carino shop's items and change them, import a CSV or JSON file, or connect a catalog published at a web address.": "Parta dos itens da loja Carino e altere-os, importe um arquivo CSV ou JSON, ou conecte um catálogo publicado em um endereço web.", "Edit the catalog": "Editar o catálogo", "Import a file or connect a URL": "Importar um arquivo ou conectar uma URL", "Prepare a brochure": "Preparar um folheto", "A one-page product brochure or a service offer with a map and prices, from a template or from scratch.": "Um folheto de produto de uma página ou uma proposta de serviço com mapa e preços, a partir de um modelo ou do zero.",
         "Price list": "Lista de preços",
         "Nothing to print: every category is hidden": "Nada para imprimir: todas as categorias estão ocultas",
         "Print this catalog as a price list (hidden categories are left out)": "Imprimir este catálogo como lista de preços (sem as categorias ocultas)",
@@ -470,10 +474,12 @@ const I18N = {
         "Could not create the HTML file.": "Não foi possível criar o arquivo HTML.",
     },
     ja: {
+        "Brochure": "パンフレット",
         "Start the quote from the brochure's prices?": "パンフレットの価格で見積もりを始めますか？",
         "items": "項目",
         "The items on the current quote are replaced.": "現在の見積もりの項目は置き換えられます。",
         "Brochure editor": "パンフレット編集", "JavaScript: every script this page runs is free software, listed with its licence and source for GNU LibreJS.": "JavaScript：このページが実行するスクリプトはすべて自由ソフトウェアです。GNU LibreJS 向けに、それぞれのライセンスとソースを掲載しています。",
+        "Start": "スタート", "quote · catalog · brochure": "見積もり・カタログ・パンフレット", "What do you want to do?": "何をしますか？", "Everything stays in this browser. You can come back here from Export › Start.": "すべてこのブラウザーの中に保存されます。書き出す › スタートからいつでもここに戻れます。", "Make a quote": "見積もりを作る", "Pick items from the Carino shop's catalog, with its current prices, or type your own. Export a PDF, a spreadsheet or an image.": "Carino ショップのカタログから現在の価格で品目を選ぶか、自分で入力します。PDF・表計算・画像で書き出せます。", "Edit or import the catalog": "カタログを編集・読み込む", "Start from the Carino shop's items and change them, import a CSV or JSON file, or connect a catalog published at a web address.": "Carino ショップの品目をもとに変更する、CSV や JSON ファイルを読み込む、Web アドレスで公開されたカタログに接続する、のいずれかを選べます。", "Edit the catalog": "カタログを編集", "Import a file or connect a URL": "ファイルを読み込む・URL に接続", "Prepare a brochure": "パンフレットを作る", "A one-page product brochure or a service offer with a map and prices, from a template or from scratch.": "1 ページの製品パンフレット、または地図と価格つきのサービス提案を、テンプレートから、あるいは白紙から作れます。",
         "Price list": "価格表",
         "Nothing to print: every category is hidden": "印刷するものがありません：すべてのカテゴリが非表示です",
         "Print this catalog as a price list (hidden categories are left out)": "このカタログを価格表として印刷（非表示カテゴリは除外）",
@@ -698,10 +704,12 @@ const I18N = {
         "Could not create the HTML file.": "HTMLファイルを作成できませんでした。",
     },
     ru: {
+        "Brochure": "Брошюра",
         "Start the quote from the brochure's prices?": "Начать смету с ценами из брошюры?",
         "items": "позиций",
         "The items on the current quote are replaced.": "Позиции текущей сметы будут заменены.",
         "Brochure editor": "Редактор брошюр", "JavaScript: every script this page runs is free software, listed with its licence and source for GNU LibreJS.": "JavaScript: все скрипты этой страницы — свободные программы; их лицензии и исходный код перечислены для GNU LibreJS.",
+        "Start": "Начало", "quote · catalog · brochure": "смета · каталог · брошюра", "What do you want to do?": "Что вы хотите сделать?", "Everything stays in this browser. You can come back here from Export › Start.": "Всё остаётся в этом браузере. Вернуться сюда можно через Экспорт › Начало.", "Make a quote": "Составить смету", "Pick items from the Carino shop's catalog, with its current prices, or type your own. Export a PDF, a spreadsheet or an image.": "Выберите позиции из каталога магазина Carino по текущим ценам или введите свои. Экспорт в PDF, таблицу или изображение.", "Edit or import the catalog": "Изменить или импортировать каталог", "Start from the Carino shop's items and change them, import a CSV or JSON file, or connect a catalog published at a web address.": "Начните с позиций магазина Carino и измените их, импортируйте файл CSV или JSON или подключите каталог, опубликованный по веб-адресу.", "Edit the catalog": "Изменить каталог", "Import a file or connect a URL": "Импортировать файл или подключить URL", "Prepare a brochure": "Подготовить брошюру", "A one-page product brochure or a service offer with a map and prices, from a template or from scratch.": "Брошюра о продукте на одну страницу или предложение услуги с картой и ценами — по шаблону или с нуля.",
         "Price list": "Прайс-лист",
         "Nothing to print: every category is hidden": "Нечего печатать: все категории скрыты",
         "Print this catalog as a price list (hidden categories are left out)": "Распечатать каталог как прайс-лист (без скрытых категорий)",

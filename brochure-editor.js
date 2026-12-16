@@ -872,6 +872,20 @@
             draw(col, theme);
         });
     }
+    // Every face the page's style declares, loaded before the page is measured: Safari (and Firefox at times)
+    // resolves document.fonts.ready before the faces a new frame uses have arrived, and a page measured in the
+    // fallback face reads wider and longer than it prints.
+    function fontsLoaded(d) {
+        if (!d.fonts) return Promise.resolve();
+        var all = [];
+        d.fonts.forEach(function (f) { all.push(f.load().catch(function () { /* a face that fails is reported by fit's own check */ })); });
+        return Promise.race([Promise.all(all).then(function () { return d.fonts.ready; }), new Promise(function (r) { setTimeout(r, 6000); })]);
+    }
+    function measure(col, theme, d) {
+        lastFit[theme] = B.fit(d);
+        col.querySelector('.be-st').textContent = lastFit[theme].ok ? '✓ ' + T('fits') : '✕ ' + T('does not fit');
+        col.querySelector('.be-st').className = 'be-st ' + (lastFit[theme].ok ? 'ok' : 'bad');
+    }
     // Each theme in its own frame; the next page is drawn in a hidden frame and swapped in when it is
     // measured, so typing never flashes an empty page.
     function draw(col, theme) {
@@ -882,7 +896,7 @@
         frame.appendChild(ifr);
         ifr.addEventListener('load', function () {
             var d = ifr.contentDocument;
-            (d.fonts ? Promise.race([d.fonts.ready, new Promise(function (r) { setTimeout(r, 3000); })]) : Promise.resolve()).then(function () {
+            fontsLoaded(d).then(function () {
                 // A frame that finishes after a newer one was started is dropped, never shown.
                 if (!ifr.isConnected || +col.dataset.gen !== gen) { ifr.remove(); return; }
                 var h = d.documentElement.scrollHeight;
@@ -892,9 +906,11 @@
                 frame.style.height = Math.ceil(h * scale) + 'px';
                 Array.prototype.forEach.call(frame.querySelectorAll('iframe'), function (o) { if (o !== ifr) o.remove(); });
                 ifr.classList.remove('next');
-                lastFit[theme] = B.fit(d);
-                col.querySelector('.be-st').textContent = lastFit[theme].ok ? '✓ ' + T('fits') : '✕ ' + T('does not fit');
-                col.querySelector('.be-st').className = 'be-st ' + (lastFit[theme].ok ? 'ok' : 'bad');
+                measure(col, theme, d);
+                // A face that finishes loading later (a slow first visit) changes the widths: measure again.
+                if (d.fonts && d.fonts.addEventListener) d.fonts.addEventListener('loadingdone', function () {
+                    if (ifr.isConnected && +col.dataset.gen === gen) { measure(col, theme, d); paintFit(); }
+                });
                 paintFit();
             });
         });
@@ -1070,7 +1086,7 @@
         var ifr = el('iframe', { sandbox: 'allow-same-origin allow-modals', style: 'position:fixed;left:-10000px;top:0;width:816px;height:1056px;border:0', 'aria-hidden': 'true', tabindex: '-1' });
         ifr.addEventListener('load', function () {
             var d = ifr.contentDocument;
-            Promise.race([d.fonts ? d.fonts.ready : Promise.resolve(), new Promise(function (r) { setTimeout(r, 3000); })]).then(function () {
+            fontsLoaded(d).then(function () {
                 ifr.contentWindow.focus();
                 ifr.contentWindow.print();
                 setTimeout(function () { ifr.remove(); }, 1000);

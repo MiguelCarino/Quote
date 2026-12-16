@@ -5,6 +5,7 @@
     'use strict';
     var B = {
         es: {
+            "Brochure": "Folleto", "Catalog": "Catálogo", "Quote": "Cotización",
             'build.py wants this many': "build.py espera esta cantidad",
             "too large for this browser's storage (over about 1 MB): make it smaller first": "demasiado grande para el almacenamiento del navegador (más de 1 MB aprox.): redúcela primero",
             "Map picture set": "Imagen del mapa puesta",
@@ -101,6 +102,7 @@
             'Export': 'Exportar', 'File': 'Archivo', 'PDF': 'PDF', 'Runs in your browser. Nothing you add here is uploaded.': 'Funciona en tu navegador. Nada de lo que agregas aquí se sube.'
         },
         'pt-BR': {
+            "Brochure": "Folheto", "Catalog": "Catálogo", "Quote": "Orçamento",
             'build.py wants this many': "o build.py espera esta quantidade",
             "too large for this browser's storage (over about 1 MB): make it smaller first": "grande demais para o armazenamento do navegador (mais de cerca de 1 MB): reduza antes",
             "Map picture set": "Imagem do mapa definida",
@@ -197,6 +199,7 @@
             'Export': 'Exportar', 'File': 'Arquivo', 'PDF': 'PDF', 'Runs in your browser. Nothing you add here is uploaded.': 'Roda no seu navegador. Nada do que você adiciona aqui é enviado.'
         },
         ja: {
+            "Brochure": "パンフレット", "Catalog": "カタログ", "Quote": "見積",
             'build.py wants this many': "build.py が求める数",
             "too large for this browser's storage (over about 1 MB): make it smaller first": "ブラウザーの保存領域には大きすぎます（約 1 MB 超）。先に小さくしてください",
             "Map picture set": "地図の画像を設定しました",
@@ -293,6 +296,7 @@
             'Export': '書き出し', 'File': 'ファイル', 'PDF': 'PDF', 'Runs in your browser. Nothing you add here is uploaded.': 'ブラウザー内で動作します。ここに追加したものはアップロードされません。'
         },
         ru: {
+            "Brochure": "Брошюра", "Catalog": "Каталог", "Quote": "Смета",
             'build.py wants this many': "столько ожидает build.py",
             "too large for this browser's storage (over about 1 MB): make it smaller first": "слишком велико для хранилища браузера (больше ~1 МБ): сначала уменьшите",
             "Map picture set": "Изображение карты задано",

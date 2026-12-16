@@ -5,6 +5,15 @@ https://quote.carino.systems
 
 ![Quote](screenshot.webp)
 
+## Start screen
+
+A visitor's very first visit opens with three choices: **Make a quote** (the Carino shop's catalog, with its
+current prices, in the catalog browser), **Edit or import the catalog** (the catalog editor on a copy of the shop's
+items, or its *Import & share* tab to import a file or connect a published catalog by URL) and **Prepare a
+brochure** (the [brochure editor](#brochure-editor)). It is shown once: not when something is already saved in this
+browser, and not when a link already says what to open (`?catalog=…`, a brochure's prices). Export › *Start* brings
+it back.
+
 ## Catalogs
 
 The catalog browser switches between the built-in catalogs (General, and Carino's Retina, PACS and

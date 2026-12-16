@@ -414,6 +414,19 @@
         /* the hero mark in both colourings; the theme picks one */
         .short-hero .mark.mk-color, :root[data-carino-theme="color"] .short-hero .mark.mk-gold { display: none; }
         :root[data-carino-theme="color"] .short-hero .mark.mk-color { display: block; }
+    
+        /* Quote · Catalog · Brochure: the same switch on both pages. */
+        .q-switch { display: inline-flex; gap: 4px; align-items: center; }
+        .q-switch .toggle-btn { padding: 6px 12px; text-decoration: none; white-space: nowrap; }
+        /* Start screen (first visit, and Export › Start): three ways in. */
+        #startDlg .modal { width: min(880px, 94vw); max-width: min(880px, 94vw); max-height: min(92vh, 720px); }
+        .st-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+        .st-card { display: flex; flex-direction: column; gap: 8px; padding: 18px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-elev); }
+        .st-card .st-ico { font-size: 1.6rem; line-height: 1; color: var(--accent); }
+        .st-card h3 { margin: 0; font-size: 1.05rem; }
+        .st-card p { margin: 0; flex: 1; font-size: .86rem; color: var(--text-sec); line-height: 1.45; }
+        .st-card .st-acts { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+        @media (max-width: 760px) { .st-cards { grid-template-columns: 1fr; } }
     </style>
     <!-- Colourful theme + the switch; nothing applies until data-carino-theme="color". -->
     <link rel="stylesheet" href="carino-theme.css">
@@ -469,6 +482,11 @@
 
 
     <div class="nav-actions" data-carino-actions>
+        <div class="q-switch" role="group" aria-label="Quote" data-priority="2">
+            <a class="toggle-btn active" href="./" aria-current="page" data-i18n>Quote</a>
+            <button type="button" class="toggle-btn" data-action="editCatalog" data-i18n>Catalog</button>
+            <a class="toggle-btn" href="brochure.html" data-i18n>Brochure</a>
+        </div>
         <div class="cs-menu">
             <button type="button" class="cs-btn primary cs-menu-btn" id="exportMenuBtn" data-priority="1" aria-haspopup="true" aria-expanded="false"><span data-i18n>Export</span> <span class="cs-caret">▾</span></button>
             <div class="cs-menu-panel" id="exportMenu" role="menu" aria-labelledby="exportMenuBtn" hidden>
@@ -479,6 +497,7 @@
                 <div class="cs-menu-div"></div>
                 <button type="button" class="cs-menu-item q-out" role="menuitem" data-action="openInFiles"><span>↗</span> <span data-i18n>Open in Files</span> <span class="cs-menu-note">PDF</span></button>
                 <div class="cs-menu-div"></div>
+                <button type="button" class="cs-menu-item" role="menuitem" data-action="openStart"><span>⌂</span> <span data-i18n>Start</span> <span class="cs-menu-note" data-i18n>quote · catalog · brochure</span></button>
                 <button type="button" class="cs-menu-item" role="menuitem" data-action="loadConfig"><span>📂</span> <span data-i18n>Load config…</span> <span class="cs-menu-note">.json</span></button>
                 <button type="button" class="cs-menu-item" role="menuitem" data-action="editCatalog"><span>✎</span> <span data-i18n>Edit catalog</span> <span class="cs-menu-note">.json · .csv</span></button>
                 <button type="button" class="cs-menu-item" role="menuitem" data-action="printCatalog"><span>⎙</span> <span data-i18n>Price list</span> <span class="cs-menu-note">.pdf</span></button>
@@ -690,6 +709,43 @@
             <div class="modal-foot">
                 <button type="button" class="btn btn-ghost" data-action="closeReset" data-i18n>Cancel</button>
                 <button type="button" class="btn btn-danger" id="resetRun" data-i18n>Reset All</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Start screen: shown once, on a visitor's very first visit (nothing saved in this browser and no link that
+         already says what to open); Export › Start brings it back. -->
+    <div class="modal-scrim" id="startDlg" hidden>
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="startTitle">
+            <div class="modal-head">
+                <div><div class="modal-title" id="startTitle" data-i18n>What do you want to do?</div>
+                    <div class="modal-sub" data-i18n>Everything stays in this browser. You can come back here from Export › Start.</div></div>
+                <button type="button" class="modal-x" data-action="closeStart" aria-label="Close">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="st-cards">
+                    <div class="st-card">
+                        <div class="st-ico" aria-hidden="true">$</div>
+                        <h3 data-i18n>Make a quote</h3>
+                        <p data-i18n>Pick items from the Carino shop's catalog, with its current prices, or type your own. Export a PDF, a spreadsheet or an image.</p>
+                        <div class="st-acts"><button type="button" class="btn btn-primary" data-action="startQuote" data-i18n>Make a quote</button></div>
+                    </div>
+                    <div class="st-card">
+                        <div class="st-ico" aria-hidden="true">☰</div>
+                        <h3 data-i18n>Edit or import the catalog</h3>
+                        <p data-i18n>Start from the Carino shop's items and change them, import a CSV or JSON file, or connect a catalog published at a web address.</p>
+                        <div class="st-acts">
+                            <button type="button" class="btn" data-action="startCatalog" data-i18n>Edit the catalog</button>
+                            <button type="button" class="btn" data-action="startImport" data-i18n>Import a file or connect a URL</button>
+                        </div>
+                    </div>
+                    <div class="st-card">
+                        <div class="st-ico" aria-hidden="true">▤</div>
+                        <h3 data-i18n>Prepare a brochure</h3>
+                        <p data-i18n>A one-page product brochure or a service offer with a map and prices, from a template or from scratch.</p>
+                        <div class="st-acts"><a class="btn" href="brochure.html" data-i18n>Prepare a brochure</a></div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -1339,6 +1395,9 @@
             // A. Apply Default Config First
             applyConfig(DEFAULT_CONFIG);
 
+            // Before anything is saved: is this the visitor's very first visit?
+            const firstVisit = isFirstVisit();
+
             // B. Overwrite with LocalStorage if exists (Persistence)
             loadState();
             receiveBrochurePrices();
@@ -1358,6 +1417,12 @@
             await fetchRates();
             renderTable();
             QuoteCatalog.afterBoot(catBoot);
+            if (firstVisit) openStart();
+            // ?open=catalog (the brochure editor's Catalog switch): the catalog editor.
+            if (new URLSearchParams(location.search).get('open') === 'catalog') {
+                try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) { /* ignore */ }
+                QuoteCatalog.openEditor();
+            }
 
             // Close the catalog browser on Escape.
             document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeCatalog(); });
@@ -2594,6 +2659,28 @@
             if (modal && modal.classList.contains('open')) renderCatalog();
         };
 
+        /* ---- Start screen ------------------------------------------------
+           Once, on the very first visit: nothing saved in this browser, and no
+           link or brochure handoff that already says what to open. */
+        const LS_START = 'quoteStartSeen';
+        function isFirstVisit() {
+            try {
+                if (localStorage.getItem(LS_START) || localStorage.getItem('quoteConfig') || localStorage.getItem('quoteFromBrochure')) return false;
+                const q = new URLSearchParams(location.search);
+                if (q.has('catalog') || q.has('open')) return false;
+            } catch (e) { return false; }
+            return true;
+        }
+        function openStart() {
+            try { localStorage.setItem(LS_START, new Date().toISOString()); } catch (e) { /* private mode: shown again next time */ }
+            const dlg = document.getElementById('startDlg');
+            if (window.CarinoUI && CarinoUI.modal) CarinoUI.modal.open(dlg); else dlg.hidden = false;
+        }
+        function closeStart() {
+            const dlg = document.getElementById('startDlg');
+            if (window.CarinoUI && CarinoUI.modal && CarinoUI.modal.isOpen(dlg)) CarinoUI.modal.close(dlg); else dlg.hidden = true;
+        }
+
         // Buttons in the markup name their action in data-action (no inline onclick, so LibreJS
         // can run the page). QuoteCatalog loads after this script, hence the arrows.
         const ACTIONS = {
@@ -2611,6 +2698,11 @@
             openCatalog: () => openCatalog(),
             closeCatalog: () => closeCatalog(),
             catBackdrop: (el, e) => { if (e.target === el) closeCatalog(); },
+            openStart: () => openStart(),
+            closeStart: () => closeStart(),
+            startQuote: () => { closeStart(); QuoteCatalog.useShop(); },
+            startCatalog: async () => { closeStart(); await QuoteCatalog.useShop(false); QuoteCatalog.openEditor('items'); },
+            startImport: async () => { closeStart(); await QuoteCatalog.useShop(false); QuoteCatalog.openEditor('share'); },
             handleUpsert: () => handleUpsert(),
             clearForm: () => clearForm(),
         };

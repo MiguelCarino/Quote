@@ -471,7 +471,8 @@
     el.addEventListener('change', onEditorChange);
     el.addEventListener('mousedown', e => { if (e.target === el) requestClose(); });
   }
-  function openEditor() {
+  // tab: 'items' (the default) or 'share' (import a file, connect a published catalog, share).
+  function openEditor(tab) {
     buildEditor();
     const s = sources()[appState.activeCatalog] || sources().general;
     draftOrigin = appState.activeCatalog || 'general';
@@ -484,7 +485,7 @@
     document.getElementById('ced-dcur').value = draft.defaults.currency || '';
     document.getElementById('ced-dvat').value = draft.defaults.vatRate != null ? draft.defaults.vatRate : '';
     document.getElementById('ced-q').value = '';
-    showTab('items'); renderRows(); renderFrom(); renderSourceBox();
+    showTab(tab === 'share' ? 'share' : 'items'); renderRows(); renderFrom(); renderSourceBox();
     document.getElementById('ced-note').textContent = s.builtin || s.remote
       ? T('Editing a copy. Saving keeps it as "My catalog" in this browser; the original is not changed.') : '';
     document.getElementById('ced-modal').classList.add('open');
@@ -694,8 +695,15 @@
     if (c.hiddenCategories) appState.hiddenCats = Object.assign({}, appState.hiddenCats, { mine: c.hiddenCategories });
     activate('mine', true);
   }
+  // The start screen: the Carino shop's catalog becomes the active one, read first when this browser has no copy
+  // yet (offline or the shop down: the catalog that is active stays); browse: then open the catalog browser.
+  async function useShop(browse) {
+    if (!sources().shop) await syncShop();
+    if (sources().shop) activate('shop', false, true);
+    if (browse !== false) openCatalog();
+  }
   // A dropped .csv: open the editor on the current catalog and import into it, for review before saving.
   function importInEditor(text, name) { openEditor(); importText(text, name); }
 
-  window.QuoteCatalog = { printActive, stamp, revisionLine, shareUrl, shopCartUrl, boot, adopt, importInEditor, afterBoot, renderSwitch, isHidden, hiddenList, activeLabel, openEditor, safeLink, parseAny, toCSV, toJSON };
+  window.QuoteCatalog = { printActive, stamp, revisionLine, shareUrl, shopCartUrl, boot, adopt, importInEditor, afterBoot, renderSwitch, isHidden, hiddenList, activeLabel, openEditor, useShop, safeLink, parseAny, toCSV, toJSON };
 })();
