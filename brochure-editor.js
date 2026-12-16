@@ -992,7 +992,7 @@
         return Object.keys(seen).map(function (k) { return seen[k]; });
     }
     function paintFit() {
-        var box = $('beFit'), probs = fitProblems(), check = B.check(st.content, st.lang), shown = Object.keys(lastFit);
+        var box = $('beFit'), probs = fitProblems(), check = B.check(st.content, st.lang);
         box.innerHTML = '';
         var left = samplesLeft();
         if (left) box.appendChild(el('div', { class: 'alert info', text: T('{n} fields still hold the template\'s sample text.').replace('{n}', left) }));
@@ -1001,7 +1001,6 @@
             box.appendChild(a);
         }
         if (!probs.length) {
-            if (shown.length) box.appendChild(el('div', { class: 'alert ok', text: '✓ ' + T('Fits: every page ends above its bottom band and nothing is wider than the page') + ' (' + shown.map(function (t) { return T(t[0].toUpperCase() + t.slice(1)); }).join(', ') + ').' }));
             markFit();
             return;
         }
