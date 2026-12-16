@@ -461,7 +461,10 @@
 <!-- What this page must say: the navbar shows it in its About window. -->
 <div data-carino-about hidden>
   <p><span><span data-i18n>Runs in your browser. Nothing you add here is uploaded.</span> <span class="pl-also" data-i18n>Exchange rates come from the ECB (Frankfurter) and open.er-api.com; nothing you type is sent.</span></span></p>
-  <p class="pl-js"><a href="jslicense.html" rel="jslicense" data-i18n>JavaScript licence information</a></p>
+</div>
+<!-- The navbar's About window shows this in its Licence tab. -->
+<div data-carino-licence hidden>
+  <p class="cn-third"><span data-i18n>JavaScript: every script this page runs is free software, listed with its licence and source for GNU LibreJS.</span> <a href="jslicense.html" rel="jslicense">jslicense.html</a></p>
 </div>
 
 
@@ -469,19 +472,19 @@
         <div class="cs-menu">
             <button type="button" class="cs-btn primary cs-menu-btn" id="exportMenuBtn" data-priority="1" aria-haspopup="true" aria-expanded="false"><span data-i18n>Export</span> <span class="cs-caret">▾</span></button>
             <div class="cs-menu-panel" id="exportMenu" role="menu" aria-labelledby="exportMenuBtn" hidden>
-                <button type="button" class="cs-menu-item q-out" role="menuitem" onclick="exportPDF()"><span>📄</span> <span data-i18n>PDF</span></button>
-                <button type="button" class="cs-menu-item q-out" role="menuitem" onclick="exportXLSX()"><span>📊</span> <span data-i18n>Excel</span> <span class="cs-menu-note">.xlsx</span></button>
-                <button type="button" class="cs-menu-item q-out" role="menuitem" onclick="exportImage()"><span>🖼️</span> <span data-i18n>Image</span> <span class="cs-menu-note">.png</span></button>
-                <button type="button" class="cs-menu-item q-out" role="menuitem" onclick="sendEmail()"><span>📧</span> <span data-i18n>Email</span></button>
+                <button type="button" class="cs-menu-item q-out" role="menuitem" data-action="exportPDF"><span>📄</span> <span data-i18n>PDF</span></button>
+                <button type="button" class="cs-menu-item q-out" role="menuitem" data-action="exportXLSX"><span>📊</span> <span data-i18n>Excel</span> <span class="cs-menu-note">.xlsx</span></button>
+                <button type="button" class="cs-menu-item q-out" role="menuitem" data-action="exportImage"><span>🖼️</span> <span data-i18n>Image</span> <span class="cs-menu-note">.png</span></button>
+                <button type="button" class="cs-menu-item q-out" role="menuitem" data-action="sendEmail"><span>📧</span> <span data-i18n>Email</span></button>
                 <div class="cs-menu-div"></div>
-                <button type="button" class="cs-menu-item q-out" role="menuitem" onclick="openInFiles()"><span>↗</span> <span data-i18n>Open in Files</span> <span class="cs-menu-note">PDF</span></button>
+                <button type="button" class="cs-menu-item q-out" role="menuitem" data-action="openInFiles"><span>↗</span> <span data-i18n>Open in Files</span> <span class="cs-menu-note">PDF</span></button>
                 <div class="cs-menu-div"></div>
-                <button type="button" class="cs-menu-item" role="menuitem" onclick="document.getElementById('config-input').click()"><span>📂</span> <span data-i18n>Load config…</span> <span class="cs-menu-note">.json</span></button>
-                <button type="button" class="cs-menu-item" role="menuitem" onclick="QuoteCatalog.openEditor()"><span>✎</span> <span data-i18n>Edit catalog</span> <span class="cs-menu-note">.json · .csv</span></button>
-                <button type="button" class="cs-menu-item" role="menuitem" onclick="QuoteCatalog.printActive()"><span>⎙</span> <span data-i18n>Price list</span> <span class="cs-menu-note">.pdf</span></button>
+                <button type="button" class="cs-menu-item" role="menuitem" data-action="loadConfig"><span>📂</span> <span data-i18n>Load config…</span> <span class="cs-menu-note">.json</span></button>
+                <button type="button" class="cs-menu-item" role="menuitem" data-action="editCatalog"><span>✎</span> <span data-i18n>Edit catalog</span> <span class="cs-menu-note">.json · .csv</span></button>
+                <button type="button" class="cs-menu-item" role="menuitem" data-action="printCatalog"><span>⎙</span> <span data-i18n>Price list</span> <span class="cs-menu-note">.pdf</span></button>
                 <a class="cs-menu-item" role="menuitem" href="brochure.html"><span>▤</span> <span data-i18n>Brochure editor</span> <span class="cs-menu-note">Letter</span></a>
                 <div class="cs-menu-div"></div>
-                <button type="button" class="cs-menu-item danger" role="menuitem" onclick="resetAll()"><span data-i18n>Reset All</span></button>
+                <button type="button" class="cs-menu-item danger" role="menuitem" data-action="resetAll"><span data-i18n>Reset All</span></button>
             </div>
         </div>
         <input type="file" id="config-input" accept=".json" hidden>
@@ -554,12 +557,12 @@
 
                 <div id="edit-indicator" class="edit-indicator">
                     <span data-i18n>Editing Item</span>
-                    <button class="edit-x" onclick="cancelEdit()">✖</button>
+                    <button class="edit-x" data-action="cancelEdit">✖</button>
                 </div>
 
                 <div class="form-group" style="margin-bottom: 12px;">
                     <label data-i18n>Catalog</label>
-                    <button type="button" class="btn btn-primary btn-block" onclick="openCatalog()">&#8862; <span data-i18n>Browse Catalog</span></button>
+                    <button type="button" class="btn btn-primary btn-block" data-action="openCatalog">&#8862; <span data-i18n>Browse Catalog</span></button>
                 </div>
 
                 <div class="form-group" style="margin-bottom: 12px;">
@@ -604,8 +607,8 @@
                 </div>
 
                 <div class="form-row">
-                    <button id="btn-add-update" class="btn btn-primary" onclick="handleUpsert()" data-i18n>Add Item</button>
-                    <button class="btn" onclick="clearForm()" data-i18n>Clear</button>
+                    <button id="btn-add-update" class="btn btn-primary" data-action="handleUpsert" data-i18n>Add Item</button>
+                    <button class="btn" data-action="clearForm" data-i18n>Clear</button>
                 </div>
             </div>
 
@@ -619,7 +622,7 @@
                 <p class="sh-lede" data-i18n>Pick items from the catalog or type your own, then export a PDF, a spreadsheet or an image.</p>
                 <div class="sh-input">
                     <div class="lh-actions">
-                        <button type="button" class="btn btn-primary" onclick="openCatalog()">&#8862; <span data-i18n>Browse Catalog</span></button>
+                        <button type="button" class="btn btn-primary" data-action="openCatalog">&#8862; <span data-i18n>Browse Catalog</span></button>
                         <button type="button" class="btn" id="heroAddOwn" data-i18n>Add your own item</button>
                     </div>
                 </div>
@@ -663,13 +666,13 @@
 
     <!-- Catalog browser: category rail + searchable product cards. Business
          data, so translate="no" keeps browser auto-translate from mangling it. -->
-    <div id="cat-modal" class="cat-modal-backdrop" translate="no" onclick="if(event.target===this) closeCatalog()">
+    <div id="cat-modal" class="cat-modal-backdrop" translate="no" data-action="catBackdrop">
         <div class="cat-modal" role="dialog" aria-modal="true">
             <div class="cat-head">
                 <h2 data-i18n>Browse Catalog</h2>
                 <div id="cat-switch" class="cat-switch" role="group"></div>
-                <input type="text" id="cat-search" class="input cat-search" oninput="catState.q=this.value; renderCatalog();" autocomplete="off">
-                <button class="cat-close" onclick="closeCatalog()" aria-label="Close">&times;</button>
+                <input type="text" id="cat-search" class="input cat-search" data-input="catSearch" autocomplete="off">
+                <button class="cat-close" data-action="closeCatalog" aria-label="Close">&times;</button>
             </div>
             <div class="cat-body">
                 <nav id="cat-rail" class="cat-rail"></nav>
@@ -681,11 +684,11 @@
         <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="resetTitle" aria-describedby="resetWhat">
             <div class="modal-head">
                 <div class="modal-title" id="resetTitle" data-i18n>Reset All</div>
-                <button type="button" class="modal-x" onclick="closeReset()" aria-label="Close">✕</button>
+                <button type="button" class="modal-x" data-action="closeReset" aria-label="Close">✕</button>
             </div>
             <div class="modal-body" id="resetWhat" data-i18n>This deletes the items, the quotation details and any loaded config from this browser. It cannot be undone.</div>
             <div class="modal-foot">
-                <button type="button" class="btn btn-ghost" onclick="closeReset()" data-i18n>Cancel</button>
+                <button type="button" class="btn btn-ghost" data-action="closeReset" data-i18n>Cancel</button>
                 <button type="button" class="btn btn-danger" id="resetRun" data-i18n>Reset All</button>
             </div>
         </div>
@@ -1516,11 +1519,12 @@
             const f = fiscalCard();
             if (!f) { box.style.display = 'none'; box.innerHTML = ''; return; }
             box.style.display = 'block';
-            box.innerHTML = `<button onclick="clearFiscal()" title="${t('Remove tax details')}"
+            box.innerHTML = `<button title="${t('Remove tax details')}"
                     aria-label="${t('Remove tax details')}"
                     style="float:right;background:none;border:none;color:var(--err);cursor:pointer;font-size:0.8rem;line-height:1;">&#10005;</button>
                 <b>${escapeHtml(f.label || f.country || '')}</b>
                 <div>${f.lines.map(escapeHtml).join('<br>')}</div>`;
+            box.querySelector('button').onclick = clearFiscal;
         }
 
         function clearFiscal() {
@@ -1723,7 +1727,7 @@
 
         function renderCatalog() {
             // Category rail (with counts). Built via DOM so category names with
-            // spaces/& can't break out of an inline onclick attribute.
+            // spaces/& can't break out of an HTML attribute.
             const rail = document.getElementById('cat-rail');
             rail.innerHTML = '';
             const mkRailBtn = (label, count, value) => {
@@ -1771,7 +1775,7 @@
                 return;
             }
             grid.innerHTML = matches.map(({ it, i }) => `
-                <div class="prod-card" onclick="fillFromCatalog(${i})" title="${escapeAttr(t('Click to fill the form; use + to add directly'))}">
+                <div class="prod-card" data-idx="${i}" title="${escapeAttr(t('Click to fill the form; use + to add directly'))}">
                     <div class="pc-prov">${escapeHtml(it.provider || '—')}</div>
                     <div class="pc-desc">${escapeHtml(it.description || '')}</div>
                     ${it.note ? `<div class="pc-note">${escapeHtml(it.note)}</div>` : ''}
@@ -1779,8 +1783,14 @@
                         <span class="pc-price">${it.price == null ? escapeHtml(t('Price after assessment')) : it.price === 0 ? escapeHtml(t('No charge')) : `${(+it.price || 0).toFixed(2)} ${escapeHtml(it.currency || 'USD')}`}</span>
                         ${it.vatStripped ? `<span class="pc-vat">${t('incl. VAT')}</span>` : ''}
                     </div>
-                    <button class="pc-add" onclick="event.stopPropagation(); quickAddCatalog(${i})">+ ${t('Add Item')}</button>
+                    <button class="pc-add">+ ${t('Add Item')}</button>
                 </div>`).join('');
+            // Card fills the form; its "+" adds straight away and must not also fill.
+            grid.querySelectorAll('.prod-card').forEach(card => {
+                const i = +card.dataset.idx;
+                card.onclick = () => fillFromCatalog(i);
+                card.querySelector('.pc-add').onclick = (e) => { e.stopPropagation(); quickAddCatalog(i); };
+            });
         }
 
         // Card click: prefill the item form so qty/currency can be tweaked before adding.
@@ -2074,14 +2084,18 @@
                     <td><strong>${escapeHtml(item.desc)}</strong>${item.note ? `<span class="note">${escapeHtml(item.note)}</span>` : ''}${item.provider ? `<span class="note q-prov-inline">${escapeHtml(item.provider)}</span>` : ''}<span class="note q-prov-inline">${qty} × ${netUnit.toFixed(2)} ${targetCurr}</span></td>
                     <td>
                         <div>${escapeHtml(item.provider || '-')}</div>
-                        ${QuoteCatalog.safeLink(item.link) ? `<a href="${escapeAttr(item.link)}" target="_blank" rel="noopener" class="provider-link" onclick="event.stopPropagation()">${t('Link')} ↗</a>` : ''}
+                        ${QuoteCatalog.safeLink(item.link) ? `<a href="${escapeAttr(item.link)}" target="_blank" rel="noopener" class="provider-link">${t('Link')} ↗</a>` : ''}
                     </td>
                     <td class="numeric">${netUnit.toFixed(2)} ${targetCurr}${origNote}</td>
                     <td class="numeric"><strong>${lineNet.toFixed(2)} ${targetCurr}</strong></td>
                     <td class="delete-col">
-                        <button onclick="deleteItem(${item.id}, event)" style="color:var(--err); background:none; border:none; cursor:pointer; font-size:1.2em;">&times;</button>
+                        <button class="q-del" style="color:var(--err); background:none; border:none; cursor:pointer; font-size:1.2em;">&times;</button>
                     </td>
                 `;
+                // The row opens the item for editing; the link and × must not.
+                const link = tr.querySelector('.provider-link');
+                if (link) link.onclick = (e) => e.stopPropagation();
+                tr.querySelector('.q-del').onclick = (e) => deleteItem(item.id, e);
                 tbody.appendChild(tr);
             });
 
@@ -2579,6 +2593,34 @@
             const modal = document.getElementById('cat-modal');
             if (modal && modal.classList.contains('open')) renderCatalog();
         };
+
+        // Buttons in the markup name their action in data-action (no inline onclick, so LibreJS
+        // can run the page). QuoteCatalog loads after this script, hence the arrows.
+        const ACTIONS = {
+            exportPDF: () => exportPDF(),
+            exportXLSX: () => exportXLSX(),
+            exportImage: () => exportImage(),
+            sendEmail: () => sendEmail(),
+            openInFiles: () => openInFiles(),
+            loadConfig: () => document.getElementById('config-input').click(),
+            editCatalog: () => QuoteCatalog.openEditor(),
+            printCatalog: () => QuoteCatalog.printActive(),
+            resetAll: () => resetAll(),
+            closeReset: () => closeReset(),
+            cancelEdit: () => cancelEdit(),
+            openCatalog: () => openCatalog(),
+            closeCatalog: () => closeCatalog(),
+            catBackdrop: (el, e) => { if (e.target === el) closeCatalog(); },
+            handleUpsert: () => handleUpsert(),
+            clearForm: () => clearForm(),
+        };
+        document.addEventListener('click', (e) => {
+            const el = e.target.closest('[data-action]');
+            if (el && ACTIONS[el.dataset.action]) ACTIONS[el.dataset.action](el, e);
+        });
+        document.addEventListener('input', (e) => {
+            if (e.target.dataset && e.target.dataset.input === 'catSearch') { catState.q = e.target.value; renderCatalog(); }
+        });
         // @license-end
     </script>
   <script src="catalog.js"></script>
