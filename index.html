@@ -415,6 +415,9 @@
         .short-hero .mark.mk-color, :root[data-carino-theme="color"] .short-hero .mark.mk-gold { display: none; }
         :root[data-carino-theme="color"] .short-hero .mark.mk-color { display: block; }
     
+        /* Quote · Catalog · Brochure: the same switch on both pages. */
+        .q-switch { display: inline-flex; gap: 4px; align-items: center; }
+        .q-switch .toggle-btn { padding: 6px 12px; text-decoration: none; white-space: nowrap; }
         /* Start screen (first visit, and Export › Start): three ways in. */
         #startDlg .modal { width: min(880px, 94vw); max-width: min(880px, 94vw); max-height: min(92vh, 720px); }
         .st-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
@@ -479,6 +482,11 @@
 
 
     <div class="nav-actions" data-carino-actions>
+        <div class="q-switch" role="group" aria-label="Quote" data-priority="2">
+            <a class="toggle-btn active" href="./" aria-current="page" data-i18n>Quote</a>
+            <button type="button" class="toggle-btn" data-action="editCatalog" data-i18n>Catalog</button>
+            <a class="toggle-btn" href="brochure.html" data-i18n>Brochure</a>
+        </div>
         <div class="cs-menu">
             <button type="button" class="cs-btn primary cs-menu-btn" id="exportMenuBtn" data-priority="1" aria-haspopup="true" aria-expanded="false"><span data-i18n>Export</span> <span class="cs-caret">▾</span></button>
             <div class="cs-menu-panel" id="exportMenu" role="menu" aria-labelledby="exportMenuBtn" hidden>
@@ -1410,6 +1418,11 @@
             renderTable();
             QuoteCatalog.afterBoot(catBoot);
             if (firstVisit) openStart();
+            // ?open=catalog (the brochure editor's Catalog switch): the catalog editor.
+            if (new URLSearchParams(location.search).get('open') === 'catalog') {
+                try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) { /* ignore */ }
+                QuoteCatalog.openEditor();
+            }
 
             // Close the catalog browser on Escape.
             document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeCatalog(); });
@@ -2653,7 +2666,8 @@
         function isFirstVisit() {
             try {
                 if (localStorage.getItem(LS_START) || localStorage.getItem('quoteConfig') || localStorage.getItem('quoteFromBrochure')) return false;
-                if (new URLSearchParams(location.search).has('catalog')) return false;
+                const q = new URLSearchParams(location.search);
+                if (q.has('catalog') || q.has('open')) return false;
             } catch (e) { return false; }
             return true;
         }

@@ -114,6 +114,10 @@
             .input, .select, .textarea { font-size: 16px; }
             .be-row { grid-template-columns: 1fr; }
         }
+    
+        /* Quote · Catalog · Brochure: the same switch on both pages. */
+        .q-switch { display: inline-flex; gap: 4px; align-items: center; }
+        .q-switch .toggle-btn { padding: 6px 12px; text-decoration: none; white-space: nowrap; }
     </style>
     <!-- Colourful theme and the switch (its two marks): nothing applies until data-carino-theme="color". -->
     <link rel="stylesheet" href="carino-theme.css">
@@ -129,6 +133,11 @@
 </div>
 
 <div class="nav-actions" data-carino-actions>
+    <div class="q-switch" role="group" aria-label="Quote" data-priority="2">
+        <a class="toggle-btn" href="./" data-i18n>Quote</a>
+        <a class="toggle-btn" href="./?open=catalog" data-i18n>Catalog</a>
+        <span class="toggle-btn active" aria-current="page" data-i18n>Brochure</span>
+    </div>
     <div class="cs-menu">
         <button type="button" class="cs-btn cs-menu-btn" id="fileMenuBtn" data-priority="2" aria-haspopup="true" aria-expanded="false"><span data-i18n>File</span> <span class="cs-caret">▾</span></button>
         <div class="cs-menu-panel" id="fileMenu" role="menu" aria-labelledby="fileMenuBtn" hidden>

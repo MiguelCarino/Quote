@@ -10,6 +10,7 @@
 
 const I18N = {
     es: {
+        "Brochure": "Folleto",
         "Start the quote from the brochure's prices?": "¿Empezar la cotización con los precios del folleto?",
         "items": "conceptos",
         "The items on the current quote are replaced.": "Se reemplazan los conceptos de la cotización actual.",
@@ -243,6 +244,7 @@ const I18N = {
         "Could not create the HTML file.": "No se pudo crear el archivo HTML.",
     },
     'pt-BR': {
+        "Brochure": "Folheto",
         "Start the quote from the brochure's prices?": "Começar o orçamento com os preços do folheto?",
         "items": "itens",
         "The items on the current quote are replaced.": "Os itens do orçamento atual são substituídos.",
@@ -472,6 +474,7 @@ const I18N = {
         "Could not create the HTML file.": "Não foi possível criar o arquivo HTML.",
     },
     ja: {
+        "Brochure": "パンフレット",
         "Start the quote from the brochure's prices?": "パンフレットの価格で見積もりを始めますか？",
         "items": "項目",
         "The items on the current quote are replaced.": "現在の見積もりの項目は置き換えられます。",
@@ -701,6 +704,7 @@ const I18N = {
         "Could not create the HTML file.": "HTMLファイルを作成できませんでした。",
     },
     ru: {
+        "Brochure": "Брошюра",
         "Start the quote from the brochure's prices?": "Начать смету с ценами из брошюры?",
         "items": "позиций",
         "The items on the current quote are replaced.": "Позиции текущей сметы будут заменены.",
