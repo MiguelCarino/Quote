@@ -103,7 +103,7 @@ in, no scripts and no linked files. Open in Files always sends the PDF.
 
 ## Brochure editor
 
-[`brochure.html`](https://quote.carino.systems/brochure.html) (Export › *Brochure editor*) writes Carino's
+[`brochure.html`](https://quote.carino.systems/brochure.html) (*Brochure* in the top bar) writes Carino's
 one-page Letter brochures: a **product brochure** (`content/<slug>.json` in the Brochures repo) or a
 **service offer** (`offers/<slug>.<lang>.json`) with an optional map page and price page. It opens and saves
 the same JSON the Brochures repo builds from. A file that is opened and saved again comes back byte for byte,
