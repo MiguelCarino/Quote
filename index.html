@@ -357,7 +357,7 @@
            because the shared toast tints are see-through over card text. */
         @media (max-width: 640px), (max-height: 500px) {
             #cat-toast { top: auto; bottom: calc(12px + env(safe-area-inset-bottom)); left: max(12px, env(safe-area-inset-left)); right: max(12px, env(safe-area-inset-right)); width: auto; z-index: 2147483550; pointer-events: none; }
-            #cat-toast.ok   { background: color-mix(in srgb, #22c55e 14%, var(--bg-card)); }
+            #cat-toast.ok   { background: color-mix(in srgb, var(--ok) 14%, var(--bg-card)); }
             #cat-toast.err  { background: color-mix(in srgb, #ef4444 14%, var(--bg-card)); }
             #cat-toast.warn { background: color-mix(in srgb, #eab308 14%, var(--bg-card)); }
             #cat-toast.info { background: color-mix(in srgb, var(--info) 14%, var(--bg-card)); }
