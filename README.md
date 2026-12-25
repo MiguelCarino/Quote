@@ -137,8 +137,8 @@ and keys the editor doesn't know are kept.
 - **Prices** are typed, or picked from a Quote catalog (*My catalog*, the published one, or the Carino
   shop's) with *From a catalog…*. A picked row carries the catalog stamp quote items carry, as a fifth element
   that `offers/build.py` ignores: `["Name", "Description", "1,500", "per visit", {"cat": {"key", "label", "rev",
-  "date"}, "price", "currency", "link"}]`. The price column prints MXN, so a row priced in another currency
-  is flagged. *Start a quote from the prices* opens Quote with one item per row.
+  "date"}, "price", "currency", "link"}]`, and `"vatIncluded": true` when the catalog's price has VAT in it. The price
+  column prints MXN, so a row priced in another currency is flagged. *Start a quote from the prices* opens Quote with one item per row.
 - **Files.** Everything is saved in this browser as you type (File › the list of brochures). Save JSON gives
   the content file, and Save map SVG the map file beside it. Export › *PDF* and *HTML file* go through
   `CarinoPdf.download`, at Letter size from the template's `@page`. The PDF is a picture of each page, so its

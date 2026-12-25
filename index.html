@@ -1429,6 +1429,37 @@
 
         // --- 4. CORE FUNCTIONS ---
 
+        // A moment (ms, ISO string or Date) as this browser's own calendar day, YYYY-MM-DD; '' for none.
+        // toISOString() gives the UTC day, which is tomorrow's in the evening in Mexico.
+        function localDay(when) {
+            const d = new Date(when || NaN);
+            if (isNaN(d)) return '';
+            return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        }
+
+        // A currency code from a file or from storage: ISO 4217 letters, or '' when it is anything else.
+        function currencyCode(v) {
+            const c = String(v == null ? '' : v).trim().toUpperCase();
+            return /^[A-Z]{3}$/.test(c) ? c : '';
+        }
+        function cleanCurrencies(list) {
+            return Array.isArray(list) ? [...new Set(list.map(currencyCode).filter(Boolean))] : [];
+        }
+
+        // A catalog may price in a currency the list does not have: add it, or the <select> goes blank and
+        // the item loses its currency. Returns the code to select.
+        function ensureCurrency(v) {
+            const c = currencyCode(v) || appState.config.targetCurrency;
+            if (!appState.availableCurrencies.includes(c)) appState.availableCurrencies = appState.availableCurrencies.concat([c]);
+            document.querySelectorAll('.dynamic-currency').forEach(sel => {
+                if ([...sel.options].some(o => o.value === c)) return;
+                const o = document.createElement('option');
+                o.value = o.textContent = c;
+                sel.appendChild(o);
+            });
+            return c;
+        }
+
         // NEW: Reusable function to apply JSON to AppState
         function applyConfig(json) {
             if(json.organization) {
@@ -1439,9 +1470,11 @@
             if(json.theme) appState.theme = json.theme;
 
             if(json.settings) {
-                if(json.settings.currencies) appState.availableCurrencies = json.settings.currencies;
+                const list = cleanCurrencies(json.settings.currencies);
+                if(list.length) appState.availableCurrencies = list;
                 if(json.settings.defaults) {
-                    if(json.settings.defaults.currency) appState.config.targetCurrency = json.settings.defaults.currency;
+                    const cur = currencyCode(json.settings.defaults.currency);
+                    if(cur) appState.config.targetCurrency = cur;
                     // Language is a fleet-wide preference (carino-lang.js), not per-config.
                 }
             }
@@ -1484,13 +1517,19 @@
             if (saved) {
                 const parsed = JSON.parse(saved);
                 // We merge saved state on top of the default config
+                const target = appState.config.targetCurrency;
                 appState.config = { ...appState.config, ...parsed.config };
+                appState.config.targetCurrency = currencyCode(appState.config.targetCurrency) || target;
                 if(parsed.items && parsed.items.length > 0) appState.items = parsed.items; // Only restore items if they exist
                 if(parsed.theme) appState.theme = parsed.theme;
-                if(parsed.availableCurrencies) appState.availableCurrencies = parsed.availableCurrencies;
+                const list = cleanCurrencies(parsed.availableCurrencies);
+                if(list.length) appState.availableCurrencies = list;
                 if(parsed.customDictionary) appState.customDictionary = parsed.customDictionary;
                 if(parsed.catalog && parsed.catalog.length > 0) appState.catalog = parsed.catalog;
                 if(parsed.meta) appState.meta = { ...appState.meta, ...parsed.meta };
+                // Typed rates were once kept without their target: they belong to the currency the quote was saved in.
+                const man = appState.meta.fxManual;
+                if(man && Object.values(man).some(v => typeof v === 'number')) appState.meta.fxManual = { [appState.config.targetCurrency]: man };
             }
         }
 
@@ -1583,8 +1622,8 @@
             const f = fiscalCard();
             if (!f) { box.style.display = 'none'; box.innerHTML = ''; return; }
             box.style.display = 'block';
-            box.innerHTML = `<button title="${t('Remove tax details')}"
-                    aria-label="${t('Remove tax details')}"
+            box.innerHTML = `<button title="${escapeAttr(t('Remove tax details'))}"
+                    aria-label="${escapeAttr(t('Remove tax details'))}"
                     style="float:right;background:none;border:none;color:var(--err);cursor:pointer;font-size:0.8rem;line-height:1;">&#10005;</button>
                 <b>${escapeHtml(f.label || f.country || '')}</b>
                 <div>${f.lines.map(escapeHtml).join('<br>')}</div>`;
@@ -1620,10 +1659,13 @@
 
             // Branding: the top bar is the shared Carino navbar; only the
             // printable document carries the org name + logo.
+            const pl = document.getElementById('print-logo');
             if (appState.config.logo) {
-                const pl = document.getElementById('print-logo');
                 pl.src = appState.config.logo;
                 pl.style.display = 'block';
+            } else {
+                pl.removeAttribute('src');
+                pl.style.display = 'none';
             }
             // t() falls back to the string itself, so custom org names pass through
             // untouched while the default "General Quotation" heading localizes.
@@ -1634,9 +1676,12 @@
             setupDropzone();
 
             // Currencies
+            if (!appState.availableCurrencies.includes(appState.config.targetCurrency))
+                appState.availableCurrencies = appState.availableCurrencies.concat([appState.config.targetCurrency]);
             const currencySelects = document.querySelectorAll('.dynamic-currency');
             currencySelects.forEach(select => {
-                const currentVal = select.value || appState.config.targetCurrency;
+                // The quote's own currency comes from the state (a loaded config may just have changed it).
+                const currentVal = (select.id !== 'global-currency' && select.value) || appState.config.targetCurrency;
                 select.innerHTML = '';
                 appState.availableCurrencies.forEach(curr => {
                     const opt = document.createElement('option');
@@ -1664,7 +1709,7 @@
 
             // Quotation meta (client / quote # / valid-until)
             if (!appState.meta) appState.meta = { client: '', quoteNo: '', validUntil: '' };
-            if (!appState.meta.quoteNo) appState.meta.quoteNo = 'Q-' + new Date().toISOString().slice(0, 10).replace(/-/g, '');
+            if (!appState.meta.quoteNo) appState.meta.quoteNo = 'Q-' + localDay(Date.now()).replace(/-/g, '');
             const qc = document.getElementById('q-client');
             const qn = document.getElementById('q-number');
             const qv = document.getElementById('q-valid');
@@ -1729,13 +1774,12 @@
 
         function processConfigFile(file) {
             const reader = new FileReader();
-            reader.onload = (event) => {
+            reader.onload = async (event) => {
                 try {
                     const json = JSON.parse(event.target.result);
 
                     // Use the shared apply function
                     applyConfig(json);
-                    if (Array.isArray(json.catalog) || json.appType === 'carino_quote_catalog') QuoteCatalog.adopt(json);
                     mergeCustomDictionary();
 
                     saveState();
@@ -1743,7 +1787,15 @@
                     applyStaticI18n();
                     updatePlaceholders();
                     renderTable();
+                    fetchRates().then(renderTable);
 
+                    // Its catalog last: it may have to ask before it replaces the saved one.
+                    const isCatalog = json.appType === 'carino_quote_catalog';
+                    if (Array.isArray(json.catalog) || isCatalog) {
+                        const taken = await QuoteCatalog.adopt(json);
+                        renderTable();   // the QR code on the quote may point at the catalog
+                        if (!taken && isCatalog) return;
+                    }
                     catToast('✓ ' + t('Config Loaded'));
 
                 } catch (err) {
@@ -1835,7 +1887,7 @@
                          || (it.note || '').toLowerCase().includes(q)));
 
             if (!matches.length) {
-                grid.innerHTML = `<div class="cat-empty">${t('No matching items')}</div>`;
+                grid.innerHTML = `<div class="cat-empty">${escapeHtml(t('No matching items'))}</div>`;
                 return;
             }
             grid.innerHTML = matches.map(({ it, i }) => `
@@ -1845,9 +1897,9 @@
                     ${it.note ? `<div class="pc-note">${escapeHtml(it.note)}</div>` : ''}
                     <div class="pc-foot">
                         <span class="pc-price">${it.price == null ? escapeHtml(t('Price after assessment')) : it.price === 0 ? escapeHtml(t('No charge')) : `${(+it.price || 0).toFixed(2)} ${escapeHtml(it.currency || 'USD')}`}</span>
-                        ${it.vatStripped ? `<span class="pc-vat">${t('incl. VAT')}</span>` : ''}
+                        ${it.vatStripped ? `<span class="pc-vat">${escapeHtml(t('incl. VAT'))}</span>` : ''}
                     </div>
-                    <button class="pc-add">+ ${t('Add Item')}</button>
+                    <button class="pc-add">+ ${escapeHtml(t('Add Item'))}</button>
                 </div>`).join('');
             // Card fills the form; its "+" adds straight away and must not also fill.
             grid.querySelectorAll('.prod-card').forEach(card => {
@@ -1862,9 +1914,9 @@
             const it = appState.catalog[idx];
             if (!it) return;
             document.getElementById('description').value = it.description || '';
-            document.getElementById('price').value = it.price == null ? '' : (it.price || '');
+            document.getElementById('price').value = it.price == null ? '' : it.price;
             document.getElementById('quantity').value = 1;
-            document.getElementById('item-currency').value = it.currency || appState.config.targetCurrency;
+            document.getElementById('item-currency').value = ensureCurrency(it.currency);
             document.getElementById('provider').value = it.provider || '';
             document.getElementById('link').value = it.link || '';
             document.getElementById('notes').value = it.note || '';
@@ -1889,6 +1941,7 @@
             });
             saveState();
             renderTable();
+            fetchMissingRates();
             catToast('✓ ' + (it.description || t('Add Item')));
         }
 
@@ -1907,7 +1960,8 @@
             const price = parseFloat(document.getElementById('price').value);
             const qty = parseFloat(document.getElementById('quantity').value) || 1;
 
-            if (!desc || isNaN(price) || price <= 0) return alert(t('Description and a price greater than 0 are required'));
+            // 0 is a price: catalogs have items at no charge.
+            if (!desc || isNaN(price) || price < 0) return alert(t('Description and a price of 0 or more are required'));
 
             const itemData = {
                 id: appState.editingId || Date.now(),
@@ -1933,6 +1987,7 @@
             }
             saveState();
             renderTable();
+            fetchMissingRates();
         }
 
         function loadItemForEdit(id) {
@@ -1942,7 +1997,7 @@
             document.getElementById('description').value = item.desc;
             document.getElementById('price').value = item.price;
             document.getElementById('quantity').value = item.qty || 1;
-            document.getElementById('item-currency').value = item.currency;
+            document.getElementById('item-currency').value = ensureCurrency(item.currency);
             document.getElementById('provider').value = item.provider;
             document.getElementById('link').value = item.link;
             document.getElementById('notes').value = item.note;
@@ -2012,12 +2067,22 @@
             renderRatesBox();
             renderRatesWarning();
         }
+        // After an item is added or changed: its currency may be one the snapshot was not fetched for.
+        function fetchMissingRates() {
+            const live = appState.fxLive;
+            if (fxUsed().some(u => !u.rate && !(live && live.r && live.r[u.code]))) fetchRates().then(renderTable);
+        }
         // The snapshot used for this quote: a locked one wins over the live one.
         function fxSnap() { return (appState.meta && appState.meta.fx) || appState.fxLive || null; }
+        // The rates typed by hand for the quote's currency. meta.fxManual keeps them per target, { MXN: { EUR: 20 } }:
+        // a rate typed for one target says nothing about another.
+        function manualRates() {
+            return (appState.meta && appState.meta.fxManual && appState.meta.fxManual[appState.config.targetCurrency]) || {};
+        }
         // Units of `to` per 1 `from`, or null when unknown.
         function rateOf(from, to) {
             if (from === to) return 1;
-            const man = (appState.meta && appState.meta.fxManual) || {};
+            const man = manualRates();
             // Manual rates are written as "1 <currency> = x <target>".
             if (to === appState.config.targetCurrency && man[from] > 0) return +man[from];
             if (from === appState.config.targetCurrency && man[to] > 0) return 1 / man[to];
@@ -2025,7 +2090,7 @@
         }
         // Currencies on the quote that are not the target one, with the rate used for each.
         function fxUsed() {
-            const target = appState.config.targetCurrency, snap = fxSnap(), man = (appState.meta && appState.meta.fxManual) || {};
+            const target = appState.config.targetCurrency, snap = fxSnap(), man = manualRates();
             return [...new Set(appState.items.map(i => i.currency))].filter(c => c && c !== target).map(c => ({
                 code: c, rate: rateOf(c, target),
                 // A cross rate is only as official as its weaker leg: name both sources when they differ.
@@ -2045,7 +2110,7 @@
             const locked = !!(appState.meta && appState.meta.fx);
             const show = ['USD', 'EUR', 'MXN', 'CAD'].filter(c => c !== target).slice(0, 2);
             const used = fxUsed().map(u => u.code), list = [...new Set(used.concat(show))].slice(0, 4);
-            const man = (appState.meta && appState.meta.fxManual) || {};
+            const man = manualRates();
             const rows = list.map(c => {
                 const r = rateOf(c, target);
                 return `<div class="fx-row"><span>1 ${escapeHtml(c)} =</span><input class="input fx-man" data-fx="${escapeHtml(c)}" inputmode="decimal" value="${man[c] > 0 ? man[c] : ''}" placeholder="${r ? r.toFixed(4) : '—'}" title="${escapeHtml(t('Type a rate to use it instead of the published one'))}"><span>${escapeHtml(target)}</span></div>`;
@@ -2063,7 +2128,7 @@
             };
             box.querySelectorAll('.fx-man').forEach(inp => inp.onchange = () => {
                 const v = parseFloat(String(inp.value).replace(',', '.'));
-                appState.meta.fxManual = Object.assign({}, appState.meta.fxManual, { [inp.dataset.fx]: v > 0 ? v : undefined });
+                appState.meta.fxManual = Object.assign({}, appState.meta.fxManual, { [target]: Object.assign({}, manualRates(), { [inp.dataset.fx]: v > 0 ? v : undefined }) });
                 saveState(); renderRatesBox(); renderTable();
             });
         }
@@ -2089,10 +2154,14 @@
         // Preload the logo into a PNG data URI so it shows up in PDF/image exports.
         function loadLogoData() {
             const src = appState.config.logo;
+            // The logo of the organisation before this one must not stay when this one has none, or it cannot be read.
+            delete appState.config.logoData;
+            delete appState.config.logoAspect;
             if (!src) return;
             const img = new Image();
             img.crossOrigin = 'anonymous';
             img.onload = () => {
+                if (appState.config.logo !== src) return;   // another config was loaded meanwhile
                 try {
                     const canvas = document.createElement('canvas');
                     canvas.width = img.naturalWidth; canvas.height = img.naturalHeight;
@@ -2124,7 +2193,7 @@
             document.getElementById('paneToggle').hidden = empty;
             document.querySelectorAll('.q-out').forEach(b => { b.disabled = empty; });
 
-            const targetCurr = appState.config.targetCurrency;
+            const targetCurr = appState.config.targetCurrency, cur = escapeHtml(targetCurr);
             const vatPct = appState.config.vatRate || 0;
             let subtotal = 0;
 
@@ -2138,20 +2207,20 @@
 
                 const showOrig = (item.currency !== targetCurr) || item.stripVat;
                 const origNote = showOrig
-                    ? `<div style="font-size:0.72em;color:#9ca3af;">${item.price.toFixed(2)} ${escapeHtml(item.currency)}${item.stripVat ? ' ' + t('incl. VAT') : ''}</div>`
+                    ? `<div style="font-size:0.72em;color:#9ca3af;">${item.price.toFixed(2)} ${escapeHtml(item.currency)}${item.stripVat ? ' ' + escapeHtml(t('incl. VAT')) : ''}</div>`
                     : '';
 
                 const tr = document.createElement('tr');
                 tr.onclick = () => loadItemForEdit(item.id);
                 tr.innerHTML = `
                     <td class="center" style="font-weight:600;">${qty}</td>
-                    <td><strong>${escapeHtml(item.desc)}</strong>${item.note ? `<span class="note">${escapeHtml(item.note)}</span>` : ''}${item.provider ? `<span class="note q-prov-inline">${escapeHtml(item.provider)}</span>` : ''}<span class="note q-prov-inline">${qty} × ${netUnit.toFixed(2)} ${targetCurr}</span></td>
+                    <td><strong>${escapeHtml(item.desc)}</strong>${item.note ? `<span class="note">${escapeHtml(item.note)}</span>` : ''}${item.provider ? `<span class="note q-prov-inline">${escapeHtml(item.provider)}</span>` : ''}<span class="note q-prov-inline">${qty} × ${netUnit.toFixed(2)} ${cur}</span></td>
                     <td>
                         <div>${escapeHtml(item.provider || '-')}</div>
-                        ${QuoteCatalog.safeLink(item.link) ? `<a href="${escapeAttr(item.link)}" target="_blank" rel="noopener" class="provider-link">${t('Link')} ↗</a>` : ''}
+                        ${QuoteCatalog.safeLink(item.link) ? `<a href="${escapeAttr(item.link)}" target="_blank" rel="noopener" class="provider-link">${escapeHtml(t('Link'))} ↗</a>` : ''}
                     </td>
-                    <td class="numeric">${netUnit.toFixed(2)} ${targetCurr}${origNote}</td>
-                    <td class="numeric"><strong>${lineNet.toFixed(2)} ${targetCurr}</strong></td>
+                    <td class="numeric">${netUnit.toFixed(2)} ${cur}${origNote}</td>
+                    <td class="numeric"><strong>${lineNet.toFixed(2)} ${cur}</strong></td>
                     <td class="delete-col">
                         <button class="q-del" style="color:var(--err); background:none; border:none; cursor:pointer; font-size:1.2em;">&times;</button>
                     </td>
@@ -2169,21 +2238,21 @@
             // description), so the totals' label spans two columns there.
             const lab = PHONE_TABLE.matches ? 2 : 4;
             tfoot.innerHTML = `
-                <tr class="sub"><td colspan="${lab}" style="text-align:right; color:var(--pp-muted);">${t('Subtotal')}</td>
-                    <td class="numeric">${subtotal.toFixed(2)} ${targetCurr}</td><td></td></tr>
-                <tr><td colspan="${lab}" style="text-align:right; color:var(--pp-muted);">${t('VAT')} (${vatPct}%)</td>
-                    <td class="numeric">${vatAmount.toFixed(2)} ${targetCurr}</td><td></td></tr>
-                <tr class="grand" style="font-weight:bold;"><td colspan="${lab}" style="text-align:right;">${t('TOTAL (Inc. VAT)')}</td>
-                    <td class="numeric" style="color:var(--pp-primary);">${total.toFixed(2)} ${targetCurr}</td><td></td></tr>
+                <tr class="sub"><td colspan="${lab}" style="text-align:right; color:var(--pp-muted);">${escapeHtml(t('Subtotal'))}</td>
+                    <td class="numeric">${subtotal.toFixed(2)} ${cur}</td><td></td></tr>
+                <tr><td colspan="${lab}" style="text-align:right; color:var(--pp-muted);">${escapeHtml(t('VAT'))} (${vatPct}%)</td>
+                    <td class="numeric">${vatAmount.toFixed(2)} ${cur}</td><td></td></tr>
+                <tr class="grand" style="font-weight:bold;"><td colspan="${lab}" style="text-align:right;">${escapeHtml(t('TOTAL (Inc. VAT)'))}</td>
+                    <td class="numeric" style="color:var(--pp-primary);">${total.toFixed(2)} ${cur}</td><td></td></tr>
             `;
 
             document.getElementById('print-date').innerText = `${t('Date')}: ${new Date().toLocaleDateString()}`;
             const meta = appState.meta || {};
             const metaLines = [];
-            if (meta.quoteNo) metaLines.push(`${t('Quote #')}: ${escapeHtml(meta.quoteNo)}`);
-            if (meta.validUntil) metaLines.push(`${t('Valid Until')}: ${escapeHtml(meta.validUntil)}`);
+            if (meta.quoteNo) metaLines.push(`${escapeHtml(t('Quote #'))}: ${escapeHtml(meta.quoteNo)}`);
+            if (meta.validUntil) metaLines.push(`${escapeHtml(t('Valid Until'))}: ${escapeHtml(meta.validUntil)}`);
             const pm = document.getElementById('print-meta'); if (pm) pm.innerHTML = metaLines.join('<br>');
-            const bt = document.getElementById('print-billto'); if (bt) bt.innerHTML = meta.client ? `<b>${t('Bill To')}</b>${escapeHtml(meta.client)}` : '';
+            const bt = document.getElementById('print-billto'); if (bt) bt.innerHTML = meta.client ? `<b>${escapeHtml(t('Bill To'))}</b>${escapeHtml(meta.client)}` : '';
 
             const pf = document.getElementById('print-fiscal');
             if (pf) {
@@ -2219,7 +2288,8 @@
         }
         function renderQrHint(q) {
             const h = document.getElementById('qr-hint'), c = appState.config.qr; if (!h || !c) return;
-            h.textContent = !c.on ? '' : q ? q.url
+            const left = c.on && q && c.target === 'shop' ? QuoteCatalog.shopCartLeftOut(appState.items) : 0;
+            h.textContent = !c.on ? '' : left ? '⚠ ' + t('The cart link holds 20 items: {n} more on this quote are not in it.').replace('{n}', left) + ' ' + q.url : q ? q.url
                 : c.target === 'catalog' ? t('My catalog lives only in this browser: publish it (Edit catalog › Import & share) to link to it.')
                 : c.target === 'shop' ? t('Add items from the Carino shop catalog: the QR then fills a cart in the shop with them.')
                 : t('Type an https:// link.');
@@ -2633,7 +2703,7 @@
             if (!appState.customDictionary) return;
             Object.keys(appState.customDictionary).forEach(lang => {
                 const code = (window.CarinoLang && CarinoLang.resolve(lang)) || lang;
-                if (code === 'en') return;
+                if (code === 'en' || !/^[a-z]{2,3}(-[a-z0-9]+)*$/i.test(code)) return;
                 I18N[code] = Object.assign(I18N[code] || {}, appState.customDictionary[lang]);
             });
         }

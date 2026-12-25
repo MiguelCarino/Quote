@@ -131,3 +131,19 @@ test('the converter calls nothing outside', () => {
   const js = fs.readFileSync(path.join(ROOT, 'carino-brochure-md.js'), 'utf8');
   assert.ok(!/fetch\(|XMLHttpRequest|https?:\/\//.test(js));
 });
+
+test('blank items, groups and a blank headline come back as they are', () => {
+  const four = (f) => [0, 1, 2, 3].map(f);
+  const blank = { slug: '', name: '', domain: '', dir: '', kicker: '', headline: '', lede: '', facts: four(() => ({ l: '', v: '', s: '' })), features: four(() => ({ t: '', d: '' })),
+    audience: ['', '', ''], steps: [{ t: '', d: '' }], note: '' };
+  const { md, r } = roundTrip(blank);
+  assert.ok(!('lede' in M.fromMarkdown(md.replace(/^exact:.*\n/m, '')).content), 'the blank headline is not read as text');
+  assert.strictEqual(r.content.headline, '');
+  roundTrip(Object.assign({}, blank, { prices: { title: '', intro: '', groups: [{ title: '', unit_head: '', rows: [['', '', '', '']] }], notes: ['', 'x'] },
+    map: { title: '', intro: '', scenarios: [{ t: '', d: '' }], topo: '', legend: [['solid', '#94a3b8', '']] } }), { kind: 'offer' });
+  const typed = M.fromMarkdown(md.replace('name:', 'name: Typed'));
+  assert.deepStrictEqual(typed.errors, []);
+  assert.strictEqual(typed.content.name, 'Typed');
+  // Text that is only a mark is still text.
+  roundTrip(Object.assign({}, blank, { lede: '-', note: '#', headline: '###', audience: ['-', '1.', '#'] }));
+});

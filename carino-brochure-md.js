@@ -189,9 +189,10 @@
             return { rows: rows, end: n };
         };
         for (; i < lines.length; i++) {
+            // Trimmed, so a blank headline, group or list item is its mark alone: '#', '###', '-'.
             var line = lines[i], t = line.trim(), m;
             if (t === '') { flush(); continue; }
-            if ((m = /^# (.*)$/.exec(t))) { flush(); if (cur !== S.top) err(i, 'the # headline belongs above the first ## section'); c.headline = unesc(m[1]); continue; }
+            if ((m = /^#(?: (.*))?$/.exec(t))) { flush(); if (cur !== S.top) err(i, 'the # headline belongs above the first ## section'); c.headline = unesc(m[1] || ''); continue; }
             if ((m = /^## (\S+?)(:)?(?: (.*))?$/.exec(t))) {
                 flush();
                 var name = m[1];
@@ -201,10 +202,10 @@
                 order.push(name); sub = null;
                 continue;
             }
-            if ((m = /^### (.*)$/.exec(t))) {
+            if ((m = /^###(?: (.*))?$/.exec(t))) {
                 flush();
                 if (cur !== S.Prices) { err(i, '### groups belong under ## Prices'); continue; }
-                sub = { title: unesc(m[1]), n: i, table: null };
+                sub = { title: unesc(m[1] || ''), n: i, table: null };
                 cur.mode = null;
                 cur.groups.push(sub);
                 continue;
@@ -229,8 +230,9 @@
                 cur.images[IMAGES[m[1]]] = m[2] != null ? m[2] : m[3];
                 continue;
             }
-            if ((m = /^(?:- |(\d+)\. )(.*)$/.exec(t))) {
+            if ((m = /^(?:-|(\d+)\.)(?: (.*))?$/.exec(t))) {
                 flush();
+                m[2] = m[2] || '';
                 if (cur.mode === 'legend') cur.legend.push({ n: i, text: m[2] });
                 else if (cur.mode === 'notes') cur.notes.push(unesc(m[2]));
                 else if (cur.list) cur.list.push({ n: i, text: m[2], num: m[1] });

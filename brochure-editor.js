@@ -38,13 +38,18 @@
     var tab = 'page';
     var view = lsGet(LS_VIEW) || 'all';
     var lastFit = {};     // theme -> CarinoBrochure.fit() result
-    var mdDraft = null;   // { id, text }: the Markdown tab's text while it has mistakes
+    var mdDraft = null;   // { id, text, was }: the Markdown tab's text while it has mistakes, and what the brochure read then
 
     /* ───────────── small helpers ───────────── */
     function lsGet(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
     function lsSet(k, v) {
         try { localStorage.setItem(k, JSON.stringify(v)); return true; }
         catch (e) { toast(T('Could not save: browser storage is full'), 'err'); return false; }
+    }
+    // A moment in this browser's own time, 'YYYY-MM-DD HH:MM'; '' for none. toISOString() would give UTC's.
+    function localTime(when) {
+        var d = new Date(when || NaN), two = function (n) { return String(n).padStart(2, '0'); };
+        return isNaN(d) ? '' : d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate()) + ' ' + two(d.getHours()) + ':' + two(d.getMinutes());
     }
     function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
     function get(o, path) {
@@ -119,17 +124,25 @@
     }
 
     // Anything that came from a file and is put into a page: an SVG goes through an inert document and
-    // loses scripts, event attributes, foreign objects and javascript: links before it is kept.
+    // loses scripts, event attributes, foreign objects and javascript: links before it is kept. It is always
+    // written out again from that document, without comments, CDATA or processing instructions: those are where
+    // the HTML parser that draws the page reads something else than the XML parser checked here.
+    var SVG_DROP = /^(script|foreignobject|iframe|object|embed|base|meta|link|frame|frameset)$/;
     function safeSvg(text) {
-        text = String(text).replace(/^\uFEFF/, '');
+        // &nbsp; is HTML's (an earlier crop may hold it); XML knows only the number.
+        text = String(text).replace(/^\uFEFF/, '').replace(/&nbsp;/g, '&#160;');
         var doc = new DOMParser().parseFromString(text, 'image/svg+xml');
         var svg = doc.documentElement;
         if (!svg || svg.nodeName.toLowerCase() !== 'svg' || doc.querySelector('parsererror')) throw new Error(T('Not an SVG file'));
-        if (!/<script|\son\w+\s*=|javascript:|<foreignObject|<iframe|<object|<embed/i.test(text)) return text;
-        Array.prototype.forEach.call(svg.querySelectorAll('script, foreignObject, iframe, object, embed'), function (n) { n.remove(); });
+        var walk = doc.createTreeWalker(svg, NodeFilter.SHOW_CDATA_SECTION | NodeFilter.SHOW_PROCESSING_INSTRUCTION | NodeFilter.SHOW_COMMENT), odd = [];
+        while (walk.nextNode()) odd.push(walk.currentNode);
+        odd.forEach(function (n) { if (n.nodeType === 4) n.replaceWith(doc.createTextNode(n.data)); else n.remove(); });
+        var isJs = function (v) { return /(^|;)javascript:/i.test(v.replace(/[\u0000-\u0020]/g, '')); };
         [svg].concat(Array.prototype.slice.call(svg.querySelectorAll('*'))).forEach(function (n) {
+            if (SVG_DROP.test(n.localName.toLowerCase())) { n.remove(); return; }
             Array.prototype.slice.call(n.attributes).forEach(function (a) {
-                if (/^on/i.test(a.name) || (/href$/i.test(a.name) && /^\s*javascript:/i.test(a.value))) n.removeAttribute(a.name);
+                // values, to, from, by: an animation can set a link's address.
+                if (/^on/i.test(a.name) || (/(href|^values|^to|^from|^by)$/i.test(a.name) && isJs(a.value))) n.removeAttribute(a.name);
             });
         });
         return new XMLSerializer().serializeToString(svg);
@@ -160,18 +173,40 @@
         } finally { holder.remove(); }
     }
 
-    // What render() is given: the content as it is, except a legend colour that is not a colour.
+    // What render() is given: the content as it is, except a missing list and what the page would print as
+    // markup (a slug that closes the comment it is written in, a legend colour that is not a colour).
     function forRender(c) {
-        if (!c.map || !Array.isArray(c.map.legend)) return c;
-        var bad = c.map.legend.some(function (l) { return !/^(#[0-9a-f]{3,8}|[a-z]{3,20})$/i.test(String(l[1])); });
-        if (!bad) return c;
-        var copy = JSON.parse(JSON.stringify(c));
-        copy.map.legend.forEach(function (l) { if (!/^(#[0-9a-f]{3,8}|[a-z]{3,20})$/i.test(String(l[1]))) l[1] = '#94a3b8'; });
-        return copy;
+        c = Object.assign({}, c);
+        // A file, or Markdown with a section taken out, may lack a list the page draws.
+        B.COUNTS.forEach(function (kn) { if (!Array.isArray(c[kn[0]])) c[kn[0]] = []; });
+        if (c.slug != null) c.slug = String(c.slug).replace(/[<>]/g, '');
+        if (c.map && Array.isArray(c.map.legend)) c.map = Object.assign({}, c.map, { legend: c.map.legend.map(function (l) {
+            return /^(#[0-9a-f]{3,8}|[a-z]{3,20})$/i.test(String(l[1])) ? l : [l[0], '#94a3b8', l[2]];
+        }) });
+        return c;
+    }
+    // The SVGs render() writes into the page as they are, cleaned here too: whatever a file, a template or an
+    // earlier version left under their names. One that is not an SVG is left out, like a missing one.
+    var cleaned = {};     // the last clean copy of each: { map | mark: { text, svg } }
+    function svgFor(what, text) {
+        if (text == null) return null;
+        if (!cleaned[what] || cleaned[what].text !== text) {
+            var svg = null;
+            try { svg = safeSvg(text); } catch (e) { /* not an SVG */ }
+            cleaned[what] = { text: text, svg: svg };
+        }
+        return cleaned[what].svg;
+    }
+    function filesForRender() {
+        var topo = st.content.map && st.content.map.topo;
+        if (!topo || st.files[topo] == null) return st.files;
+        var files = Object.assign({}, st.files);
+        files[topo] = svgFor('map', files[topo]);
+        return files;
     }
     function html(theme, withBase) {
         var out = B.render(forRender(st.content), { lang: st.lang, kind: st.kind, style: tpl.style, mark: tpl.mark,
-            productMark: st.mark || null, files: st.files });
+            productMark: svgFor('mark', st.mark || null), files: filesForRender() });
         out = out.replace('<html lang="' + st.lang + '" data-theme="white">', '<html lang="' + st.lang + '" data-theme="' + (theme || 'white') + '">');
         if (withBase) out = out.replace('<head>\n', '<head>\n<base href="' + DOCS + '">\n');
         return out;
@@ -192,7 +227,7 @@
         all[st.id] = st;
         if (lsSet(LS_LIB, all)) {
             lsSet(LS_CUR, st.id);
-            $('beSaved').textContent = T('Saved in this browser') + ' · ' + st.saved.slice(11, 16);
+            $('beSaved').textContent = T('Saved in this browser') + ' · ' + localTime(st.saved).slice(11);
         }
         renderLib();
     }
@@ -200,7 +235,7 @@
         var box = $('libMenu'), all = lib(), ids = Object.keys(all).sort(function (a, b) { return String(all[b].saved).localeCompare(String(all[a].saved)); });
         box.innerHTML = '';
         if (!ids.length) { box.appendChild(el('div', { class: 'cs-menu-note', style: 'padding:6px 12px', text: T('Nothing saved in this browser yet') })); return; }
-        ids.slice(0, 12).forEach(function (id) {
+        ids.forEach(function (id) {
             var b = all[id];
             box.appendChild(el('button', { type: 'button', class: 'cs-menu-item', role: 'menuitem', 'data-act': 'load', 'data-id': id },
                 [el('span', { text: id === (st && st.id) ? '●' : '○' }), ' ', el('span', { text: (b.content && b.content.name) || T('Untitled') }),
@@ -219,6 +254,23 @@
         renderForm();
         renderPreview();
         save();
+        drawLink(true);
+    }
+    // A brochure whose map is a Topo link carries its network in the link: a saved JSON or Markdown file has
+    // only the link, so the network is read out of it again.
+    function drawLink(say) {
+        var b = st, m = b.content.map, url = m && m.url;
+        if (!url || b.files[url] != null) return;
+        B.decodeTopoLink(url).then(function (doc) {
+            b.files[url] = JSON.stringify(doc);
+            if (st !== b) return;
+            if (tab === 'map') renderForm();
+            changed();
+        }).catch(function (e) { if (say) toast(linkError(e), 'err'); });
+    }
+    function linkError(e) {
+        return e.code === 'sealed' ? T('This Topo link is protected by a passphrase. In Topo, share it again with the lock off, and paste that link.')
+            : T('This is not a Topo link, or it was cut short.');
     }
     function newId() { return 'b' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
     function startNew(kind) {
@@ -349,13 +401,14 @@
             var r = MD.fromMarkdown(brochure.md);
             open({ id: newId(), kind: r.kind, lang: B.LABELS[r.lang] ? r.lang : 'en', content: r.content, files: {}, mark: null,
                 indent: r.indent, newline: r.newline });
-            if (r.errors.length) { tab = 'md'; mdDraft = { id: st.id, text: brochure.md }; renderForm(); }
+            if (r.errors.length) { tab = 'md'; mdDraft = { id: st.id, text: brochure.md, was: mdText() }; renderForm(); }
             toast(brochure.name + ' · ' + (r.errors.length ? T('opened with mistakes: see the Markdown tab') : T('opened')), r.errors.length ? 'warn' : 'ok');
         } else if (brochure) {
             var c = brochure.json;
             var indent = /^\{\n( +|\t)"/.exec(brochure.text);
             open({ id: newId(), kind: B.isOffer(c) ? 'offer' : 'product',
-                lang: langFromName(brochure.name) || (window.CarinoLang && window.CarinoLang.current) || 'en',
+                // fileName() leaves the language out only for an English product page.
+                lang: langFromName(brochure.name) || (!B.isOffer(c) && !/\.[a-z]{2}(-[A-Z]{2})?\.json$/.test(brochure.name) ? 'en' : (window.CarinoLang && window.CarinoLang.current) || 'en'),
                 content: c, files: {}, mark: null, indent: indent ? (indent[1] === '\t' ? '\t' : indent[1].length) : 2,
                 newline: /\n$/.test(brochure.text) });
             var same = toJSON(c) === brochure.text;
@@ -419,10 +472,7 @@
             toast(T('Map drawn from the Topo link') + ': ' + doc.nodes.length + ' ' + T('devices') +
                 (m.topo && st.files[m.topo] != null || m.image && st.files[m.image] ? ' · ' + T('a Topo SVG or a picture is still used while it is here') : ''));
             renderForm(); changed();
-        } catch (e) {
-            toast(e.code === 'sealed' ? T('This Topo link is protected by a passphrase. In Topo, share it again with the lock off, and paste that link.')
-                : T('This is not a Topo link, or it was cut short.'), 'err');
-        }
+        } catch (e) { toast(linkError(e), 'err'); }
     }
     function addTopoDoc(name, text) {
         if (!st.content.map) st.content.map = blankMap();
@@ -515,6 +565,11 @@
         p.appendChild(el('p', { class: 'be-note', text: T('The whole brochure as Markdown. Edit it here or in any text editor (File › Save Markdown), and open the .md file again. Section names stay in English in every language.') }));
         var errs = el('div', { class: 'be-md-errs', role: 'status', 'aria-live': 'polite' });
         var ta = el('textarea', { class: 'textarea be-md', id: 'beMd', spellcheck: 'false', 'aria-label': T('Markdown'), translate: 'no' });
+        // The page was changed in another tab since: applying the unfinished text would undo that, so ask which one stays.
+        if (mdDraft && mdDraft.id === st.id && mdDraft.was !== mdText()) {
+            if (confirm(T('The Markdown here has mistakes and was never applied, and the brochure was changed since. Keep this Markdown? Fixing it will replace those changes. Cancel shows the brochure as it is now.'))) mdDraft.was = mdText();
+            else mdDraft = null;
+        }
         ta.value = mdDraft && mdDraft.id === st.id ? mdDraft.text : mdText();
         var paint = function (r) {
             errs.innerHTML = '';
@@ -528,12 +583,13 @@
         var read = function () {
             var r = MD.fromMarkdown(ta.value);
             paint(r);
-            if (r.errors.length) { mdDraft = { id: st.id, text: ta.value }; return; }
+            if (r.errors.length) { mdDraft = { id: st.id, text: ta.value, was: mdText() }; return; }
             mdDraft = null;
             st.content = r.content; st.kind = r.kind; st.lang = B.LABELS[r.lang] ? r.lang : st.lang;
             st.indent = r.indent; st.newline = r.newline;
             $('beKind').value = st.kind; $('beLang').value = st.lang;
             changed();
+            drawLink(false);
         };
         ta.addEventListener('input', function () { clearTimeout(mdTimer); mdTimer = setTimeout(read, 350); });
         if (mdDraft && mdDraft.id === st.id) paint(MD.fromMarkdown(ta.value));
@@ -676,7 +732,7 @@
         var cat = s && s.cat;
         if (!cat) return '';
         return T('Catalog') + ': ' + cat.label + (cat.rev ? ' · ' + T('rev.') + ' ' + cat.rev : '') + (cat.date && cat.date !== cat.rev ? ' · ' + cat.date : '') +
-            (s.currency && s.currency !== 'MXN' ? ' · ' + T('priced in') + ' ' + s.currency : '');
+            (s.currency && s.currency !== 'MXN' ? ' · ' + T('priced in') + ' ' + s.currency : '') + (s.vatIncluded ? ' · ' + T('incl. VAT') : '');
     }
     function formPrices(p) {
         var c = st.content;
@@ -701,7 +757,10 @@
                 var base = 'prices.groups.' + gi + '.rows.' + ri + '.';
                 var item = el('div', { class: 'be-item' }, [
                     el('div', { class: 'be-item-h' }, [el('span', { text: T('Row') + ' ' + (ri + 1) }), el('span', { class: 'be-sp' })].concat(listTools(g.rows, ri, renderForm))),
-                    el('div', { class: 'be-row' }, [field(base + '0', T('Concept')), field(base + '2', T('Price (MXN)'), { onInput: function () { if (r[4]) { delete r[4]; r.length = 4; renderForm(); } } }), field(base + '3', T('Unit'))]),
+                    el('div', { class: 'be-row' }, [field(base + '0', T('Concept')), field(base + '2', T('Price (MXN)'), { onInput: function () {
+                        // A typed price is no longer the catalog's. Only the stamp goes: drawing the form again would take the focus.
+                        if (r[4]) { r.length = 4; item.querySelector('.be-stamp').remove(); }
+                    } }), field(base + '3', T('Unit'))]),
                     field(base + '1', T('Description'), { multi: true })]);
                 if (r[4]) item.appendChild(el('p', { class: 'be-stamp', text: stampText(r[4]) }));
                 p.appendChild(item);
@@ -722,7 +781,12 @@
     }
 
     /* ───────────── catalogs ───────────── */
-    function day(ms) { return ms ? new Date(ms).toISOString().slice(0, 10) : ''; }
+    function day(when) { return localTime(when).slice(0, 10); }
+    // As catalog.js reads it: a file says vatIncluded, My catalog keeps vatStripped.
+    function vatIncluded(i) {
+        var v = i.vatIncluded != null ? i.vatIncluded : i.vatStripped != null ? i.vatStripped : i.vat_included;
+        return v === true || /^(1|true|yes|y|si|sí|x)$/i.test(String(v == null ? '' : v).trim());
+    }
     function parseCatalog(raw) {
         var j = typeof raw === 'string' ? JSON.parse(raw) : raw;
         var items = Array.isArray(j) ? j : (j && Array.isArray(j.items) ? j.items : []);
@@ -730,7 +794,7 @@
             items: items.filter(function (i) { return i && (i.description || i.desc); }).map(function (i) {
                 var price = i.price == null || i.price === '' ? null : +i.price;
                 return { category: String(i.category || ''), description: String(i.description || i.desc || ''), note: String(i.note || ''),
-                    price: isFinite(price) ? price : null, currency: String(i.currency || 'MXN').toUpperCase(),
+                    price: isFinite(price) ? price : null, currency: String(i.currency || 'MXN').toUpperCase(), vatIncluded: vatIncluded(i),
                     link: /^https?:\/\//i.test(i.link || '') ? String(i.link) : '' };
             }) };
     }
@@ -741,7 +805,7 @@
         if (m && Array.isArray(m.items)) {
             var pm = parseCatalog(m);
             out.push({ key: 'mine', label: m.name || T('My catalog'), items: pm.items, hidden: pm.hidden,
-                stamp: { key: 'mine', label: m.name || T('My catalog'), rev: pm.revision, date: m.saved ? String(m.saved).slice(0, 10) : '' } });
+                stamp: { key: 'mine', label: m.name || T('My catalog'), rev: pm.revision, date: day(m.saved) } });
         }
         var raw = localStorage.getItem(LS_RAW), src = lsGet(LS_SRC);
         if (raw && src && src.url) {
@@ -799,7 +863,7 @@
             if (i.category !== cat) { cat = i.category; list.appendChild(el('div', { class: 'be-cat-group', text: cat || '—' })); }
             list.appendChild(el('div', { class: 'be-pick' }, [
                 el('div', {}, [el('b', { text: i.description }), i.note ? el('small', { text: i.note }) : null]),
-                el('span', { class: 'num', text: i.price == null ? T('after a visit') : '$' + fmtPrice(i.price) + ' ' + i.currency }),
+                el('span', { class: 'num', text: i.price == null ? T('after a visit') : '$' + fmtPrice(i.price) + ' ' + i.currency + (i.vatIncluded ? ' · ' + T('incl. VAT') : '') }),
                 el('button', { type: 'button', class: 'be-x', text: '＋ ' + T('Add'), onclick: function () { addRow(i, src.stamp); } })]));
         });
     }
@@ -811,6 +875,7 @@
         var last = g.rows[g.rows.length - 1];
         if (last && !last[0] && !last[1] && !last[2] && !last[3]) g.rows.pop();
         var extra = { cat: Object.assign({}, stamp), price: i.price, currency: i.currency };
+        if (i.vatIncluded) extra.vatIncluded = true;
         if (i.link) extra.link = i.link;
         g.rows.push([i.description, i.note, fmtPrice(i.price), '', extra]);
         toast('✓ ' + i.description + (i.currency !== 'MXN' ? ' · ' + T('priced in') + ' ' + i.currency : ''), i.currency !== 'MXN' ? 'warn' : 'ok');
@@ -830,6 +895,11 @@
         } catch (e) { toast(T('Could not read the shop catalog') + ': ' + e.message, 'err'); }
     }
 
+    // A price cell is free text: '1,500', 'Desde 500 hasta 1,500'. The first amount in it, and whether there are more.
+    function typedPrice(s) {
+        var all = String(s || '').replace(/(^|[\s$])\.(?=\d)/g, function (m, before) { return before + '0.'; }).match(/\d{1,3}(?:[ \u00a0\u202f]\d{3})+(?!\d)(?:\.\d+)?|\d[\d,]*(?:\.\d+)?/g) || [];
+        return { price: parseFloat((all[0] || '').replace(/[^\d.]/g, '')), range: all.length > 1 };
+    }
     // The price rows as quote items, handed to index.html through this browser's storage.
     function startQuote() {
         var p = st && st.content.prices;
@@ -838,9 +908,11 @@
             (g.rows || []).forEach(function (r) {
                 if (!r[0]) return;
                 var x = r[4] || {};
-                var n = x.price != null && r[4] ? x.price : parseFloat(String(r[2] || '').replace(/[^\d.]/g, ''));
+                var typed = typedPrice(r[2]), n = x.price != null && r[4] ? x.price : typed.price;
+                // A range is quoted from its first amount; its wording goes along in the note.
+                var note = [r[1], typed.range && !r[4] ? String(r[2]).trim() : ''].filter(Boolean).join(' · ');
                 items.push({ desc: r[0] + (r[3] ? ' (' + r[3] + ')' : ''), price: isFinite(n) ? n : 0, qty: 1,
-                    currency: x.currency || 'MXN', note: r[1] || '', link: x.link || '', provider: '', stripVat: false,
+                    currency: x.currency || 'MXN', note: note, link: x.link || '', provider: '', stripVat: !!x.vatIncluded,
                     cat: x.cat || undefined });
             });
         });

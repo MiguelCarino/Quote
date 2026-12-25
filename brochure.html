@@ -66,6 +66,8 @@
         .be-x.danger:hover { border-color: var(--err); color: var(--err); }
         .be-row { display: grid; grid-template-columns: 1fr 104px 112px; gap: 6px; }
         .be-row .be-f { margin-bottom: 6px; }
+        /* Every brochure saved in this browser is listed; a long list scrolls. */
+        #libMenu { max-height: 40vh; overflow-y: auto; }
         .be-stamp { font-family: var(--mono); font-size: var(--fs-micro); color: var(--text-muted); margin: -2px 0 8px; }
         .be-legend { display: grid; grid-template-columns: 96px 44px 1fr auto; gap: 6px; align-items: center; margin-bottom: 6px; }
         .be-legend input[type=color] { width: 44px; height: 36px; padding: 2px; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 6px; }

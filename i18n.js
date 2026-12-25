@@ -37,6 +37,7 @@ const I18N = {
         "Published by Carino (shop.carino.systems)": "Publicado por Carino (shop.carino.systems)",
         "Caption (optional)": "Leyenda (opcional)",
         "Catalog and prices": "Catálogo y precios",
+        "The cart link holds 20 items: {n} more on this quote are not in it.": "El enlace al carrito lleva 20 conceptos: {n} más de esta cotización no van en él.",
         "My catalog lives only in this browser: publish it (Edit catalog › Import & share) to link to it.": "Mi catálogo vive solo en este navegador: publícalo (Editar catálogo › Importar y compartir) para enlazarlo.",
         "Type an https:// link.": "Escribe un enlace https://.",
         // Catalog editor, shared rates and disclaimer (Oct 2026)
@@ -219,7 +220,7 @@ const I18N = {
         // Dialogs & messages
         'Delete all data?': '¿Borrar todos los datos?',
         'Remove this item?': '¿Quitar este ítem?',
-        'Description and a price greater than 0 are required': 'Se requieren una descripción y un precio mayor que 0',
+        'Description and a price of 0 or more are required': 'Se requieren una descripción y un precio de 0 o más',
         'Invalid JSON file': 'Archivo JSON no válido',
         'Here is the quotation summary:': 'Aquí está el resumen de la cotización:',
         'Live exchange rates unavailable — converted amounts may be inaccurate.': 'Tipos de cambio no disponibles: los importes convertidos pueden ser inexactos.',
@@ -271,6 +272,7 @@ const I18N = {
         "Published by Carino (shop.carino.systems)": "Publicado pela Carino (shop.carino.systems)",
         "Caption (optional)": "Legenda (opcional)",
         "Catalog and prices": "Catálogo e preços",
+        "The cart link holds 20 items: {n} more on this quote are not in it.": "O link do carrinho leva 20 itens: mais {n} desta cotação não estão nele.",
         "My catalog lives only in this browser: publish it (Edit catalog › Import & share) to link to it.": "Meu catálogo existe só neste navegador: publique-o (Editar catálogo › Importar e compartilhar) para criar um link.",
         "Type an https:// link.": "Digite um link https://.",
         // Catalog editor, shared rates and disclaimer (Oct 2026)
@@ -449,7 +451,7 @@ const I18N = {
         'Bill To': 'Faturar para',
         'Delete all data?': 'Apagar todos os dados?',
         'Remove this item?': 'Remover este item?',
-        'Description and a price greater than 0 are required': 'São necessários uma descrição e um preço maior que 0',
+        'Description and a price of 0 or more are required': 'São necessários uma descrição e um preço de 0 ou mais',
         'Invalid JSON file': 'Arquivo JSON inválido',
         'Here is the quotation summary:': 'Segue o resumo do orçamento:',
         'Live exchange rates unavailable — converted amounts may be inaccurate.': 'Câmbio ao vivo indisponível: os valores convertidos podem estar imprecisos.',
@@ -501,6 +503,7 @@ const I18N = {
         "Published by Carino (shop.carino.systems)": "Carino が公開（shop.carino.systems）",
         "Caption (optional)": "キャプション（任意）",
         "Catalog and prices": "カタログと価格",
+        "The cart link holds 20 items: {n} more on this quote are not in it.": "カートのリンクに入るのは20件までです。この見積もりの残り{n}件は入っていません。",
         "My catalog lives only in this browser: publish it (Edit catalog › Import & share) to link to it.": "マイカタログはこのブラウザにしかありません。リンクするには公開してください（カタログを編集 › 読み込みと共有）。",
         "Type an https:// link.": "https:// のリンクを入力してください。",
         // Catalog editor, shared rates and disclaimer (Oct 2026)
@@ -679,7 +682,7 @@ const I18N = {
         'Bill To': '請求先',
         'Delete all data?': 'すべてのデータを削除しますか？',
         'Remove this item?': 'このアイテムを削除しますか？',
-        'Description and a price greater than 0 are required': '説明と0より大きい価格が必要です',
+        'Description and a price of 0 or more are required': '説明と0以上の価格が必要です',
         'Invalid JSON file': '無効なJSONファイルです',
         'Here is the quotation summary:': '見積もりの概要です:',
         'Live exchange rates unavailable — converted amounts may be inaccurate.': '為替レートを取得できません — 換算額が不正確な場合があります。',
@@ -731,6 +734,7 @@ const I18N = {
         "Published by Carino (shop.carino.systems)": "Опубликован Carino (shop.carino.systems)",
         "Caption (optional)": "Подпись (необязательно)",
         "Catalog and prices": "Каталог и цены",
+        "The cart link holds 20 items: {n} more on this quote are not in it.": "Ссылка на корзину вмещает 20 позиций: ещё {n} из этой сметы в неё не вошли.",
         "My catalog lives only in this browser: publish it (Edit catalog › Import & share) to link to it.": "«Мой каталог» хранится только в этом браузере: опубликуйте его (Редактировать каталог › Импорт и общий доступ), чтобы на него сослаться.",
         "Type an https:// link.": "Введите ссылку https://.",
         // Catalog editor, shared rates and disclaimer (Oct 2026)
@@ -909,7 +913,7 @@ const I18N = {
         'Bill To': 'Плательщик',
         'Delete all data?': 'Удалить все данные?',
         'Remove this item?': 'Удалить эту позицию?',
-        'Description and a price greater than 0 are required': 'Нужны описание и цена больше 0',
+        'Description and a price of 0 or more are required': 'Нужны описание и цена 0 или больше',
         'Invalid JSON file': 'Недопустимый файл JSON',
         'Here is the quotation summary:': 'Краткое содержание сметы:',
         'Live exchange rates unavailable — converted amounts may be inaccurate.': 'Актуальные курсы валют недоступны — пересчитанные суммы могут быть неточными.',
