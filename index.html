@@ -1429,6 +1429,15 @@
 
         // --- 4. CORE FUNCTIONS ---
 
+        // A currency code from a file or from storage: ISO 4217 letters, or '' when it is anything else.
+        function currencyCode(v) {
+            const c = String(v == null ? '' : v).trim().toUpperCase();
+            return /^[A-Z]{3}$/.test(c) ? c : '';
+        }
+        function cleanCurrencies(list) {
+            return Array.isArray(list) ? [...new Set(list.map(currencyCode).filter(Boolean))] : [];
+        }
+
         // NEW: Reusable function to apply JSON to AppState
         function applyConfig(json) {
             if(json.organization) {
@@ -1439,9 +1448,11 @@
             if(json.theme) appState.theme = json.theme;
 
             if(json.settings) {
-                if(json.settings.currencies) appState.availableCurrencies = json.settings.currencies;
+                const list = cleanCurrencies(json.settings.currencies);
+                if(list.length) appState.availableCurrencies = list;
                 if(json.settings.defaults) {
-                    if(json.settings.defaults.currency) appState.config.targetCurrency = json.settings.defaults.currency;
+                    const cur = currencyCode(json.settings.defaults.currency);
+                    if(cur) appState.config.targetCurrency = cur;
                     // Language is a fleet-wide preference (carino-lang.js), not per-config.
                 }
             }
@@ -1484,10 +1495,13 @@
             if (saved) {
                 const parsed = JSON.parse(saved);
                 // We merge saved state on top of the default config
+                const target = appState.config.targetCurrency;
                 appState.config = { ...appState.config, ...parsed.config };
+                appState.config.targetCurrency = currencyCode(appState.config.targetCurrency) || target;
                 if(parsed.items && parsed.items.length > 0) appState.items = parsed.items; // Only restore items if they exist
                 if(parsed.theme) appState.theme = parsed.theme;
-                if(parsed.availableCurrencies) appState.availableCurrencies = parsed.availableCurrencies;
+                const list = cleanCurrencies(parsed.availableCurrencies);
+                if(list.length) appState.availableCurrencies = list;
                 if(parsed.customDictionary) appState.customDictionary = parsed.customDictionary;
                 if(parsed.catalog && parsed.catalog.length > 0) appState.catalog = parsed.catalog;
                 if(parsed.meta) appState.meta = { ...appState.meta, ...parsed.meta };
@@ -1583,8 +1597,8 @@
             const f = fiscalCard();
             if (!f) { box.style.display = 'none'; box.innerHTML = ''; return; }
             box.style.display = 'block';
-            box.innerHTML = `<button title="${t('Remove tax details')}"
-                    aria-label="${t('Remove tax details')}"
+            box.innerHTML = `<button title="${escapeAttr(t('Remove tax details'))}"
+                    aria-label="${escapeAttr(t('Remove tax details'))}"
                     style="float:right;background:none;border:none;color:var(--err);cursor:pointer;font-size:0.8rem;line-height:1;">&#10005;</button>
                 <b>${escapeHtml(f.label || f.country || '')}</b>
                 <div>${f.lines.map(escapeHtml).join('<br>')}</div>`;
@@ -1835,7 +1849,7 @@
                          || (it.note || '').toLowerCase().includes(q)));
 
             if (!matches.length) {
-                grid.innerHTML = `<div class="cat-empty">${t('No matching items')}</div>`;
+                grid.innerHTML = `<div class="cat-empty">${escapeHtml(t('No matching items'))}</div>`;
                 return;
             }
             grid.innerHTML = matches.map(({ it, i }) => `
@@ -1845,9 +1859,9 @@
                     ${it.note ? `<div class="pc-note">${escapeHtml(it.note)}</div>` : ''}
                     <div class="pc-foot">
                         <span class="pc-price">${it.price == null ? escapeHtml(t('Price after assessment')) : it.price === 0 ? escapeHtml(t('No charge')) : `${(+it.price || 0).toFixed(2)} ${escapeHtml(it.currency || 'USD')}`}</span>
-                        ${it.vatStripped ? `<span class="pc-vat">${t('incl. VAT')}</span>` : ''}
+                        ${it.vatStripped ? `<span class="pc-vat">${escapeHtml(t('incl. VAT'))}</span>` : ''}
                     </div>
-                    <button class="pc-add">+ ${t('Add Item')}</button>
+                    <button class="pc-add">+ ${escapeHtml(t('Add Item'))}</button>
                 </div>`).join('');
             // Card fills the form; its "+" adds straight away and must not also fill.
             grid.querySelectorAll('.prod-card').forEach(card => {
@@ -2124,7 +2138,7 @@
             document.getElementById('paneToggle').hidden = empty;
             document.querySelectorAll('.q-out').forEach(b => { b.disabled = empty; });
 
-            const targetCurr = appState.config.targetCurrency;
+            const targetCurr = appState.config.targetCurrency, cur = escapeHtml(targetCurr);
             const vatPct = appState.config.vatRate || 0;
             let subtotal = 0;
 
@@ -2138,20 +2152,20 @@
 
                 const showOrig = (item.currency !== targetCurr) || item.stripVat;
                 const origNote = showOrig
-                    ? `<div style="font-size:0.72em;color:#9ca3af;">${item.price.toFixed(2)} ${escapeHtml(item.currency)}${item.stripVat ? ' ' + t('incl. VAT') : ''}</div>`
+                    ? `<div style="font-size:0.72em;color:#9ca3af;">${item.price.toFixed(2)} ${escapeHtml(item.currency)}${item.stripVat ? ' ' + escapeHtml(t('incl. VAT')) : ''}</div>`
                     : '';
 
                 const tr = document.createElement('tr');
                 tr.onclick = () => loadItemForEdit(item.id);
                 tr.innerHTML = `
                     <td class="center" style="font-weight:600;">${qty}</td>
-                    <td><strong>${escapeHtml(item.desc)}</strong>${item.note ? `<span class="note">${escapeHtml(item.note)}</span>` : ''}${item.provider ? `<span class="note q-prov-inline">${escapeHtml(item.provider)}</span>` : ''}<span class="note q-prov-inline">${qty} × ${netUnit.toFixed(2)} ${targetCurr}</span></td>
+                    <td><strong>${escapeHtml(item.desc)}</strong>${item.note ? `<span class="note">${escapeHtml(item.note)}</span>` : ''}${item.provider ? `<span class="note q-prov-inline">${escapeHtml(item.provider)}</span>` : ''}<span class="note q-prov-inline">${qty} × ${netUnit.toFixed(2)} ${cur}</span></td>
                     <td>
                         <div>${escapeHtml(item.provider || '-')}</div>
-                        ${QuoteCatalog.safeLink(item.link) ? `<a href="${escapeAttr(item.link)}" target="_blank" rel="noopener" class="provider-link">${t('Link')} ↗</a>` : ''}
+                        ${QuoteCatalog.safeLink(item.link) ? `<a href="${escapeAttr(item.link)}" target="_blank" rel="noopener" class="provider-link">${escapeHtml(t('Link'))} ↗</a>` : ''}
                     </td>
-                    <td class="numeric">${netUnit.toFixed(2)} ${targetCurr}${origNote}</td>
-                    <td class="numeric"><strong>${lineNet.toFixed(2)} ${targetCurr}</strong></td>
+                    <td class="numeric">${netUnit.toFixed(2)} ${cur}${origNote}</td>
+                    <td class="numeric"><strong>${lineNet.toFixed(2)} ${cur}</strong></td>
                     <td class="delete-col">
                         <button class="q-del" style="color:var(--err); background:none; border:none; cursor:pointer; font-size:1.2em;">&times;</button>
                     </td>
@@ -2169,21 +2183,21 @@
             // description), so the totals' label spans two columns there.
             const lab = PHONE_TABLE.matches ? 2 : 4;
             tfoot.innerHTML = `
-                <tr class="sub"><td colspan="${lab}" style="text-align:right; color:var(--pp-muted);">${t('Subtotal')}</td>
-                    <td class="numeric">${subtotal.toFixed(2)} ${targetCurr}</td><td></td></tr>
-                <tr><td colspan="${lab}" style="text-align:right; color:var(--pp-muted);">${t('VAT')} (${vatPct}%)</td>
-                    <td class="numeric">${vatAmount.toFixed(2)} ${targetCurr}</td><td></td></tr>
-                <tr class="grand" style="font-weight:bold;"><td colspan="${lab}" style="text-align:right;">${t('TOTAL (Inc. VAT)')}</td>
-                    <td class="numeric" style="color:var(--pp-primary);">${total.toFixed(2)} ${targetCurr}</td><td></td></tr>
+                <tr class="sub"><td colspan="${lab}" style="text-align:right; color:var(--pp-muted);">${escapeHtml(t('Subtotal'))}</td>
+                    <td class="numeric">${subtotal.toFixed(2)} ${cur}</td><td></td></tr>
+                <tr><td colspan="${lab}" style="text-align:right; color:var(--pp-muted);">${escapeHtml(t('VAT'))} (${vatPct}%)</td>
+                    <td class="numeric">${vatAmount.toFixed(2)} ${cur}</td><td></td></tr>
+                <tr class="grand" style="font-weight:bold;"><td colspan="${lab}" style="text-align:right;">${escapeHtml(t('TOTAL (Inc. VAT)'))}</td>
+                    <td class="numeric" style="color:var(--pp-primary);">${total.toFixed(2)} ${cur}</td><td></td></tr>
             `;
 
             document.getElementById('print-date').innerText = `${t('Date')}: ${new Date().toLocaleDateString()}`;
             const meta = appState.meta || {};
             const metaLines = [];
-            if (meta.quoteNo) metaLines.push(`${t('Quote #')}: ${escapeHtml(meta.quoteNo)}`);
-            if (meta.validUntil) metaLines.push(`${t('Valid Until')}: ${escapeHtml(meta.validUntil)}`);
+            if (meta.quoteNo) metaLines.push(`${escapeHtml(t('Quote #'))}: ${escapeHtml(meta.quoteNo)}`);
+            if (meta.validUntil) metaLines.push(`${escapeHtml(t('Valid Until'))}: ${escapeHtml(meta.validUntil)}`);
             const pm = document.getElementById('print-meta'); if (pm) pm.innerHTML = metaLines.join('<br>');
-            const bt = document.getElementById('print-billto'); if (bt) bt.innerHTML = meta.client ? `<b>${t('Bill To')}</b>${escapeHtml(meta.client)}` : '';
+            const bt = document.getElementById('print-billto'); if (bt) bt.innerHTML = meta.client ? `<b>${escapeHtml(t('Bill To'))}</b>${escapeHtml(meta.client)}` : '';
 
             const pf = document.getElementById('print-fiscal');
             if (pf) {
@@ -2633,7 +2647,7 @@
             if (!appState.customDictionary) return;
             Object.keys(appState.customDictionary).forEach(lang => {
                 const code = (window.CarinoLang && CarinoLang.resolve(lang)) || lang;
-                if (code === 'en') return;
+                if (code === 'en' || !/^[a-z]{2,3}(-[a-z0-9]+)*$/i.test(code)) return;
                 I18N[code] = Object.assign(I18N[code] || {}, appState.customDictionary[lang]);
             });
         }
