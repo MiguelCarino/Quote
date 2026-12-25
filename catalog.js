@@ -52,8 +52,14 @@
   function parsePrice(v) {
     if (v == null || v === '') return null;
     if (typeof v === 'number') return isFinite(v) ? v : null;
-    let s = String(v).replace(/[^\d.,-]/g, '');
-    if (!/\d/.test(s)) return null;
+    // The first number in the text, with what stands before it: 'S/. 1,500.00', 'Rs.1500' and 'M.N. 1500' carry a
+    // currency's own dot, which is not a decimal point; '.50' and '$.50' do start with one.
+    const m = /^(\D*)(\d[\d.,]*(?:[ \u00a0\u202f'’]\d{3}(?!\d)[\d.,]*)*)/.exec(String(v));
+    if (!m) return null;
+    let s = m[2].replace(/[^\d.,]/g, '').replace(/[.,]+$/, '');
+    if (/(^|[^\p{L}.,/])[.,]$/u.test(m[1])) s = '.' + s;
+    if (/^\d{1,3}(\.\d{3}){2,}$/.test(s)) s = s.replace(/\./g, '');   // 1.234.567
+    if (m[1].includes('-')) s = '-' + s;
     if (s.includes(',') && s.includes('.')) s = s.lastIndexOf(',') > s.lastIndexOf('.') ? s.replace(/\./g, '').replace(',', '.') : s.replace(/,/g, '');
     else if (s.includes(',')) s = /,\d{3}(?!\d)/.test(s) && !/,\d{1,2}$/.test(s) ? s.replace(/,/g, '') : s.replace(',', '.');
     const n = parseFloat(s);
@@ -157,6 +163,12 @@
   }
   const fileName = (cat, ext) => (str(cat.name, 60).replace(/[^\wÀ-ɏ-]+/g, '-').replace(/^-|-$/g, '') || 'catalog') + (cat.revision ? '-r' + cat.revision.replace(/[^\w.-]/g, '') : '') + '.' + ext;
 
+  // A request that is given up after 15 s, or by stop(): a host that never answers must not hold up the next one.
+  function timed() {
+    const ctl = new AbortController(), kill = setTimeout(() => ctl.abort(new Error('timeout')), 15000);
+    return { signal: ctl.signal, done: () => clearTimeout(kill), stop: () => { clearTimeout(kill); ctl.abort(); } };
+  }
+
   /* ───────────── the Carino shop ───────────── */
   // Its address can be pointed at a test shop only on a local copy of Quote (localStorage quoteShopOrigin).
   const SHOP = (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && localStorage.getItem('quoteShopOrigin')) || 'https://shop.carino.systems';
@@ -165,12 +177,12 @@
     if (!s || typeof s.raw !== 'string') return null;
     try { return Object.assign(parseAny(s.raw, 'Carino'), { lastSync: s.lastSync }); } catch (e) { return null; }
   }
-  let shopSyncing = false;
-  async function syncShop() {
-    if (shopSyncing) return;
-    shopSyncing = true;
+  let shopReading = null;   // the read under way: whoever asks meanwhile waits for the same one
+  function syncShop() { return shopReading || (shopReading = readShop().finally(() => { shopReading = null; })); }
+  async function readShop() {
+    const run = timed();
     try {
-      const res = await fetch(SHOP + '/catalog.json', { cache: 'no-store', credentials: 'omit' });
+      const res = await fetch(SHOP + '/catalog.json', { cache: 'no-store', credentials: 'omit', signal: run.signal });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const text = await res.text();
       if (!parseAny(text, 'Carino').items.length) return;
@@ -178,19 +190,27 @@
       lsSet(LS_SHOP, { raw: text, lastSync: Date.now() });
       // Items already on the quote are never touched by an update.
       if (!prev || prev.raw !== text) { if (appState.activeCatalog === 'shop') activate('shop', true); renderSwitch(); }
-    } catch (e) { /* offline, or the shop is down: the last good copy stays */ } finally { shopSyncing = false; }
+      else refreshOpen('shop');
+    } catch (e) { /* offline, or the shop is down: the last good copy stays */ } finally { run.done(); }
   }
   // "Buy online": the quote's items that came from the shop (their link is a shop page), as a link that fills a cart
   // there with the same items and quantities. The shop prices them itself; a licence starts as one month, like the
   // catalog's monthly prices, and the customer can make it a year in the cart.
-  function shopCartUrl(items) {
+  const CART_MAX = 20;
+  function shopCartLines(items) {
     const pre = SHOP.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '/p/([a-z0-9-]{1,60})$', add = [];
     (items || []).forEach(i => {
       const m = new RegExp('^' + pre).exec(i.link || '');
       if (m) add.push(m[1] + ':' + Math.max(1, Math.min(500, Math.round(+i.qty || 1))));
     });
-    return add.length ? SHOP + '/cart?add=' + add.slice(0, 20).join(',') + '&term=1' : null;
+    return add;
   }
+  function shopCartUrl(items) {
+    const add = shopCartLines(items);
+    return add.length ? SHOP + '/cart?add=' + add.slice(0, CART_MAX).join(',') + '&term=1' : null;
+  }
+  // How many of the quote's shop items that link leaves out.
+  const shopCartLeftOut = items => Math.max(0, shopCartLines(items).length - CART_MAX);
 
   /* ───────────── sources ───────────── */
   const getMine = () => { const m = lsGet(LS_MINE); return m && Array.isArray(m.items) ? m : null; };
@@ -215,8 +235,7 @@
     const all = sources(), src = all[key] || all.general;
     if (appState.activeCatalog !== (all[key] ? key : 'general')) catState.cat = '__all';
     appState.activeCatalog = all[key] ? key : 'general';
-    appState.catalog = src.items.map(i => Object.assign({}, i));
-    normalizeCatalog();
+    takeItems(src);
     // A catalog may carry a suggested disclaimer; it fills an empty one and never overwrites the visitor's.
     const d = appState.config.disclaimer || (appState.config.disclaimer = { on: false, text: '' });
     if (src.disclaimer && !d.text) {
@@ -224,10 +243,28 @@
       const box = document.getElementById('disc-text'); if (box) box.value = d.text;
     }
     saveState();
-    if (!quiet && document.getElementById('cat-modal').classList.contains('open')) renderCatalog();
     if (!quiet) renderTable();   // the QR code on the quote may point at the catalog
     if (byUser) offerDefaults(src);
   }
+  // The stored text a catalog is read from; null for the built-in ones.
+  const rawOf = key => (key === 'shop' ? (lsGet(LS_SHOP) || {}).raw : key === 'hosted' ? localStorage.getItem(LS_RAW) : key === 'mine' ? localStorage.getItem(LS_MINE) : null) || null;
+  let openRaw = null;   // the text appState.catalog came from
+  function takeItems(src) {
+    appState.catalog = src.items.map(i => Object.assign({}, i));
+    openRaw = rawOf(appState.activeCatalog);
+    normalizeCatalog();
+    // The open browser's cards point into this list by number: they are drawn again whenever it changes.
+    if (document.getElementById('cat-modal').classList.contains('open')) renderCatalog();
+  }
+  // The open catalog read again when its stored copy is newer, whoever stored it: this tab or another one.
+  // Nothing is saved here, so a tab left in the background never writes its quote over the one being edited.
+  function refreshOpen(key) {
+    if (appState.activeCatalog !== key || rawOf(key) === openRaw) return;
+    const src = sources()[key];
+    if (src) takeItems(src);
+  }
+  const STORED = { [LS_SHOP]: 'shop', [LS_RAW]: 'hosted', [LS_MINE]: 'mine' };
+  window.addEventListener('storage', e => { if (STORED[e.key]) refreshOpen(STORED[e.key]); });
   /* ───────────── per-catalog defaults ───────────── */
   // An empty quote takes the catalog's currency and VAT at once; a quote with items asks first.
   async function offerDefaults(src) {
@@ -260,12 +297,11 @@
   // Which catalog an item came from, stamped on the item when it is added, and printed on the quote.
   function stamp() {
     const key = appState.activeCatalog || 'general', s = sources()[key] || sources().general;
-    const day = ms => (ms ? new Date(ms).toISOString().slice(0, 10) : '');
     let rev = s.revision || '', date = '';
     if (s.builtin) { rev = BUILTIN_REV; }
-    else if (key === 'mine') { const m = getMine(); date = m && m.saved ? m.saved.slice(0, 10) : ''; }
-    else if (key === 'hosted') { const src = getSource() || {}; date = src.lastModified ? day(Date.parse(src.lastModified)) : day(src.lastSync); }
-    else if (key === 'shop') date = day(s.lastSync);
+    else if (key === 'mine') { const m = getMine(); date = m && m.saved ? localDay(m.saved) : ''; }
+    else if (key === 'hosted') { const src = getSource() || {}; date = localDay(src.lastModified ? Date.parse(src.lastModified) : src.lastSync); }
+    else if (key === 'shop') date = localDay(s.lastSync);
     return { key, label: s.label, rev, date };
   }
   // "Catalog: Infraestructura · rev. 2026-10-28", one entry per catalog the quote's items came from.
@@ -311,17 +347,20 @@
     if (location.protocol === 'https:' && u.protocol === 'http:' && !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(u.hostname)) return null;
     return u.href;
   }
-  let syncing = false, lastError = '';
+  let syncing = null, lastError = '';   // syncing: the check under way, a timed()
+  // Disconnecting or connecting another catalog ends the check under way; what it had read is not kept.
+  function stopSync() { if (syncing) { syncing.stop(); syncing = null; } }
   async function sync(manual) {
     const src = getSource();
     if (!src || syncing) return 'unchanged';
-    syncing = true; renderSourceBox();
+    const run = syncing = timed();
+    renderSourceBox();
     try {
       const conditional = !src.noConditional && !!(src.etag || src.lastModified);
       const go = cond => {
         const headers = {};
         if (cond) { if (src.etag) headers['If-None-Match'] = src.etag; if (src.lastModified) headers['If-Modified-Since'] = src.lastModified; }
-        return fetch(src.url, { cache: 'no-store', credentials: 'omit', redirect: 'follow', headers });
+        return fetch(src.url, { cache: 'no-store', credentials: 'omit', redirect: 'follow', headers, signal: run.signal });
       };
       let res;
       if (conditional) {
@@ -329,9 +368,11 @@
         // requests for this source on the first sign of that, permanently.
         try { res = await go(true); } catch (e) { res = await go(false); src.noConditional = true; }
       } else res = await go(false);
-      if (res.status === 304) { src.lastSync = Date.now(); lsSet(LS_SRC, src); lastError = ''; return 'unchanged'; }
+      if (syncing !== run) return 'stopped';
+      if (res.status === 304) { src.lastSync = Date.now(); lsSet(LS_SRC, src); lastError = ''; refreshOpen('hosted'); return 'unchanged'; }
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const text = await res.text();
+      if (syncing !== run) return 'stopped';
       const cat = parseAny(text, hostOf(src.url));
       if (!cat.items.length) throw new Error(T('The file has no items'));
       src.etag = res.headers.get('ETag') || ''; src.lastModified = res.headers.get('Last-Modified') || '';
@@ -339,30 +380,37 @@
       const changed = text !== localStorage.getItem(LS_RAW), prevRev = src.revision || '';
       src.revision = cat.revision;
       lsSet(LS_SRC, src);
-      if (!changed) return 'unchanged';
+      if (!changed) { refreshOpen('hosted'); return 'unchanged'; }
       lsSet(LS_RAW, text);
       if (appState.activeCatalog === 'hosted') activate('hosted', !manual);
       // Items already on the quote are never touched by a sync.
       catToast('⬇ ' + T('Catalog updated') + ': ' + cat.name + (cat.revision ? ` (${prevRev && prevRev !== cat.revision ? prevRev + ' → ' : ''}${cat.revision})` : ''));
       return 'updated';
     } catch (e) {
+      if (syncing !== run) return 'stopped';
       lastError = e.message || String(e);
       if (manual) catToast(T('Could not read the catalog') + ': ' + lastError, 'err');
       return 'error';
-    } finally { syncing = false; renderSourceBox(); renderSwitch(); }
+    } finally { run.done(); if (syncing === run) syncing = null; renderSourceBox(); renderSwitch(); }
   }
+  let before = null;   // what was connected before an attempt that has not finished: { src, raw }
   async function connect(url) {
     const u = normalizeUrl(url);
     if (!u) { catToast(T('Use an https:// address'), 'err'); return false; }
-    const prev = getSource(), prevRaw = localStorage.getItem(LS_RAW);
+    stopSync();
+    before = before || { src: getSource(), raw: localStorage.getItem(LS_RAW) };
+    const prev = before.src, prevRaw = before.raw;
     lsSet(LS_SRC, { url: u });
-    if (!prev || prev.url !== u) localStorage.removeItem(LS_RAW);
+    lsSet(LS_RAW, prev && prev.url === u ? prevRaw : null);
     const r = await sync(true);
+    if (r === 'stopped') return false;   // disconnected, or another address given, meanwhile
+    before = null;
     if (r === 'error' || !hosted()) { lsSet(LS_SRC, prev); if (prevRaw != null) lsSet(LS_RAW, prevRaw); renderSourceBox(); return false; }
     activate('hosted', false, true); startSync();
     return true;
   }
   function disconnect() {
+    stopSync(); before = null;
     lsSet(LS_SRC, null); localStorage.removeItem(LS_RAW); lastError = '';
     if (appState.activeCatalog === 'hosted') activate('general');
     renderSourceBox(); renderSwitch();
@@ -612,9 +660,11 @@
     if (act === 'print') {
       const c = cleanDraft();
       // The QR points at the live catalog only when the draft is that catalog, unchanged.
-      const pristine = !draftDirty && draftOrigin !== 'mine' && sources()[draftOrigin].builtin;
-      return exportCatalogPDF({ name: pristine ? sources()[draftOrigin].label : c.name, revision: c.revision || (draftOrigin !== 'mine' && sources()[draftOrigin].builtin ? BUILTIN_REV : ''),
-        items: c.items, hidden: draft.hiddenCategories || [], disclaimer: c.disclaimer, url: !draftDirty && draftOrigin !== 'mine' ? shareUrl() : '' });
+      // It may be gone by now: a published catalog can be disconnected while its copy is open here.
+      const origin = draftOrigin !== 'mine' && sources()[draftOrigin];
+      const pristine = !draftDirty && origin && origin.builtin;
+      return exportCatalogPDF({ name: pristine ? origin.label : c.name, revision: c.revision || (origin && origin.builtin ? BUILTIN_REV : ''),
+        items: c.items, hidden: draft.hiddenCategories || [], disclaimer: c.disclaimer, url: !draftDirty && origin ? shareUrl() : '' });
     }
     if (act === 'connect') { const u = document.getElementById('ced-url').value; if (await connect(u)) { catToast('✓ ' + T('Connected')); closeEditor(); openCatalog(); } return; }
     if (act === 'syncnow') return sync(true);
@@ -628,7 +678,7 @@
     if (act === 'save') {
       const c = cleanDraft();
       if (!c.items.length) { catToast(T('Add at least one item with a description'), 'err'); return; }
-      if (getMine() && draftOrigin !== 'mine' && !(await ask(T('Replace My catalog?'), esc(T('You already have a catalog saved in this browser. Saving replaces it. Export it first if you want to keep it.')), T('Replace')))) return;
+      if (getMine() && draftOrigin !== 'mine' && !(await askReplaceMine())) return;
       if (!lsSet(LS_MINE, { name: c.name, revision: c.revision, items: c.items, hiddenCategories: c.hiddenCategories || [], disclaimer: c.disclaimer, defaults: c.defaults, saved: new Date().toISOString() })) return;
       appState.hiddenCats = Object.assign({}, appState.hiddenCats, { mine: c.hiddenCategories || [] });
       activate('mine', false, true); draftDirty = false; closeEditor();
@@ -641,6 +691,8 @@
     // An open ask() takes the Escape itself (its Cancel), instead of stacking a second one.
     if (e.key === 'Escape' && m && m.classList.contains('open') && !document.querySelector('.modal-scrim[data-ask]')) { e.stopImmediatePropagation(); requestClose(); }
   }, true);
+
+  const askReplaceMine = () => ask(T('Replace My catalog?'), esc(T('You already have a catalog saved in this browser. Saving replaces it. Export it first if you want to keep it.')), T('Replace'));
 
   /* ───────────── boot ───────────── */
   // Runs after loadState(). Returns what the page should do once its UI is up.
@@ -684,13 +736,19 @@
     if (info.open) { openCatalog(); offerDefaults(sources()[appState.activeCatalog]); }
   }
 
-  // A config or catalog file loaded from the Export menu (or dropped) becomes My catalog.
-  function adopt(json) {
-    let c; try { c = cleanCatalog(fromJSON(json), json.organization && json.organization.name); } catch (e) { return; }
-    if (!c.items.length) return;
+  // A config or catalog file loaded from the Export menu (or dropped) becomes My catalog, after asking when it
+  // would replace another one. False when it did not: the catalog that was open stays.
+  async function adopt(json) {
+    let c = null; try { c = cleanCatalog(fromJSON(json), json.organization && json.organization.name); } catch (e) { /* no catalog in it */ }
+    const mine = getMine();
+    if (!c || !c.items.length || (mine && JSON.stringify(mine.items) !== JSON.stringify(c.items) && !(await askReplaceMine()))) {
+      activate(appState.activeCatalog || 'general', true);
+      return false;
+    }
     lsSet(LS_MINE, { name: c.name, revision: c.revision, items: c.items, hiddenCategories: c.hiddenCategories || [], disclaimer: c.disclaimer, defaults: c.defaults, saved: new Date().toISOString() });
     if (c.hiddenCategories) appState.hiddenCats = Object.assign({}, appState.hiddenCats, { mine: c.hiddenCategories });
     activate('mine', true);
+    return true;
   }
   // The start screen: the Carino shop's catalog becomes the active one, read first when this browser has no copy
   // yet (offline or the shop down: the catalog that is active stays); browse: then open the catalog browser.
@@ -702,5 +760,5 @@
   // A dropped .csv: open the editor on the current catalog and import into it, for review before saving.
   function importInEditor(text, name) { openEditor(); importText(text, name); }
 
-  window.QuoteCatalog = { printActive, stamp, revisionLine, shareUrl, shopCartUrl, boot, adopt, importInEditor, afterBoot, renderSwitch, isHidden, hiddenList, activeLabel, openEditor, useShop, safeLink, parseAny, toCSV, toJSON };
+  window.QuoteCatalog = { printActive, stamp, revisionLine, shareUrl, shopCartUrl, shopCartLeftOut, boot, adopt, importInEditor, afterBoot, renderSwitch, isHidden, hiddenList, activeLabel, openEditor, useShop, safeLink, parseAny, toCSV, toJSON };
 })();

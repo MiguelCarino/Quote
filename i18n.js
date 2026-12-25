@@ -37,6 +37,7 @@ const I18N = {
         "Published by Carino (shop.carino.systems)": "Publicado por Carino (shop.carino.systems)",
         "Caption (optional)": "Leyenda (opcional)",
         "Catalog and prices": "Catálogo y precios",
+        "The cart link holds 20 items: {n} more on this quote are not in it.": "El enlace al carrito lleva 20 conceptos: {n} más de esta cotización no van en él.",
         "My catalog lives only in this browser: publish it (Edit catalog › Import & share) to link to it.": "Mi catálogo vive solo en este navegador: publícalo (Editar catálogo › Importar y compartir) para enlazarlo.",
         "Type an https:// link.": "Escribe un enlace https://.",
         // Catalog editor, shared rates and disclaimer (Oct 2026)
@@ -271,6 +272,7 @@ const I18N = {
         "Published by Carino (shop.carino.systems)": "Publicado pela Carino (shop.carino.systems)",
         "Caption (optional)": "Legenda (opcional)",
         "Catalog and prices": "Catálogo e preços",
+        "The cart link holds 20 items: {n} more on this quote are not in it.": "O link do carrinho leva 20 itens: mais {n} desta cotação não estão nele.",
         "My catalog lives only in this browser: publish it (Edit catalog › Import & share) to link to it.": "Meu catálogo existe só neste navegador: publique-o (Editar catálogo › Importar e compartilhar) para criar um link.",
         "Type an https:// link.": "Digite um link https://.",
         // Catalog editor, shared rates and disclaimer (Oct 2026)
@@ -501,6 +503,7 @@ const I18N = {
         "Published by Carino (shop.carino.systems)": "Carino が公開（shop.carino.systems）",
         "Caption (optional)": "キャプション（任意）",
         "Catalog and prices": "カタログと価格",
+        "The cart link holds 20 items: {n} more on this quote are not in it.": "カートのリンクに入るのは20件までです。この見積もりの残り{n}件は入っていません。",
         "My catalog lives only in this browser: publish it (Edit catalog › Import & share) to link to it.": "マイカタログはこのブラウザにしかありません。リンクするには公開してください（カタログを編集 › 読み込みと共有）。",
         "Type an https:// link.": "https:// のリンクを入力してください。",
         // Catalog editor, shared rates and disclaimer (Oct 2026)
@@ -731,6 +734,7 @@ const I18N = {
         "Published by Carino (shop.carino.systems)": "Опубликован Carino (shop.carino.systems)",
         "Caption (optional)": "Подпись (необязательно)",
         "Catalog and prices": "Каталог и цены",
+        "The cart link holds 20 items: {n} more on this quote are not in it.": "Ссылка на корзину вмещает 20 позиций: ещё {n} из этой сметы в неё не вошли.",
         "My catalog lives only in this browser: publish it (Edit catalog › Import & share) to link to it.": "«Мой каталог» хранится только в этом браузере: опубликуйте его (Редактировать каталог › Импорт и общий доступ), чтобы на него сослаться.",
         "Type an https:// link.": "Введите ссылку https://.",
         // Catalog editor, shared rates and disclaimer (Oct 2026)

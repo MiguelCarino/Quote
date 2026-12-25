@@ -1429,6 +1429,14 @@
 
         // --- 4. CORE FUNCTIONS ---
 
+        // A moment (ms, ISO string or Date) as this browser's own calendar day, YYYY-MM-DD; '' for none.
+        // toISOString() gives the UTC day, which is tomorrow's in the evening in Mexico.
+        function localDay(when) {
+            const d = new Date(when || NaN);
+            if (isNaN(d)) return '';
+            return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        }
+
         // A currency code from a file or from storage: ISO 4217 letters, or '' when it is anything else.
         function currencyCode(v) {
             const c = String(v == null ? '' : v).trim().toUpperCase();
@@ -1698,7 +1706,7 @@
 
             // Quotation meta (client / quote # / valid-until)
             if (!appState.meta) appState.meta = { client: '', quoteNo: '', validUntil: '' };
-            if (!appState.meta.quoteNo) appState.meta.quoteNo = 'Q-' + new Date().toISOString().slice(0, 10).replace(/-/g, '');
+            if (!appState.meta.quoteNo) appState.meta.quoteNo = 'Q-' + localDay(Date.now()).replace(/-/g, '');
             const qc = document.getElementById('q-client');
             const qn = document.getElementById('q-number');
             const qv = document.getElementById('q-valid');
@@ -1763,13 +1771,12 @@
 
         function processConfigFile(file) {
             const reader = new FileReader();
-            reader.onload = (event) => {
+            reader.onload = async (event) => {
                 try {
                     const json = JSON.parse(event.target.result);
 
                     // Use the shared apply function
                     applyConfig(json);
-                    if (Array.isArray(json.catalog) || json.appType === 'carino_quote_catalog') QuoteCatalog.adopt(json);
                     mergeCustomDictionary();
 
                     saveState();
@@ -1777,7 +1784,15 @@
                     applyStaticI18n();
                     updatePlaceholders();
                     renderTable();
+                    fetchRates().then(renderTable);
 
+                    // Its catalog last: it may have to ask before it replaces the saved one.
+                    const isCatalog = json.appType === 'carino_quote_catalog';
+                    if (Array.isArray(json.catalog) || isCatalog) {
+                        const taken = await QuoteCatalog.adopt(json);
+                        renderTable();   // the QR code on the quote may point at the catalog
+                        if (!taken && isCatalog) return;
+                    }
                     catToast('✓ ' + t('Config Loaded'));
 
                 } catch (err) {
@@ -2266,7 +2281,8 @@
         }
         function renderQrHint(q) {
             const h = document.getElementById('qr-hint'), c = appState.config.qr; if (!h || !c) return;
-            h.textContent = !c.on ? '' : q ? q.url
+            const left = c.on && q && c.target === 'shop' ? QuoteCatalog.shopCartLeftOut(appState.items) : 0;
+            h.textContent = !c.on ? '' : left ? '⚠ ' + t('The cart link holds 20 items: {n} more on this quote are not in it.').replace('{n}', left) + ' ' + q.url : q ? q.url
                 : c.target === 'catalog' ? t('My catalog lives only in this browser: publish it (Edit catalog › Import & share) to link to it.')
                 : c.target === 'shop' ? t('Add items from the Carino shop catalog: the QR then fills a cart in the shop with them.')
                 : t('Type an https:// link.');

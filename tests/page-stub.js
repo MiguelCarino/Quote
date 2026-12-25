@@ -45,20 +45,23 @@ class El {
   focus() { El.focused = this; } click() {} remove() { if (this.parent) this.parent.children = this.parent.children.filter((c) => c !== this); this.parent = null; } scrollIntoView() {} animate() {}
 }
 
-// opts: { storage: {key: string}, fetch(url, init), lang, rates: {CODE: per USD}, url, tz-independent Date is the real one }
+const tick = () => new Promise((r) => setTimeout(r, 0));
+
+// opts: { storage: {key: string}, fetch(url, init), lang, rates: {CODE: per USD}, url }
 function loadPage(opts = {}) {
   const byId = {}, listeners = {}, store = Object.assign({}, opts.storage), images = [];
   const el = (id) => byId[id] || (byId[id] = new El(/-currency$/.test(id) ? 'select' : 'div', id));
   const on = (k, f) => (listeners[k] = listeners[k] || []).push(f);
   const document = {
-    getElementById: (id) => (/^ced-/.test(id) && !opts.editor ? null : el(id)),
+    // catalog.js builds the editor (#ced-modal) itself, once.
+    getElementById: (id) => (id === 'ced-modal' ? document.body.children.find((c) => c.id === id) || null : /^ced-/.test(id) && !opts.editor ? null : el(id)),
     querySelector: (s) => (/modal-scrim/.test(s) ? null : el(s)),
     querySelectorAll: (s) => (s === '.dynamic-currency' ? [el('global-currency'), el('item-currency')] : []),
     createElement: (t) => new El(t), addEventListener: on, documentElement: new El('html'), body: new El('body'), hidden: false, cookie: '',
   };
   const alerts = [];
   const g = {
-    document, console, URL, URLSearchParams, AbortController, setTimeout, clearTimeout, setInterval: () => 0, clearInterval() {},
+    document, console, URL, URLSearchParams, AbortController, setTimeout: (f, ms) => setTimeout(f, ms).unref(), clearTimeout, setInterval: () => 0, clearInterval() {},
     localStorage: { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => { delete store[k]; } },
     location: new URL(opts.url || 'https://quote.carino.systems/'), history: { replaceState() {} },
     matchMedia: () => ({ matches: false, addEventListener() {} }), addEventListener: on,
@@ -81,9 +84,16 @@ function loadPage(opts = {}) {
   const run = (code) => vm.runInContext(code, g);
   // What DOMContentLoaded does, without the network parts.
   run('applyConfig(DEFAULT_CONFIG); loadState(); QuoteCatalog.boot(); mergeCustomDictionary(); setupUI(); appState.fxLive = CarinoFX.snap; renderTable();');
-  return { run, el, store, alerts, images, listeners, document, window: g, state: run('appState'), json: (code) => JSON.parse(run(`JSON.stringify(${code})`)),
+  // Answers the open ask() dialog; false when there is none.
+  const answer = async (yes) => {
+    const box = document.body.children.find((c) => c.dataset.ask);
+    if (box) box.fire('click', { target: { closest: () => ({ dataset: { r: yes ? '1' : '0' } }) } });
+    await tick();
+    return !!box;
+  };
+  return { run, el, store, alerts, answer, images, listeners, document, window: g, state: run('appState'), json: (code) => JSON.parse(run(`JSON.stringify(${code})`)),
     // A config or catalog file, as dropping it on the window or Export › Load config reads it.
-    load: async (json) => { run('processConfigFile')({ text: JSON.stringify(json) }); await new Promise((r) => setTimeout(r, 0)); } };
+    load: async (json) => { run('processConfigFile')({ text: JSON.stringify(json) }); await tick(); } };
 }
 
 // The brochure editor. opts: { storage, lang, confirm(text) }
@@ -115,4 +125,4 @@ async function loadEditor(opts = {}) {
     form: () => el('beForm'), field: (p) => el('beForm').all((e) => e.attrs['data-path'] === p)[0] };
 }
 
-module.exports = { ROOT, read, loadPage, loadEditor };
+module.exports = { ROOT, read, loadPage, loadEditor, tick };
