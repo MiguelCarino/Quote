@@ -119,17 +119,25 @@
     }
 
     // Anything that came from a file and is put into a page: an SVG goes through an inert document and
-    // loses scripts, event attributes, foreign objects and javascript: links before it is kept.
+    // loses scripts, event attributes, foreign objects and javascript: links before it is kept. It is always
+    // written out again from that document, without comments, CDATA or processing instructions: those are where
+    // the HTML parser that draws the page reads something else than the XML parser checked here.
+    var SVG_DROP = /^(script|foreignobject|iframe|object|embed|base|meta|link|frame|frameset)$/;
     function safeSvg(text) {
-        text = String(text).replace(/^\uFEFF/, '');
+        // &nbsp; is HTML's (an earlier crop may hold it); XML knows only the number.
+        text = String(text).replace(/^\uFEFF/, '').replace(/&nbsp;/g, '&#160;');
         var doc = new DOMParser().parseFromString(text, 'image/svg+xml');
         var svg = doc.documentElement;
         if (!svg || svg.nodeName.toLowerCase() !== 'svg' || doc.querySelector('parsererror')) throw new Error(T('Not an SVG file'));
-        if (!/<script|\son\w+\s*=|javascript:|<foreignObject|<iframe|<object|<embed/i.test(text)) return text;
-        Array.prototype.forEach.call(svg.querySelectorAll('script, foreignObject, iframe, object, embed'), function (n) { n.remove(); });
+        var walk = doc.createTreeWalker(svg, NodeFilter.SHOW_CDATA_SECTION | NodeFilter.SHOW_PROCESSING_INSTRUCTION | NodeFilter.SHOW_COMMENT), odd = [];
+        while (walk.nextNode()) odd.push(walk.currentNode);
+        odd.forEach(function (n) { if (n.nodeType === 4) n.replaceWith(doc.createTextNode(n.data)); else n.remove(); });
+        var isJs = function (v) { return /(^|;)javascript:/i.test(v.replace(/[\u0000-\u0020]/g, '')); };
         [svg].concat(Array.prototype.slice.call(svg.querySelectorAll('*'))).forEach(function (n) {
+            if (SVG_DROP.test(n.localName.toLowerCase())) { n.remove(); return; }
             Array.prototype.slice.call(n.attributes).forEach(function (a) {
-                if (/^on/i.test(a.name) || (/href$/i.test(a.name) && /^\s*javascript:/i.test(a.value))) n.removeAttribute(a.name);
+                // values, to, from, by: an animation can set a link's address.
+                if (/^on/i.test(a.name) || (/(href|^values|^to|^from|^by)$/i.test(a.name) && isJs(a.value))) n.removeAttribute(a.name);
             });
         });
         return new XMLSerializer().serializeToString(svg);
@@ -160,18 +168,38 @@
         } finally { holder.remove(); }
     }
 
-    // What render() is given: the content as it is, except a legend colour that is not a colour.
+    // What render() is given: the content as it is, except what the page would print as markup (a slug
+    // that closes the comment it is written in, a legend colour that is not a colour).
     function forRender(c) {
-        if (!c.map || !Array.isArray(c.map.legend)) return c;
-        var bad = c.map.legend.some(function (l) { return !/^(#[0-9a-f]{3,8}|[a-z]{3,20})$/i.test(String(l[1])); });
-        if (!bad) return c;
-        var copy = JSON.parse(JSON.stringify(c));
-        copy.map.legend.forEach(function (l) { if (!/^(#[0-9a-f]{3,8}|[a-z]{3,20})$/i.test(String(l[1]))) l[1] = '#94a3b8'; });
-        return copy;
+        c = Object.assign({}, c);
+        if (c.slug != null) c.slug = String(c.slug).replace(/[<>]/g, '');
+        if (c.map && Array.isArray(c.map.legend)) c.map = Object.assign({}, c.map, { legend: c.map.legend.map(function (l) {
+            return /^(#[0-9a-f]{3,8}|[a-z]{3,20})$/i.test(String(l[1])) ? l : [l[0], '#94a3b8', l[2]];
+        }) });
+        return c;
+    }
+    // The SVGs render() writes into the page as they are, cleaned here too: whatever a file, a template or an
+    // earlier version left under their names. One that is not an SVG is left out, like a missing one.
+    var cleaned = {};     // the last clean copy of each: { map | mark: { text, svg } }
+    function svgFor(what, text) {
+        if (text == null) return null;
+        if (!cleaned[what] || cleaned[what].text !== text) {
+            var svg = null;
+            try { svg = safeSvg(text); } catch (e) { /* not an SVG */ }
+            cleaned[what] = { text: text, svg: svg };
+        }
+        return cleaned[what].svg;
+    }
+    function filesForRender() {
+        var topo = st.content.map && st.content.map.topo;
+        if (!topo || st.files[topo] == null) return st.files;
+        var files = Object.assign({}, st.files);
+        files[topo] = svgFor('map', files[topo]);
+        return files;
     }
     function html(theme, withBase) {
         var out = B.render(forRender(st.content), { lang: st.lang, kind: st.kind, style: tpl.style, mark: tpl.mark,
-            productMark: st.mark || null, files: st.files });
+            productMark: svgFor('mark', st.mark || null), files: filesForRender() });
         out = out.replace('<html lang="' + st.lang + '" data-theme="white">', '<html lang="' + st.lang + '" data-theme="' + (theme || 'white') + '">');
         if (withBase) out = out.replace('<head>\n', '<head>\n<base href="' + DOCS + '">\n');
         return out;
