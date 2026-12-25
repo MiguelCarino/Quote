@@ -39,3 +39,69 @@ test('a config\'s dictionary is text, never markup', async () => {
   await p.load(JSON.parse('{"dictionary":{"__proto__":{"polluted":"yes"}}}'));
   assert.strictEqual(p.run('({}).polluted'), undefined);
 });
+
+test('an item in a currency the list does not have keeps it, through the form and through an edit', () => {
+  const p = loadPage({ rates: { EUR: 0.5 } });
+  p.state.catalog = p.run('[{ category: "A", description: "Euro item", price: 100, currency: "EUR" }]');
+  p.run('fillFromCatalog(0); handleUpsert()');
+  assert.strictEqual(p.state.items[0].currency, 'EUR');
+  assert.match(foot(p), />200\.00 USD</);
+  p.el('item-currency').innerHTML = '';   // a page opened again builds its list anew
+  p.run('appState.availableCurrencies = ["USD"]; loadItemForEdit(appState.items[0].id)');
+  p.el('quantity').value = 2;
+  p.run('handleUpsert()');
+  assert.strictEqual(p.state.items[0].currency, 'EUR');
+  assert.match(foot(p), />400\.00 USD</);
+});
+
+test('a rate typed by hand holds only for the target it was typed for', () => {
+  const p = loadPage({ rates: { EUR: 0.5, MXN: 20 } });
+  p.state.config.targetCurrency = 'MXN';
+  add(p, { currency: 'EUR' });
+  const typed = Object.assign(p.el('rates-box'), { input: { dataset: { fx: 'EUR' }, value: '21,5' }, querySelectorAll() { return [this.input]; } });
+  p.run('renderRatesBox()'); typed.input.onchange();
+  assert.match(foot(p), />2150\.00 MXN</);
+  p.state.config.targetCurrency = 'USD'; p.run('renderTable()');
+  assert.match(foot(p), />200\.00 USD</);
+  p.state.config.targetCurrency = 'MXN'; p.run('renderTable()');
+  assert.match(foot(p), />2150\.00 MXN</);
+});
+
+test('rates typed before they were kept per target stay with the quote\'s currency', () => {
+  const p = loadPage({ rates: { EUR: 0.5 }, storage: { quoteConfig: JSON.stringify({ config: { targetCurrency: 'MXN' }, items: [item({ currency: 'EUR' })], meta: { fxManual: { EUR: 20 } } }) } });
+  assert.match(foot(p), />2000\.00 MXN</);
+  assert.deepStrictEqual(p.json('appState.meta.fxManual'), { MXN: { EUR: 20 } });
+});
+
+test('a loaded config\'s currency shows in the Target Currency list', async () => {
+  const p = loadPage({ rates: { MXN: 20, EUR: 0.5 } });
+  add(p);
+  await p.load({ settings: { currencies: ['USD', 'MXN'], defaults: { currency: 'MXN' } } });
+  assert.strictEqual(p.el('global-currency').value, 'MXN');
+  assert.match(foot(p), />2000\.00 MXN</);
+  await p.load({ settings: { currencies: ['USD'], defaults: { currency: 'EUR' } } });
+  assert.strictEqual(p.el('global-currency').value, 'EUR', 'also when the config leaves it out of its list');
+});
+
+test('an item at no charge can be filled from the catalog and edited; a missing or negative price cannot', () => {
+  const p = loadPage();
+  p.state.catalog = p.run('[{ category: "A", description: "Free visit", price: 0, currency: "USD" }]');
+  p.run('fillFromCatalog(0); handleUpsert()');
+  assert.strictEqual(p.state.items.length, 1);
+  p.run('loadItemForEdit(appState.items[0].id)');
+  p.el('quantity').value = 3;
+  p.run('handleUpsert()');
+  assert.strictEqual(p.state.items[0].qty, 3);
+  for (const price of ['', '-1']) { p.el('description').value = 'X'; p.el('price').value = price; p.run('handleUpsert()'); }
+  assert.strictEqual(p.state.items.length, 1);
+  assert.strictEqual(p.alerts.length, 2);
+});
+
+test('adding an item in a currency with no rate yet asks for it', () => {
+  const p = loadPage({ rates: { MXN: 20 } });
+  p.state.catalog = p.run('[{ category: "A", description: "a", price: 1, currency: "MXN" }, { category: "A", description: "b", price: 1, currency: "DOP" }]');
+  p.run('CarinoFX.asked.length = 0; quickAddCatalog(0)');
+  assert.strictEqual(p.json('CarinoFX.asked').length, 0);
+  p.run('quickAddCatalog(1)');
+  assert.ok(p.json('CarinoFX.asked')[0].includes('DOP'));
+});

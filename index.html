@@ -1438,6 +1438,20 @@
             return Array.isArray(list) ? [...new Set(list.map(currencyCode).filter(Boolean))] : [];
         }
 
+        // A catalog may price in a currency the list does not have: add it, or the <select> goes blank and
+        // the item loses its currency. Returns the code to select.
+        function ensureCurrency(v) {
+            const c = currencyCode(v) || appState.config.targetCurrency;
+            if (!appState.availableCurrencies.includes(c)) appState.availableCurrencies = appState.availableCurrencies.concat([c]);
+            document.querySelectorAll('.dynamic-currency').forEach(sel => {
+                if ([...sel.options].some(o => o.value === c)) return;
+                const o = document.createElement('option');
+                o.value = o.textContent = c;
+                sel.appendChild(o);
+            });
+            return c;
+        }
+
         // NEW: Reusable function to apply JSON to AppState
         function applyConfig(json) {
             if(json.organization) {
@@ -1505,6 +1519,9 @@
                 if(parsed.customDictionary) appState.customDictionary = parsed.customDictionary;
                 if(parsed.catalog && parsed.catalog.length > 0) appState.catalog = parsed.catalog;
                 if(parsed.meta) appState.meta = { ...appState.meta, ...parsed.meta };
+                // Typed rates were once kept without their target: they belong to the currency the quote was saved in.
+                const man = appState.meta.fxManual;
+                if(man && Object.values(man).some(v => typeof v === 'number')) appState.meta.fxManual = { [appState.config.targetCurrency]: man };
             }
         }
 
@@ -1648,9 +1665,12 @@
             setupDropzone();
 
             // Currencies
+            if (!appState.availableCurrencies.includes(appState.config.targetCurrency))
+                appState.availableCurrencies = appState.availableCurrencies.concat([appState.config.targetCurrency]);
             const currencySelects = document.querySelectorAll('.dynamic-currency');
             currencySelects.forEach(select => {
-                const currentVal = select.value || appState.config.targetCurrency;
+                // The quote's own currency comes from the state (a loaded config may just have changed it).
+                const currentVal = (select.id !== 'global-currency' && select.value) || appState.config.targetCurrency;
                 select.innerHTML = '';
                 appState.availableCurrencies.forEach(curr => {
                     const opt = document.createElement('option');
@@ -1876,9 +1896,9 @@
             const it = appState.catalog[idx];
             if (!it) return;
             document.getElementById('description').value = it.description || '';
-            document.getElementById('price').value = it.price == null ? '' : (it.price || '');
+            document.getElementById('price').value = it.price == null ? '' : it.price;
             document.getElementById('quantity').value = 1;
-            document.getElementById('item-currency').value = it.currency || appState.config.targetCurrency;
+            document.getElementById('item-currency').value = ensureCurrency(it.currency);
             document.getElementById('provider').value = it.provider || '';
             document.getElementById('link').value = it.link || '';
             document.getElementById('notes').value = it.note || '';
@@ -1903,6 +1923,7 @@
             });
             saveState();
             renderTable();
+            fetchMissingRates();
             catToast('✓ ' + (it.description || t('Add Item')));
         }
 
@@ -1921,7 +1942,8 @@
             const price = parseFloat(document.getElementById('price').value);
             const qty = parseFloat(document.getElementById('quantity').value) || 1;
 
-            if (!desc || isNaN(price) || price <= 0) return alert(t('Description and a price greater than 0 are required'));
+            // 0 is a price: catalogs have items at no charge.
+            if (!desc || isNaN(price) || price < 0) return alert(t('Description and a price of 0 or more are required'));
 
             const itemData = {
                 id: appState.editingId || Date.now(),
@@ -1947,6 +1969,7 @@
             }
             saveState();
             renderTable();
+            fetchMissingRates();
         }
 
         function loadItemForEdit(id) {
@@ -1956,7 +1979,7 @@
             document.getElementById('description').value = item.desc;
             document.getElementById('price').value = item.price;
             document.getElementById('quantity').value = item.qty || 1;
-            document.getElementById('item-currency').value = item.currency;
+            document.getElementById('item-currency').value = ensureCurrency(item.currency);
             document.getElementById('provider').value = item.provider;
             document.getElementById('link').value = item.link;
             document.getElementById('notes').value = item.note;
@@ -2026,12 +2049,22 @@
             renderRatesBox();
             renderRatesWarning();
         }
+        // After an item is added or changed: its currency may be one the snapshot was not fetched for.
+        function fetchMissingRates() {
+            const live = appState.fxLive;
+            if (fxUsed().some(u => !u.rate && !(live && live.r && live.r[u.code]))) fetchRates().then(renderTable);
+        }
         // The snapshot used for this quote: a locked one wins over the live one.
         function fxSnap() { return (appState.meta && appState.meta.fx) || appState.fxLive || null; }
+        // The rates typed by hand for the quote's currency. meta.fxManual keeps them per target, { MXN: { EUR: 20 } }:
+        // a rate typed for one target says nothing about another.
+        function manualRates() {
+            return (appState.meta && appState.meta.fxManual && appState.meta.fxManual[appState.config.targetCurrency]) || {};
+        }
         // Units of `to` per 1 `from`, or null when unknown.
         function rateOf(from, to) {
             if (from === to) return 1;
-            const man = (appState.meta && appState.meta.fxManual) || {};
+            const man = manualRates();
             // Manual rates are written as "1 <currency> = x <target>".
             if (to === appState.config.targetCurrency && man[from] > 0) return +man[from];
             if (from === appState.config.targetCurrency && man[to] > 0) return 1 / man[to];
@@ -2039,7 +2072,7 @@
         }
         // Currencies on the quote that are not the target one, with the rate used for each.
         function fxUsed() {
-            const target = appState.config.targetCurrency, snap = fxSnap(), man = (appState.meta && appState.meta.fxManual) || {};
+            const target = appState.config.targetCurrency, snap = fxSnap(), man = manualRates();
             return [...new Set(appState.items.map(i => i.currency))].filter(c => c && c !== target).map(c => ({
                 code: c, rate: rateOf(c, target),
                 // A cross rate is only as official as its weaker leg: name both sources when they differ.
@@ -2059,7 +2092,7 @@
             const locked = !!(appState.meta && appState.meta.fx);
             const show = ['USD', 'EUR', 'MXN', 'CAD'].filter(c => c !== target).slice(0, 2);
             const used = fxUsed().map(u => u.code), list = [...new Set(used.concat(show))].slice(0, 4);
-            const man = (appState.meta && appState.meta.fxManual) || {};
+            const man = manualRates();
             const rows = list.map(c => {
                 const r = rateOf(c, target);
                 return `<div class="fx-row"><span>1 ${escapeHtml(c)} =</span><input class="input fx-man" data-fx="${escapeHtml(c)}" inputmode="decimal" value="${man[c] > 0 ? man[c] : ''}" placeholder="${r ? r.toFixed(4) : '—'}" title="${escapeHtml(t('Type a rate to use it instead of the published one'))}"><span>${escapeHtml(target)}</span></div>`;
@@ -2077,7 +2110,7 @@
             };
             box.querySelectorAll('.fx-man').forEach(inp => inp.onchange = () => {
                 const v = parseFloat(String(inp.value).replace(',', '.'));
-                appState.meta.fxManual = Object.assign({}, appState.meta.fxManual, { [inp.dataset.fx]: v > 0 ? v : undefined });
+                appState.meta.fxManual = Object.assign({}, appState.meta.fxManual, { [target]: Object.assign({}, manualRates(), { [inp.dataset.fx]: v > 0 ? v : undefined }) });
                 saveState(); renderRatesBox(); renderTable();
             });
         }

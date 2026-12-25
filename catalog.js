@@ -243,10 +243,7 @@
   function applyDefaults(d) {
     const cfg = appState.config;
     if (d.currency) {
-      if (!appState.availableCurrencies.includes(d.currency)) {
-        appState.availableCurrencies = appState.availableCurrencies.concat([d.currency]);
-        document.querySelectorAll('.dynamic-currency').forEach(sel => { const o = document.createElement('option'); o.value = o.textContent = d.currency; sel.appendChild(o); });
-      }
+      ensureCurrency(d.currency);
       cfg.targetCurrency = d.currency;
       const g = document.getElementById('global-currency'); if (g) g.value = d.currency;
     }
