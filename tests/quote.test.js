@@ -105,3 +105,26 @@ test('adding an item in a currency with no rate yet asks for it', () => {
   p.run('quickAddCatalog(1)');
   assert.ok(p.json('CarinoFX.asked')[0].includes('DOP'));
 });
+
+test('a config with no logo, or one that cannot be read, does not keep the logo before it', async () => {
+  const p = loadPage();
+  const logo = () => [p.el('print-logo').src, p.state.config.logoData];
+  p.state.config.logoData = 'data:old'; p.state.config.logoAspect = 1;
+  await p.load({ organization: { name: 'Acme' } });
+  assert.deepStrictEqual(logo(), [undefined, undefined]);
+  assert.strictEqual(p.el('print-logo').style.display, 'none');
+  p.state.config.logoData = 'data:old';
+  await p.load({ organization: { name: 'B', logo: 'https://b.example/l.png' } });
+  assert.deepStrictEqual(logo(), ['https://b.example/l.png', undefined]);
+});
+
+test('days are this browser\'s, not UTC\'s', () => {
+  const p = loadPage();
+  const eve = new Date(2026, 11, 24, 23, 30), early = new Date(2026, 11, 24, 0, 30);
+  for (const d of [eve, early]) {
+    assert.strictEqual(p.run(`localDay(${d.getTime()})`), '2026-12-24');
+    assert.strictEqual(p.run(`localDay("${d.toISOString()}")`), '2026-12-24');
+  }
+  assert.strictEqual(p.run('localDay(0) + localDay(null) + localDay("x")'), '');
+  assert.strictEqual(p.state.meta.quoteNo, 'Q-' + p.run('localDay(Date.now())').replace(/-/g, ''));
+});

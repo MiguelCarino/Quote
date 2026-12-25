@@ -1659,10 +1659,13 @@
 
             // Branding: the top bar is the shared Carino navbar; only the
             // printable document carries the org name + logo.
+            const pl = document.getElementById('print-logo');
             if (appState.config.logo) {
-                const pl = document.getElementById('print-logo');
                 pl.src = appState.config.logo;
                 pl.style.display = 'block';
+            } else {
+                pl.removeAttribute('src');
+                pl.style.display = 'none';
             }
             // t() falls back to the string itself, so custom org names pass through
             // untouched while the default "General Quotation" heading localizes.
@@ -2151,10 +2154,14 @@
         // Preload the logo into a PNG data URI so it shows up in PDF/image exports.
         function loadLogoData() {
             const src = appState.config.logo;
+            // The logo of the organisation before this one must not stay when this one has none, or it cannot be read.
+            delete appState.config.logoData;
+            delete appState.config.logoAspect;
             if (!src) return;
             const img = new Image();
             img.crossOrigin = 'anonymous';
             img.onload = () => {
+                if (appState.config.logo !== src) return;   // another config was loaded meanwhile
                 try {
                     const canvas = document.createElement('canvas');
                     canvas.width = img.naturalWidth; canvas.height = img.naturalHeight;
