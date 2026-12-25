@@ -518,6 +518,7 @@
             "opened with mistakes: see the Markdown tab": "abierto con errores: revisa la pestaña Markdown",
             "The whole brochure as Markdown. Edit it here or in any text editor (File › Save Markdown), and open the .md file again. Section names stay in English in every language.": "Todo el folleto en Markdown. Edítalo aquí o en cualquier editor de texto (Archivo › Guardar Markdown) y vuelve a abrir el archivo .md. Los nombres de las secciones quedan en inglés en todos los idiomas.",
             "line": "línea",
+            "The Markdown here has mistakes and was never applied, and the brochure was changed since. Keep this Markdown? Fixing it will replace those changes. Cancel shows the brochure as it is now.": "Este Markdown tiene errores y nunca se aplicó, y el folleto cambió desde entonces. ¿Conservar este Markdown? Al corregirlo, reemplazará esos cambios. Cancelar muestra el folleto como está ahora.",
             "Not applied yet. Fix these first:": "Aún no se aplica. Corrige esto primero:",
             "Saved as typed, mistakes included": "Guardado tal como está escrito, con sus errores"
         },
@@ -528,6 +529,7 @@
             "opened with mistakes: see the Markdown tab": "aberto com erros: veja a aba Markdown",
             "The whole brochure as Markdown. Edit it here or in any text editor (File › Save Markdown), and open the .md file again. Section names stay in English in every language.": "O folheto inteiro em Markdown. Edite aqui ou em qualquer editor de texto (Arquivo › Salvar Markdown) e abra o arquivo .md de novo. Os nomes das seções ficam em inglês em todos os idiomas.",
             "line": "linha",
+            "The Markdown here has mistakes and was never applied, and the brochure was changed since. Keep this Markdown? Fixing it will replace those changes. Cancel shows the brochure as it is now.": "Este Markdown tem erros e nunca foi aplicado, e o folheto mudou desde então. Manter este Markdown? Ao corrigi-lo, ele substituirá essas alterações. Cancelar mostra o folheto como está agora.",
             "Not applied yet. Fix these first:": "Ainda não aplicado. Corrija isto antes:",
             "Saved as typed, mistakes included": "Salvo como foi digitado, com os erros"
         },
@@ -538,6 +540,7 @@
             "opened with mistakes: see the Markdown tab": "誤りがあります。Markdownタブを確認してください",
             "The whole brochure as Markdown. Edit it here or in any text editor (File › Save Markdown), and open the .md file again. Section names stay in English in every language.": "パンフレット全体をMarkdownで表示します。ここで、または任意のテキストエディター（ファイル › Markdownを保存）で編集し、.mdファイルを開き直せます。セクション名はどの言語でも英語のままです。",
             "line": "行",
+            "The Markdown here has mistakes and was never applied, and the brochure was changed since. Keep this Markdown? Fixing it will replace those changes. Cancel shows the brochure as it is now.": "このMarkdownには誤りがあり、まだ反映されていません。その後、パンフレットは変更されています。このMarkdownを残しますか？直すと、その変更は置き換えられます。キャンセルすると、現在のパンフレットを表示します。",
             "Not applied yet. Fix these first:": "まだ反映されていません。先に次を直してください：",
             "Saved as typed, mistakes included": "入力したまま、誤りも含めて保存しました"
         },
@@ -548,6 +551,7 @@
             "opened with mistakes: see the Markdown tab": "открыт с ошибками: см. вкладку Markdown",
             "The whole brochure as Markdown. Edit it here or in any text editor (File › Save Markdown), and open the .md file again. Section names stay in English in every language.": "Вся брошюра в Markdown. Редактируйте здесь или в любом текстовом редакторе (Файл › Сохранить Markdown) и откройте файл .md снова. Названия разделов остаются на английском во всех языках.",
             "line": "строка",
+            "The Markdown here has mistakes and was never applied, and the brochure was changed since. Keep this Markdown? Fixing it will replace those changes. Cancel shows the brochure as it is now.": "В этом Markdown есть ошибки, он не был применён, а брошюра с тех пор изменилась. Оставить этот Markdown? После исправления он заменит эти изменения. «Отмена» покажет брошюру в нынешнем виде.",
             "Not applied yet. Fix these first:": "Ещё не применено. Сначала исправьте:",
             "Saved as typed, mistakes included": "Сохранено как набрано, вместе с ошибками"
         }
