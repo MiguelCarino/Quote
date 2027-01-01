@@ -462,61 +462,135 @@
     }
   });
 
-  /* ───────────── the editor ───────────── */
-  let draft = null, draftOrigin = '', draftDirty = false, edFilter = '';
+  /* ───────────── the catalog workspace ─────────────
+     A full page under the navbar: the catalog's rail (which catalog, its name and revision, categories with
+     their counts and visibility, the quote defaults, Import), the item list (search, category, price and VAT
+     filters) and, once an item is picked, its editor. Edits go to a working copy (draft): Save changes in the
+     item editor puts one item's edits into it, Cancel drops them; Save catalog (Save as my catalog for a
+     built-in, shop or published one, whose source is never written) keeps the copy in this browser.
+     Import and Share are views of their own (the bottom bar on a phone). */
+  let draft = null, draftOrigin = '', draftDirty = false, edFilter = '', saveError = '';
+  // What the list shows and which item is open; kept while the workspace is closed, for the same catalog.
+  const ui = { origin: '', cat: '__all', price: '', vat: '', q: '', sel: null, scroll: 0, view: 'items' };
+  let form = null, formDirty = false;   // the item editor's copy of the item being edited; sel 'new' for a new one
+  const svg = id => `<svg class="ic" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+  const icon = c => { const k = typeof catIcon === 'function' ? catIcon(c) : ''; return `<span class="q-cat-ic${k ? '' : ' neutral'}">${svg('c-' + (k || 'box'))}</span>`; };
+  const money2 = n => (+n).toFixed(2);
+  const $ = id => document.getElementById(id);
+
   function buildEditor() {
-    if (document.getElementById('ced-modal')) return;
+    if ($('ced-modal')) return;
     const el = document.createElement('div');
-    el.id = 'ced-modal'; el.className = 'cat-modal-backdrop'; el.setAttribute('translate', 'no');
-    el.innerHTML = `<div class="cat-modal ced" role="dialog" aria-modal="true" aria-labelledby="ced-title">
-      <div class="cat-head">
-        <h2 id="ced-title">${esc(T('Edit catalog'))}</h2>
-        <input class="input ced-name" id="ced-name" maxlength="80" aria-label="${esc(T('Catalog name'))}">
-        <input class="input ced-rev" id="ced-rev" maxlength="40" aria-label="${esc(T('Revision'))}" placeholder="${esc(T('Revision'))}">
-        <button class="cat-close" data-ced="close" aria-label="${esc(T('Close'))}">&times;</button>
-      </div>
-      <div class="ced-tabs" role="tablist"><button type="button" data-ced-tab="items" class="active">${esc(T('Items'))}</button><button type="button" data-ced-tab="share">${esc(T('Import & share'))}</button></div>
-      <div class="ced-body" id="ced-items">
-        <div class="ced-bar"><input class="input" id="ced-q" placeholder="${esc(T('Filter items…'))}"><span class="ced-count" id="ced-count"></span>
-          <label class="ced-def" title="${esc(T('A quote switches to these when this catalog is picked'))}">${esc(T('Quote defaults'))}
-            <input class="input ced-cur" id="ced-dcur" maxlength="3" list="ced-curs" placeholder="${esc(T('Currency'))}">
-            <input class="input ced-num" id="ced-dvat" inputmode="decimal" placeholder="${esc(T('VAT (%)'))}"></label>
-          <button type="button" class="btn" data-ced="add">＋ ${esc(T('Add item'))}</button></div>
-        <div class="ced-scroll"><table class="ced-table"><thead><tr>
-          <th>${esc(T('Category'))}</th><th>${esc(T('Description'))}</th><th>${esc(T('Provider'))}</th><th>${esc(T('Price'))}</th>
-          <th>${esc(T('Currency'))}</th><th title="${esc(T('Price includes VAT (Strip it)'))}">${esc(T('incl. VAT'))}</th><th>${esc(T('Notes'))}</th><th>${esc(T('Link'))}</th><th></th></tr></thead>
-          <tbody id="ced-rows"></tbody></table></div>
-        <p class="ced-hint">${esc(T('Leave the price empty for items quoted after a visit. Categories you hide in the catalog browser stay hidden for everyone you share the file with.'))}</p>
-      </div>
-      <div class="ced-body" id="ced-share" hidden>
-        <section><h3>${esc(T('Start from'))}</h3><div class="ced-row" id="ced-from"></div></section>
-        <section><h3>${esc(T('Import'))}</h3>
+    el.id = 'ced-modal'; el.className = 'cw'; el.setAttribute('translate', 'no');
+    el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'ced-title');
+    el.innerHTML = `
+      <aside class="cw-rail" id="cw-rail" aria-label="${esc(T('Catalog'))}">
+        <div class="cw-rail-h"><h2 id="ced-title">${esc(T('Catalog'))}</h2>
+          <button type="button" class="q-icon-btn cw-only-narrow" data-ced="rail" aria-label="${esc(T('Close'))}">${svg('x')}</button></div>
+        <div class="field"><label for="ced-src">${esc(T('Active catalog'))}</label><select class="select" id="ced-src"></select></div>
+        <div class="cw-2"><div class="field"><label for="ced-name">${esc(T('Catalog name'))}</label><input class="input" id="ced-name" maxlength="80"></div>
+          <div class="field"><label for="ced-rev">${esc(T('Revision'))}</label><input class="input" id="ced-rev" maxlength="40"></div></div>
+        <p class="cw-stat num" id="ced-count"></p>
+        <nav class="cw-cats" id="ced-cats-nav" aria-label="${esc(T('Categories'))}"></nav>
+        <p class="q-hint">${esc(T('Hidden categories stay out of the catalog browser and the price list, for everyone you share the file with.'))}</p>
+        <details class="cw-defs" open><summary>${esc(T('Quote defaults'))}</summary>
+          <p class="q-hint">${esc(T('A quote switches to these when this catalog is picked'))}</p>
+          <div class="cw-2"><div class="field"><label for="ced-dcur">${esc(T('Currency'))}</label><input class="input" id="ced-dcur" maxlength="3" list="ced-curs" autocomplete="off"></div>
+          <div class="field"><label for="ced-dvat">${esc(T('VAT (%)'))}</label><input class="input" id="ced-dvat" inputmode="decimal"></div></div></details>
+        <div class="cw-rail-acts">
+          <button type="button" class="btn" data-ced-view="import">${svg('folder')}<span>${esc(T('Import catalog'))}</span></button>
+          <button type="button" class="btn" data-ced-view="share">${svg('ext')}<span>${esc(T('Share'))}</span></button>
+        </div>
+      </aside>
+      <section class="cw-main" id="ced-items" aria-label="${esc(T('Items'))}">
+        <div class="cw-bar">
+          <button type="button" class="btn cw-only-narrow" data-ced="rail">${svg('grid')}<span id="ced-railbtn">${esc(T('Catalog'))}</span></button>
+          <h2 class="cw-title" id="ced-list-title"></h2>
+          <button type="button" class="btn btn-primary" data-ced="add">${svg('plus')}<span>${esc(T('Add item'))}</span></button>
+        </div>
+        <div class="cw-filters">
+          <div class="q-input-ic cw-search"><input class="input" id="ced-q" type="search" placeholder="${esc(T('Search description or provider'))}" aria-label="${esc(T('Search description or provider'))}" autocomplete="off"></div>
+          <select class="select cw-only-mid" id="ced-fcat" aria-label="${esc(T('Category'))}"></select>
+          <select class="select" id="ced-fprice" aria-label="${esc(T('Price'))}">
+            <option value="">${esc(T('All prices'))}</option><option value="priced">${esc(T('With a price'))}</option>
+            <option value="request">${esc(T('On request'))}</option><option value="free">${esc(T('No charge'))}</option></select>
+          <select class="select" id="ced-fvat" aria-label="${esc(T('VAT'))}">
+            <option value="">${esc(T('Any VAT basis'))}</option><option value="incl">${esc(T('Price includes VAT'))}</option><option value="net">${esc(T('Price before VAT'))}</option></select>
+          <button type="button" class="q-link" data-ced="clearf" id="ced-clearf" hidden>${esc(T('Clear filters'))}</button>
+        </div>
+        <p class="cw-found num" id="ced-found" aria-live="polite"></p>
+        <ul class="cw-list" id="ced-rows" role="listbox" aria-label="${esc(T('Items'))}"></ul>
+        <datalist id="ced-cats"></datalist><datalist id="ced-curs"></datalist>
+      </section>
+      <section class="cw-ed" id="ced-ed" aria-labelledby="ced-ed-title" hidden>
+        <div class="cw-ed-h">
+          <button type="button" class="q-icon-btn cw-only-narrow" data-ced="edcancel" aria-label="${esc(T('Back'))}">${svg('chev')}</button>
+          <h2 id="ced-ed-title">${esc(T('Edit item'))}</h2>
+          <button type="button" class="q-icon-btn" data-ced="edmenu" aria-haspopup="true" aria-expanded="false" aria-label="${esc(T('More'))}">${svg('dots-v')}</button>
+          <div class="cs-menu-panel cw-edmenu" id="ced-edmenu" role="menu" hidden>
+            <button type="button" class="cs-menu-item" role="menuitem" data-ced="eddup">${svg('copy')} <span>${esc(T('Duplicate'))}</span></button>
+            <button type="button" class="cs-menu-item danger" role="menuitem" data-ced="eddel">${svg('trash')} <span>${esc(T('Remove'))}</span></button>
+          </div>
+        </div>
+        <form class="cw-ed-b" id="ced-form" novalidate>
+          <div class="field"><label for="cf-description">${esc(T('Description'))}</label><textarea class="input" id="cf-description" rows="2" maxlength="200" aria-describedby="cf-description-err"></textarea><p class="q-field-err" id="cf-description-err" hidden></p></div>
+          <div class="field"><label for="cf-category">${esc(T('Category'))}</label><input class="input" id="cf-category" list="ced-cats" maxlength="80" autocomplete="off"><p class="q-hint">${esc(T('Type a new name to add a category.'))}</p></div>
+          <div class="field"><label for="cf-provider">${esc(T('Provider'))}</label><input class="input" id="cf-provider" maxlength="80"></div>
+          <div class="cw-2"><div class="field"><label for="cf-price">${esc(T('Unit price'))}</label><input class="input num" id="cf-price" inputmode="decimal" placeholder="${esc(T('On request'))}" aria-describedby="cf-price-err"></div>
+            <div class="field"><label for="cf-cur">${esc(T('Currency'))}</label><input class="input" id="cf-cur" maxlength="3" list="ced-curs" autocomplete="off" aria-describedby="cf-currency-err"></div></div>
+          <p class="q-field-err" id="cf-price-err" hidden></p><p class="q-field-err" id="cf-currency-err" hidden></p>
+          <p class="q-hint">${esc(T('Leave the price empty for items quoted after a visit; 0 means no charge.'))}</p>
+          <div class="check-row"><input type="checkbox" id="cf-vatStripped"><label for="cf-vatStripped">${esc(T('The price includes VAT'))}</label></div>
+          <div class="field"><label for="cf-note">${esc(T('Notes'))}</label><textarea class="input" id="cf-note" rows="3" maxlength="400"></textarea></div>
+          <div class="field"><label for="cf-link">${esc(T('Link'))}</label><input class="input" id="cf-link" type="url" inputmode="url" maxlength="500" placeholder="https://" aria-describedby="cf-link-err"><p class="q-field-err" id="cf-link-err" hidden></p></div>
+        </form>
+        <div class="cw-ed-f"><button type="button" class="btn btn-ghost" data-ced="edcancel">${esc(T('Cancel'))}</button>
+          <button type="button" class="btn btn-primary" data-ced="edsave">${esc(T('Save changes'))}</button></div>
+      </section>
+      <section class="cw-main cw-share" id="ced-share" hidden>
+        <div class="cw-bar"><h2 class="cw-title" id="ced-share-title"></h2></div>
+        <div class="cw-share-b">
+        <section data-part="import"><h3>${esc(T('Start from'))}</h3><div class="ced-row" id="ced-from"></div></section>
+        <section data-part="import"><h3>${esc(T('Import'))}</h3>
           <p>${esc(T('A .json exported from Quote, or a spreadsheet saved as .csv with the columns category, description, provider, price, currency, vat_included, note, link.'))}</p>
-          <div class="ced-row"><label class="btn">📂 ${esc(T('Choose a file…'))}<input type="file" id="ced-file" accept=".json,.csv,.txt,application/json,text/csv" hidden></label>
+          <div class="ced-row"><label class="btn">${svg('folder')} ${esc(T('Choose a file…'))}<input type="file" id="ced-file" accept=".json,.csv,.txt,application/json,text/csv" hidden></label>
             <label class="ced-mode"><input type="checkbox" id="ced-append"> ${esc(T('Add to the current items instead of replacing them'))}</label></div>
-          <textarea class="input ced-paste" id="ced-paste" rows="4" placeholder="${esc(T('…or paste JSON or CSV here'))}"></textarea>
-          <div class="ced-row"><button type="button" class="btn" data-ced="paste">${esc(T('Import pasted text'))}</button></div></section>
-        <section><h3>${esc(T('Export'))}</h3>
-          <div class="ced-row"><button type="button" class="btn" data-ced="json">⇩ JSON</button><button type="button" class="btn" data-ced="csv">⇩ CSV</button>
-            <button type="button" class="btn btn-ghost" data-ced="tpl">⇩ ${esc(T('CSV template'))}</button>
-            <button type="button" class="btn" data-ced="print">⎙ ${esc(T('Price list'))} (PDF)</button></div>
+          <textarea class="input ced-paste" id="ced-paste" rows="4" placeholder="${esc(T('…or paste JSON or CSV here'))}" aria-label="${esc(T('…or paste JSON or CSV here'))}"></textarea>
+          <div class="ced-row"><button type="button" class="btn" data-ced="paste">${esc(T('Import pasted text'))}</button></div>
+          <div id="ced-imp-msg" role="status"></div></section>
+        <section data-part="share"><h3>${esc(T('Export'))}</h3>
+          <div class="ced-row"><button type="button" class="btn" data-ced="json">${svg('download')} JSON</button><button type="button" class="btn" data-ced="csv">${svg('download')} CSV</button>
+            <button type="button" class="btn btn-ghost" data-ced="tpl">${svg('download')} ${esc(T('CSV template'))}</button>
+            <button type="button" class="btn" data-ced="print">${svg('printer')} ${esc(T('Price list'))} (PDF)</button></div>
           <p>${esc(T('Edit the CSV in Excel or Google Sheets, then import it back here.'))}</p></section>
-        <section><h3>${esc(T('Publish for your team'))}</h3>
+        <section data-part="share"><h3>${esc(T('Publish for your team'))}</h3>
           <p>${esc(T('Host the exported JSON at an https address that allows cross-origin reads (GitHub Pages, S3, R2, any web server). Quote reads it, checks it for changes every time it opens and every 5 minutes, and keeps the last good copy if the host is down. Nothing passes through Carino.'))}</p>
-          <div class="ced-row"><input class="input" id="ced-url" placeholder="https://example.com/catalog.json"><button type="button" class="btn btn-primary" data-ced="connect">${esc(T('Connect'))}</button></div>
+          <p class="q-hint">${esc(T('Connecting means this browser fetches that address; your catalog edits and quotes stay in this browser and are never uploaded.'))}</p>
+          <div class="ced-row"><input class="input" id="ced-url" placeholder="https://example.com/catalog.json" aria-label="${esc(T('Catalog address'))}"><button type="button" class="btn btn-primary" data-ced="connect">${esc(T('Connect'))}</button></div>
           <div id="ced-source"></div></section>
+        </div>
+      </section>
+      <div class="cw-foot">
+        <span class="cw-state" id="ced-state" role="status" aria-live="polite"></span>
+        <span class="ced-note" id="ced-note"></span><span class="sp"></span>
+        <button type="button" class="btn btn-ghost" data-ced="close">${esc(T('Close'))}</button>
+        <button type="button" class="btn btn-primary" data-ced="save" id="ced-save">${esc(T('Save as my catalog'))}</button>
       </div>
-      <div class="ced-foot"><span class="ced-note" id="ced-note"></span><span class="sp"></span>
-        <button type="button" class="btn btn-ghost" data-ced="close">${esc(T('Cancel'))}</button>
-        <button type="button" class="btn btn-primary" data-ced="save">${esc(T('Save as my catalog'))}</button></div>
-    </div>`;
+      <nav class="cw-bnav" aria-label="${esc(T('Catalog views'))}">
+        <button type="button" class="q-bnav-btn" data-ced-view="items">${svg('grid')}<span>${esc(T('Items'))}</span></button>
+        <button type="button" class="q-bnav-btn" data-ced-view="import">${svg('folder')}<span>${esc(T('Import'))}</span></button>
+        <button type="button" class="q-bnav-btn" data-ced-view="share">${svg('ext')}<span>${esc(T('Share'))}</span></button>
+      </nav>`;
     document.body.append(el);
     el.addEventListener('click', onEditorClick);
     el.addEventListener('input', onEditorInput);
     el.addEventListener('change', onEditorChange);
-    el.addEventListener('mousedown', e => { if (e.target === el) requestClose(); });
+    el.addEventListener('keydown', onEditorKey);
+    const f = $('ced-form'); if (f && f.addEventListener) f.addEventListener('submit', e => { e.preventDefault(); saveForm(); });
   }
-  // tab: 'items' (the default) or 'share' (import a file, connect a published catalog, share).
+
+  // tab: 'items' (the default), 'share' or 'import'.
+  let opener = null;
   function openEditor(tab) {
     buildEditor();
     const s = sources()[appState.activeCatalog] || sources().general;
@@ -524,55 +598,251 @@
     draft = { name: draftOrigin === 'mine' ? s.label : (s.builtin ? T('My catalog') : s.label), revision: s.revision || '',
       items: s.items.map(i => Object.assign({}, i)), hiddenCategories: hiddenList(draftOrigin).slice(), disclaimer: s.disclaimer || '',
       defaults: Object.assign({}, s.defaults) };
-    draftDirty = false; edFilter = '';
-    document.getElementById('ced-name').value = draft.name;
-    document.getElementById('ced-rev').value = draft.revision;
-    document.getElementById('ced-dcur').value = draft.defaults.currency || '';
-    document.getElementById('ced-dvat').value = draft.defaults.vatRate != null ? draft.defaults.vatRate : '';
-    document.getElementById('ced-q').value = '';
-    showTab(tab === 'share' ? 'share' : 'items'); renderRows(); renderFrom(); renderSourceBox();
-    document.getElementById('ced-note').textContent = s.builtin || s.remote
+    draftDirty = false; saveError = ''; form = null; formDirty = false;
+    // Search, filters, selection and scroll come back for the same catalog; another one starts clean.
+    if (ui.origin !== draftOrigin) Object.assign(ui, { origin: draftOrigin, cat: '__all', price: '', vat: '', q: '', sel: null, scroll: 0 });
+    if (typeof ui.sel === 'number' && !draft.items[ui.sel]) ui.sel = null;
+    edFilter = ui.q;
+    $('ced-name').value = draft.name;
+    $('ced-rev').value = draft.revision;
+    $('ced-dcur').value = draft.defaults.currency || '';
+    $('ced-dvat').value = draft.defaults.vatRate != null ? draft.defaults.vatRate : '';
+    $('ced-q').value = ui.q; $('ced-fprice').value = ui.price; $('ced-fvat').value = ui.vat;
+    renderSrc(); renderFrom(); renderSourceBox();
+    $('ced-note').textContent = s.builtin || s.remote || s.shop
       ? T('Editing a copy. Saving keeps it as "My catalog" in this browser; the original is not changed.') : '';
-    document.getElementById('ced-modal').classList.add('open');
+    const m = $('ced-modal');
+    if (!m.classList.contains('open')) opener = document.activeElement;
+    m.classList.add('open');
+    document.body.classList.add('cw-open');
+    setTab(true);
+    showTab(tab === 'share' || tab === 'import' ? tab : 'items');
+    if (ui.sel != null) openItem(ui.sel, true);
+    renderRows(); renderState();
+    const list = $('ced-rows'); if (list) list.scrollTop = ui.scroll || 0;
+    setTimeout(() => { const f = tab === 'share' ? $('ced-url') : $('ced-q'); if (f && f.focus && !ui.sel) f.focus(); }, 30);
   }
-  function closeEditor() { const m = document.getElementById('ced-modal'); if (m) m.classList.remove('open'); draft = null; }
+  // The header's Catalog tab shows where the person is.
+  function setTab(on) {
+    document.querySelectorAll('#qTabs .q-tab').forEach(a => {
+      const isCat = a.dataset && a.dataset.action === 'editCatalog', act = on ? isCat : a.getAttribute('href') === './';
+      if (a.classList) a.classList.toggle('active', act);
+      if (act) a.setAttribute('aria-current', 'page'); else if (a.removeAttribute) a.removeAttribute('aria-current');
+    });
+  }
+  function closeEditor() {
+    const m = $('ced-modal');
+    const list = $('ced-rows'); if (list && list.scrollTop != null) ui.scroll = list.scrollTop;
+    if (m) m.classList.remove('open');
+    if (document.body.classList) document.body.classList.remove('cw-open');
+    setTab(false);
+    draft = null; form = null; formDirty = false;
+    if (opener && opener.focus && opener.isConnected) opener.focus();
+  }
   async function requestClose() {
+    if (formDirty && !(await ask(T('Discard changes?'), esc(T('This item has changes that are not saved.')), T('Discard')))) return;
     if (draftDirty && !(await ask(T('Discard changes?'), esc(T('The catalog has unsaved changes.')), T('Discard')))) return;
     closeEditor();
   }
   function showTab(k) {
-    document.querySelectorAll('#ced-modal [data-ced-tab]').forEach(b => b.classList.toggle('active', b.dataset.cedTab === k));
-    document.getElementById('ced-items').hidden = k !== 'items';
-    document.getElementById('ced-share').hidden = k !== 'share';
+    ui.view = k;
+    const m = $('ced-modal');
+    if (m && m.setAttribute) m.setAttribute('data-view', k);
+    $('ced-items').hidden = k !== 'items';
+    $('ced-share').hidden = k === 'items';
+    if (k !== 'items') { const ed = $('ced-ed'); if (ed) ed.hidden = true; }
+    else { const ed = $('ced-ed'); if (ed) ed.hidden = form == null; }
+    const title = $('ced-share-title'); if (title) title.textContent = k === 'import' ? T('Import catalog') : T('Share');
+    const sh = $('ced-share');
+    if (sh && sh.querySelectorAll) sh.querySelectorAll('[data-part]').forEach(p => { p.hidden = p.dataset.part !== k; });
+    if (m && m.querySelectorAll) m.querySelectorAll('[data-ced-view]').forEach(b => {
+      if (b.dataset.cedView === k) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+    });
   }
   const curOpts = () => (appState.availableCurrencies || []).map(c => `<option value="${esc(c)}">`).join('');
-  function renderRows() {
-    const q = edFilter.toLowerCase();
-    const rows = draft.items.map((it, i) => {
-      if (q && ![it.category, it.description, it.provider, it.note].join(' ').toLowerCase().includes(q)) return '';
-      return `<tr data-i="${i}">
-        <td><input class="input" data-f="category" value="${esc(it.category)}" list="ced-cats" maxlength="80"></td>
-        <td><input class="input ced-desc" data-f="description" value="${esc(it.description)}" maxlength="200"></td>
-        <td><input class="input" data-f="provider" value="${esc(it.provider)}" maxlength="80"></td>
-        <td><input class="input ced-num" data-f="price" value="${it.price == null ? '' : esc(it.price)}" inputmode="decimal" placeholder="${esc(T('on request'))}"></td>
-        <td><input class="input ced-cur" data-f="currency" value="${esc(it.currency)}" list="ced-curs" maxlength="3"></td>
-        <td class="ced-c"><input type="checkbox" data-f="vatStripped" ${it.vatStripped ? 'checked' : ''}></td>
-        <td><input class="input" data-f="note" value="${esc(it.note)}" maxlength="400"></td>
-        <td><input class="input" data-f="link" value="${esc(it.link)}" maxlength="500" placeholder="https://"></td>
-        <td class="ced-c ced-act"><button type="button" title="${esc(T('Duplicate'))}" data-ced="dup">⧉</button><button type="button" title="${esc(T('Delete'))}" data-ced="del">✕</button></td></tr>`;
-    }).join('');
-    const cats = [...new Set(draft.items.map(i => i.category))];
-    document.getElementById('ced-rows').innerHTML = rows +
-      `<datalist id="ced-cats">${cats.map(c => `<option value="${esc(c)}">`).join('')}</datalist><datalist id="ced-curs">${curOpts()}</datalist>`;
-    document.getElementById('ced-count').textContent = `${draft.items.length} ${T('items')} · ${cats.length} ${T('categories')}`;
+  function renderSrc() {
+    const sel = $('ced-src'); if (!sel) return;
+    const all = sources();
+    sel.innerHTML = Object.entries(all).map(([k, s]) => `<option value="${esc(k)}"${k === draftOrigin ? ' selected' : ''}>${esc(s.label)}${s.builtin ? ' · ' + esc(T('Built in')) : s.remote || s.shop ? ' · ' + esc(T('Published')) : ''}</option>`).join('');
+    sel.value = draftOrigin;
   }
+  function matches(it) {
+    if (ui.cat !== '__all' && it.category !== ui.cat) return false;
+    if (ui.price === 'priced' && (it.price == null || +it.price === 0)) return false;
+    if (ui.price === 'request' && it.price != null) return false;
+    if (ui.price === 'free' && (it.price == null || +it.price !== 0)) return false;
+    if (ui.vat === 'incl' && !it.vatStripped) return false;
+    if (ui.vat === 'net' && it.vatStripped) return false;
+    const q = edFilter.trim().toLowerCase();
+    return !q || [it.description, it.provider].join(' ').toLowerCase().includes(q);
+  }
+  function renderRows() {
+    if (!draft) return;
+    const cats = [...new Set(draft.items.map(i => i.category))];
+    const counts = cats.map(c => [c, draft.items.filter(i => i.category === c).length]);
+    const hidden = draft.hiddenCategories || [];
+    if (ui.cat !== '__all' && !cats.includes(ui.cat)) ui.cat = '__all';
+    const nav = $('ced-cats-nav');
+    if (nav) nav.innerHTML = `<button type="button" class="cw-cat${ui.cat === '__all' ? ' active' : ''}" data-ced-cat="__all"${ui.cat === '__all' ? ' aria-current="true"' : ''}>${svg('grid')}<span class="cw-cat-n">${esc(T('All items'))}</span><span class="cw-cat-c num">${draft.items.length}</span></button>` +
+      counts.map(([c, n]) => {
+        const hid = hidden.includes(c);
+        return `<div class="cw-cat-row${hid ? ' is-hidden' : ''}"><button type="button" class="cw-cat${ui.cat === c ? ' active' : ''}" data-ced-cat="${esc(c)}"${ui.cat === c ? ' aria-current="true"' : ''}>${icon(c)}<span class="cw-cat-n">${esc(c)}</span><span class="cw-cat-c num">${n}</span></button>` +
+          `<button type="button" class="q-icon-btn cw-eye" data-ced-hide="${esc(c)}" aria-pressed="${hid ? 'false' : 'true'}" aria-label="${esc((hid ? T('Show this category') : T('Hide this category')) + ': ' + c)}" title="${esc(hid ? T('Hidden: show this category') : T('Shown: hide this category'))}">${svg(hid ? 'eye-off' : 'eye')}</button></div>`;
+      }).join('');
+    const fc = $('ced-fcat');
+    if (fc) { fc.innerHTML = `<option value="__all">${esc(T('All categories'))}</option>` + cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join(''); fc.value = ui.cat; }
+    const vis = draft.items.map((it, i) => ({ it, i })).filter(({ it }) => matches(it));
+    const list = $('ced-rows');
+    if (list) {
+      list.innerHTML = !draft.items.length
+        ? `<li class="cw-empty"><b>${esc(T('This catalog has no items yet.'))}</b> ${esc(T('Add one, or import a file.'))}</li>`
+        : !vis.length ? `<li class="cw-empty"><b>${esc(T('No items match.'))}</b> <button type="button" class="q-link" data-ced="clearf">${esc(T('Clear filters'))}</button></li>`
+        : vis.map(({ it, i }) => {
+          const on = ui.sel === i;
+          return `<li class="cw-row${on ? ' sel' : ''}" data-i="${i}" role="option" aria-selected="${on}" tabindex="${on || (ui.sel == null && i === vis[0].i) ? 0 : -1}">
+            ${icon(it.category)}
+            <span class="cw-row-t">${esc(it.description || T('(no description)'))}</span>
+            <span class="cw-row-s">${esc([it.provider, it.category].filter(Boolean).join(' · '))}</span>
+            <span class="cw-row-p num${it.price == null ? ' req' : ''}">${esc(it.price == null ? T('On request') : +it.price === 0 ? T('No charge') : money2(it.price) + ' ' + it.currency)}<small>${esc(it.price == null ? '' : it.vatStripped ? T('incl. VAT') : T('before VAT'))}</small></span>
+            <button type="button" class="q-icon-btn cw-row-m" data-ced="rowmenu" aria-haspopup="true" aria-label="${esc(T('Actions for') + ' ' + it.description)}">${svg('dots-v')}</button>
+          </li>`;
+        }).join('');
+    }
+    const any = ui.cat !== '__all' || ui.price || ui.vat || edFilter.trim();
+    const cf = $('ced-clearf'); if (cf) cf.hidden = !any;
+    const found = $('ced-found'); if (found) found.textContent = any ? `${vis.length} / ${draft.items.length} ${T('items')}` : '';
+    $('ced-cats').innerHTML = cats.map(c => `<option value="${esc(c)}">`).join('');
+    $('ced-curs').innerHTML = curOpts();
+    $('ced-count').textContent = `${draft.items.length} ${T('items')} · ${cats.length} ${T('categories')}`;
+    const lt = $('ced-list-title'); if (lt) lt.textContent = ui.cat === '__all' ? T('All items') : ui.cat;
+    const rb = $('ced-railbtn'); if (rb) rb.textContent = draft.name || T('Catalog');
+  }
+  // What the footer says: nothing when all is kept; unsaved or failed when not (never a "saved" line).
+  function renderState() {
+    const st = $('ced-state'), btn = $('ced-save');
+    if (btn) { btn.textContent = draftOrigin === 'mine' ? T('Save catalog') : T('Save as my catalog'); btn.disabled = draftOrigin === 'mine' && !draftDirty; }
+    if (!st) return;
+    st.className = 'cw-state' + (saveError ? ' err' : draftDirty ? ' warn' : '');
+    st.textContent = saveError ? '✖ ' + saveError : draftDirty ? '● ' + T('Unsaved changes') : '';
+  }
+  function markDirty() { draftDirty = true; saveError = ''; renderState(); }
+
+  /* the item editor */
+  // The currency field is cf-cur: an id ending in -currency is a currency <select> elsewhere on the page.
+  const cfId = f => 'cf-' + (f === 'currency' ? 'cur' : f);
+  const FIELDS = ['description', 'category', 'provider', 'price', 'currency', 'vatStripped', 'note', 'link'];
+  function openItem(i, quiet) {
+    const it = i === 'new' ? { category: ui.cat !== '__all' ? ui.cat : ((draft.items[draft.items.length - 1] || {}).category || 'General'), description: '', provider: '', price: null,
+      currency: (draft.defaults && draft.defaults.currency) || appState.config.targetCurrency || 'USD', note: '', vatStripped: false, link: '' } : draft.items[i];
+    if (!it) return;
+    ui.sel = i; form = Object.assign({}, it); formDirty = false;
+    FIELDS.forEach(f => {
+      const el = $(cfId(f)); if (!el) return;
+      if (f === 'vatStripped') el.checked = !!form.vatStripped;
+      else el.value = f === 'price' ? (form.price == null ? '' : form.price) : (form[f] || '');
+      if (el.removeAttribute) el.removeAttribute('aria-invalid');
+    });
+    ['description', 'price', 'currency', 'link'].forEach(f => fErr(f, ''));
+    const h = $('ced-ed-title'); if (h) h.textContent = i === 'new' ? T('New item') : T('Edit item');
+    const ed = $('ced-ed'); if (ed) ed.hidden = false;
+    const m = $('ced-modal'); if (m && m.classList) m.classList.add('cw-editing');
+    if (!quiet) { renderRows(); setTimeout(() => { const d = $('cf-description'); if (d && d.focus) d.focus(); }, 30); }
+  }
+  function closeItem() {
+    const back = ui.sel;
+    ui.sel = null; form = null; formDirty = false;
+    const ed = $('ced-ed'); if (ed) ed.hidden = true;
+    const m = $('ced-modal'); if (m && m.classList) m.classList.remove('cw-editing');
+    renderRows();
+    const row = typeof back === 'number' && document.querySelector('#ced-rows [data-i="' + back + '"]');
+    if (row && row.focus) row.focus();
+  }
+  function fErr(f, msg) {
+    const e = $('cf-' + f + '-err'), inp = $(cfId(f));
+    if (e) { e.textContent = msg; e.hidden = !msg; }
+    if (inp && inp.setAttribute) { if (msg) inp.setAttribute('aria-invalid', 'true'); else inp.removeAttribute('aria-invalid'); }
+  }
+  // Save changes: this item's edits into the working copy, after checking them. Returns false when a field is wrong.
+  function saveForm() {
+    if (!form) return false;
+    const v = f => { const el = $(cfId(f)); return el ? (f === 'vatStripped' ? !!el.checked : String(el.value == null ? '' : el.value)) : form[f]; };
+    const desc = str(v('description'), 200), priceRaw = String(v('price')).trim(), cur = String(v('currency')).trim().toUpperCase(), link = String(v('link')).trim();
+    const price = priceRaw === '' ? null : parsePrice(priceRaw);
+    let ok = true;
+    fErr('description', desc ? '' : T('Type a description.')); ok = ok && !!desc;
+    const badPrice = priceRaw !== '' && (price == null || price < 0);
+    fErr('price', badPrice ? T('Type a price of 0 or more, or leave it empty for On request.') : ''); ok = ok && !badPrice;
+    const badCur = !/^[A-Z]{3}$/.test(cur);
+    fErr('currency', badCur ? T('Type a three-letter currency code, such as USD or MXN.') : ''); ok = ok && !badCur;
+    const badLink = link !== '' && !safeLink(link);
+    fErr('link', badLink ? T('Type a web address that starts with https://') : ''); ok = ok && !badLink;
+    if (!ok) { const f = ['description', 'price', 'currency', 'link'].find(k => { const e = $('cf-' + k + '-err'); return e && !e.hidden; }); const el = f && $(cfId(f)); if (el && el.focus) el.focus(); return false; }
+    const item = { category: str(v('category'), 80) || 'General', description: desc, provider: str(v('provider'), 80), price,
+      currency: cur, note: str(v('note'), 400), vatStripped: v('vatStripped'), link: safeLink(link) };
+    if (ui.sel === 'new') { draft.items.push(item); ui.sel = draft.items.length - 1; }
+    else draft.items[ui.sel] = item;
+    form = Object.assign({}, item); formDirty = false;
+    markDirty();
+    // Saved into the copy: the editor closes on a narrow screen, stays on a wide one.
+    if (window.matchMedia && window.matchMedia('(max-width: 1199px)').matches) closeItem(); else renderRows();
+    catToast('✓ ' + T('Item updated'));
+    return true;
+  }
+  async function pickItem(i) {
+    if (ui.sel === i) return;
+    if (formDirty && !(await ask(T('Discard changes?'), esc(T('This item has changes that are not saved.')), T('Discard')))) return;
+    openItem(i);
+  }
+  let lastDel = null;
+  function removeItem(i) {
+    const [it] = draft.items.splice(i, 1);
+    lastDel = { it, i };
+    if (ui.sel === i) { ui.sel = null; form = null; formDirty = false; const ed = $('ced-ed'); if (ed) ed.hidden = true; }
+    else if (typeof ui.sel === 'number' && ui.sel > i) ui.sel--;
+    markDirty(); renderRows();
+    catToast(T('Removed') + ': ' + it.description + ' — ' + T('Undo') + ': Ctrl+Z', 'info');
+  }
+  function undoRemove() {
+    if (!lastDel || !draft) return;
+    draft.items.splice(Math.min(lastDel.i, draft.items.length), 0, lastDel.it); lastDel = null;
+    markDirty(); renderRows();
+  }
+  function dupItem(i) {
+    draft.items.splice(i + 1, 0, Object.assign({}, draft.items[i]));
+    markDirty(); openItem(i + 1);
+  }
+  // A row's ⋮: a small menu, reusing the quote's row menu look.
+  function rowMenu(btn, i) {
+    let m = $('ced-rowmenu');
+    if (!m) {
+      m = document.createElement('div'); m.id = 'ced-rowmenu'; m.className = 'cs-menu-panel q-rowmenu'; m.setAttribute('role', 'menu');
+      m.innerHTML = `<button type="button" class="cs-menu-item" role="menuitem" data-rm="edit">${svg('pencil')} <span>${esc(T('Edit'))}</span></button>
+        <button type="button" class="cs-menu-item" role="menuitem" data-rm="dup">${svg('copy')} <span>${esc(T('Duplicate'))}</span></button>
+        <div class="cs-menu-div"></div><button type="button" class="cs-menu-item danger" role="menuitem" data-rm="del">${svg('trash')} <span>${esc(T('Remove'))}</span></button>`;
+      $('ced-modal').append(m);
+      m.addEventListener('click', async e => {
+        const b = e.target.closest('[data-rm]'); if (!b) return;
+        const k = +m.dataset.i; m.hidden = true;
+        if (b.dataset.rm === 'edit') pickItem(k);
+        else if (b.dataset.rm === 'dup') dupItem(k);
+        else if (await ask(T('Remove this item?'), esc(draft.items[k].description), T('Remove'))) removeItem(k);
+      });
+      document.addEventListener('click', e => { if (!m.hidden && !m.contains(e.target) && !e.target.closest('[data-ced="rowmenu"]')) m.hidden = true; });
+    }
+    m.dataset.i = i; m.hidden = false;
+    const r = btn.getBoundingClientRect(), mh = m.offsetHeight, mw = m.offsetWidth;
+    m.style.top = (r.bottom + mh + 8 > innerHeight ? Math.max(8, r.top - mh - 4) : r.bottom + 4) + 'px';
+    m.style.left = Math.max(8, Math.min(innerWidth - mw - 8, r.right - mw)) + 'px';
+    const f = m.querySelector('.cs-menu-item'); if (f) f.focus();
+  }
+
   function renderFrom() {
     const all = sources();
-    document.getElementById('ced-from').innerHTML = Object.entries(all).map(([k, s]) =>
+    $('ced-from').innerHTML = Object.entries(all).map(([k, s]) =>
       `<button type="button" class="btn" data-ced-from="${k}">${esc(s.label)} <span class="ced-n">${s.items.length}</span></button>`).join('');
   }
   function renderSourceBox() {
-    const box = document.getElementById('ced-source'); if (!box) return;
+    const box = $('ced-source'); if (!box) return;
     const src = getSource();
     if (!src) { box.innerHTML = ''; return; }
     const when = src.lastSync ? new Date(src.lastSync).toLocaleString() : '—';
@@ -582,78 +852,126 @@
       <div>${esc(T('Last checked'))}: ${esc(when)}${src.revision ? ' · ' + esc(T('Revision')) + ' ' + esc(src.revision) : ''}${syncing ? ' · ' + esc(T('checking…')) : ''}</div>
       ${lastError ? `<div class="ced-err">${esc(T('Last check failed'))}: ${esc(lastError)}. ${esc(T('Using the last good copy.'))}</div>` : ''}
       <div class="ced-row"><button type="button" class="btn" data-ced="syncnow">↻ ${esc(T('Check now'))}</button>
-        <button type="button" class="btn" data-ced="copylink">🔗 ${esc(T('Copy link for your team'))}</button>
+        <button type="button" class="btn" data-ced="copylink">${esc(T('Copy link for your team'))}</button>
         <button type="button" class="btn btn-ghost" data-ced="disconnect">${esc(T('Disconnect'))}</button></div>
       <p class="ced-hint">${esc(T('The link opens Quote with this catalog; each person confirms it once.'))} <code>${esc(share)}</code></p></div>`;
   }
   function onEditorInput(e) {
-    if (e.target.id === 'ced-q') { edFilter = e.target.value; renderRows(); return; }
-    if (e.target.id === 'ced-name') { draft.name = e.target.value; draftDirty = true; return; }
-    if (e.target.id === 'ced-rev') { draft.revision = e.target.value; draftDirty = true; return; }
-    if (e.target.id === 'ced-dcur') { draft.defaults.currency = e.target.value.toUpperCase(); draftDirty = true; return; }
-    if (e.target.id === 'ced-dvat') { draft.defaults.vatRate = e.target.value; draftDirty = true; return; }
-    const tr = e.target.closest('tr[data-i]'), f = e.target.dataset.f;
-    if (!tr || !f || f === 'vatStripped') return;
-    const it = draft.items[+tr.dataset.i];
-    it[f] = f === 'currency' ? e.target.value.toUpperCase() : e.target.value;
-    draftDirty = true;
+    const id = e.target.id;
+    if (id === 'ced-q') { edFilter = ui.q = e.target.value; renderRows(); return; }
+    if (id === 'ced-name') { draft.name = e.target.value; markDirty(); return; }
+    if (id === 'ced-rev') { draft.revision = e.target.value; markDirty(); return; }
+    if (id === 'ced-dcur') { draft.defaults.currency = e.target.value.toUpperCase(); markDirty(); return; }
+    if (id === 'ced-dvat') { draft.defaults.vatRate = e.target.value; markDirty(); return; }
+    if (/^cf-/.test(id || '')) formDirty = true;
   }
-  function onEditorChange(e) {
-    if (e.target.id === 'ced-file') { const file = e.target.files[0]; e.target.value = ''; if (file) file.text().then(txt => importText(txt, file.name)); return; }
-    const tr = e.target.closest('tr[data-i]');
-    if (tr && e.target.dataset.f === 'vatStripped') { draft.items[+tr.dataset.i].vatStripped = e.target.checked; draftDirty = true; }
-    if (tr && e.target.dataset.f === 'price') { const p = parsePrice(e.target.value); draft.items[+tr.dataset.i].price = p; e.target.value = p == null ? '' : p; }
+  async function onEditorChange(e) {
+    const id = e.target.id;
+    if (id === 'ced-file') { const file = e.target.files[0]; e.target.value = ''; if (file) file.text().then(txt => importText(txt, file.name)); return; }
+    if (id === 'ced-fprice') { ui.price = e.target.value; renderRows(); return; }
+    if (id === 'ced-fvat') { ui.vat = e.target.value; renderRows(); return; }
+    if (id === 'ced-fcat') { ui.cat = e.target.value; renderRows(); return; }
+    if (id === 'cf-vatStripped') { formDirty = true; return; }
+    if (id === 'ced-src') {
+      const key = e.target.value;
+      if ((draftDirty || formDirty) && !(await ask(T('Discard changes?'), esc(T('The catalog has unsaved changes.')), T('Discard')))) { e.target.value = draftOrigin; return; }
+      activate(key, false, true); openEditor(ui.view);
+    }
   }
+  function onEditorKey(e) {
+    const row = e.target.closest && e.target.closest('.cw-row');
+    if (row && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+      e.preventDefault();
+      const rows = [...document.querySelectorAll('#ced-rows .cw-row')], i = rows.indexOf(row), n = rows[i + (e.key === 'ArrowDown' ? 1 : -1)];
+      if (n) { rows.forEach(r => { r.tabIndex = -1; }); n.tabIndex = 0; n.focus(); }
+      return;
+    }
+    if (row && (e.key === 'Enter' || e.key === ' ') && e.target === row) { e.preventDefault(); pickItem(+row.dataset.i); return; }
+    if ((e.ctrlKey || e.metaKey) && e.key === 'z' && lastDel && !/^(INPUT|TEXTAREA)$/.test(e.target.tagName)) { e.preventDefault(); undoRemove(); }
+    if (e.key === 'Enter' && e.target.closest && e.target.closest('#ced-form') && e.target.tagName === 'INPUT') { e.preventDefault(); saveForm(); }
+  }
+  // Import: checked first; the editor's items change only when the file is good, and it says how many.
   function importText(text, name) {
     let cat;
+    const msg = (m, bad) => { const b = $('ced-imp-msg'); if (b) { b.className = 'alert ' + (bad ? 'err' : 'ok') + ' shape'; b.textContent = m; } };
     try { cat = parseAny(text, (name || '').replace(/\.[^.]+$/, '')); }
-    catch (err) { catToast(T('Import failed') + ': ' + err.message, 'err'); return; }
-    if (!cat.items.length) { catToast(T('Import failed') + ': ' + T('The file has no items'), 'err'); return; }
-    const append = document.getElementById('ced-append').checked;
+    catch (err) { catToast(T('Import failed') + ': ' + err.message, 'err'); msg(T('Import failed') + ': ' + err.message + ' ' + T('Nothing was changed.'), true); return false; }
+    if (!cat.items.length) { catToast(T('Import failed') + ': ' + T('The file has no items'), 'err'); msg(T('Import failed') + ': ' + T('The file has no items') + ' ' + T('Nothing was changed.'), true); return false; }
+    const append = $('ced-append').checked;
     draft.items = append ? draft.items.concat(cat.items) : cat.items;
     if (!append) {
-      if (cat.name) { draft.name = cat.name; document.getElementById('ced-name').value = cat.name; }
-      draft.revision = cat.revision; document.getElementById('ced-rev').value = cat.revision;
+      if (cat.name) { draft.name = cat.name; $('ced-name').value = cat.name; }
+      draft.revision = cat.revision; $('ced-rev').value = cat.revision;
       if (cat.hiddenCategories) draft.hiddenCategories = cat.hiddenCategories;
       if (cat.disclaimer) draft.disclaimer = cat.disclaimer;
       if (cat.defaults) {
         draft.defaults = Object.assign({}, cat.defaults);
-        document.getElementById('ced-dcur').value = draft.defaults.currency || '';
-        document.getElementById('ced-dvat').value = draft.defaults.vatRate != null ? draft.defaults.vatRate : '';
+        $('ced-dcur').value = draft.defaults.currency || '';
+        $('ced-dvat').value = draft.defaults.vatRate != null ? draft.defaults.vatRate : '';
       }
     }
-    draftDirty = true; renderRows(); showTab('items');
-    catToast(`✓ ${cat.items.length} ${T('items imported')}` + (cat.dropped ? ` · ${cat.dropped} ${T('skipped (no description)')}` : ''));
+    ui.sel = null; form = null; formDirty = false;
+    markDirty(); showTab('items'); renderRows();
+    const line = `✓ ${cat.items.length} ${T('items imported')}` + (cat.dropped ? ` · ${cat.dropped} ${T('skipped (no description)')}` : '');
+    catToast(line); msg(line + '. ' + T('Review them, then save the catalog.'));
+    return true;
   }
   function cleanDraft() {
     return cleanCatalog({ name: draft.name, revision: draft.revision, items: draft.items, hiddenCategories: draft.hiddenCategories, disclaimer: draft.disclaimer, defaults: draft.defaults }, T('My catalog'));
   }
   async function onEditorClick(e) {
-    const tab = e.target.closest('[data-ced-tab]'); if (tab) { showTab(tab.dataset.cedTab); return; }
+    const v = e.target.closest('[data-ced-view]');
+    if (v) { showTab(v.dataset.cedView); document.querySelector('#ced-modal').classList.remove('cw-rail-open'); return; }
+    const c = e.target.closest('[data-ced-cat]');
+    if (c) { ui.cat = c.dataset.cedCat; renderRows(); document.querySelector('#ced-modal').classList.remove('cw-rail-open'); return; }
+    const h = e.target.closest('[data-ced-hide]');
+    if (h) {
+      const name = h.dataset.cedHide, list = draft.hiddenCategories = (draft.hiddenCategories || []).slice(), k = list.indexOf(name);
+      if (k >= 0) list.splice(k, 1); else list.push(name);
+      markDirty(); renderRows(); return;
+    }
+    const row = e.target.closest('.cw-row');
+    if (row && !e.target.closest('[data-ced]')) { pickItem(+row.dataset.i); return; }
     const from = e.target.closest('[data-ced-from]');
     if (from) {
       const s = sources()[from.dataset.cedFrom];
       if (draft.items.length && !(await ask(T('Replace the items?'), esc(T('The items in the editor are replaced with a copy of') + ' ' + s.label + '.'), T('Replace')))) return;
       draft.items = s.items.map(i => Object.assign({}, i)); draft.hiddenCategories = hiddenList(from.dataset.cedFrom).slice();
       draft.defaults = Object.assign({}, s.defaults);
-      document.getElementById('ced-dcur').value = draft.defaults.currency || '';
-      document.getElementById('ced-dvat').value = draft.defaults.vatRate != null ? draft.defaults.vatRate : '';
-      draftDirty = true; renderRows(); showTab('items'); return;
+      $('ced-dcur').value = draft.defaults.currency || '';
+      $('ced-dvat').value = draft.defaults.vatRate != null ? draft.defaults.vatRate : '';
+      ui.sel = null; form = null;
+      markDirty(); renderRows(); showTab('items'); return;
     }
     const b = e.target.closest('[data-ced]'); if (!b) return;
-    const act = b.dataset.ced, tr = b.closest('tr[data-i]');
+    const act = b.dataset.ced;
     if (act === 'close') return requestClose();
+    if (act === 'rail') { const m = $('ced-modal'); m.classList.toggle('cw-rail-open'); return; }
+    if (act === 'clearf') { ui.cat = '__all'; ui.price = ui.vat = ''; edFilter = ui.q = ''; $('ced-q').value = ''; $('ced-fprice').value = ''; $('ced-fvat').value = ''; renderRows(); return; }
     if (act === 'add') {
-      const last = draft.items[draft.items.length - 1];
-      draft.items.push({ category: last ? last.category : 'General', description: '', provider: '', price: null, currency: appState.config.targetCurrency || 'USD', note: '', vatStripped: false, link: '' });
-      draftDirty = true; edFilter = ''; document.getElementById('ced-q').value = ''; renderRows();
-      const rows = document.querySelectorAll('#ced-rows tr'); const r = rows[rows.length - 1];
-      if (r) { r.scrollIntoView({ block: 'nearest' }); r.querySelector('.ced-desc').focus(); }
+      if (formDirty && !(await ask(T('Discard changes?'), esc(T('This item has changes that are not saved.')), T('Discard')))) return;
+      showTab('items'); openItem('new'); return;
+    }
+    if (act === 'rowmenu') { const r = b.closest('.cw-row'); if (r) rowMenu(b, +r.dataset.i); return; }
+    if (act === 'edsave') return saveForm();
+    if (act === 'edcancel') {
+      // Cancel: this item's edits go; the catalog's other changes stay.
+      if (formDirty && !(await ask(T('Discard changes?'), esc(T('This item has changes that are not saved.')), T('Discard')))) return;
+      closeItem(); return;
+    }
+    if (act === 'edmenu') { const m = $('ced-edmenu'); m.hidden = !m.hidden; b.setAttribute('aria-expanded', String(!m.hidden)); return; }
+    if (act === 'eddup' || act === 'eddel') {
+      $('ced-edmenu').hidden = true;
+      if (ui.sel === 'new' || ui.sel == null) { closeItem(); return; }
+      if (act === 'eddup') return dupItem(ui.sel);
+      if (await ask(T('Remove this item?'), esc(draft.items[ui.sel].description), T('Remove'))) removeItem(ui.sel);
       return;
     }
-    if (act === 'dup' && tr) { const i = +tr.dataset.i; draft.items.splice(i + 1, 0, Object.assign({}, draft.items[i])); draftDirty = true; renderRows(); return; }
-    if (act === 'del' && tr) { draft.items.splice(+tr.dataset.i, 1); draftDirty = true; renderRows(); return; }
-    if (act === 'paste') { const v = document.getElementById('ced-paste').value; if (v.trim()) { importText(v, ''); document.getElementById('ced-paste').value = ''; } return; }
+    // The older item-table actions (dup/del on a row) still work for any caller that uses them.
+    const tr = b.closest('[data-i]');
+    if (act === 'dup' && tr) return dupItem(+tr.dataset.i);
+    if (act === 'del' && tr) return removeItem(+tr.dataset.i);
+    if (act === 'paste') { const pv = $('ced-paste').value; if (pv.trim() && importText(pv, '')) $('ced-paste').value = ''; return; }
     if (act === 'json') { const c = cleanDraft(); return download(fileName(c, 'json'), toJSON(c), 'application/json'); }
     if (act === 'csv') { const c = cleanDraft(); return download(fileName(c, 'csv'), toCSV(c.items), 'text/csv;charset=utf-8'); }
     if (act === 'tpl') return download('quote-catalog-template.csv', toCSV([{ category: 'Servicios', description: 'Ejemplo: instalación', provider: '', price: 1500, currency: 'MXN', vatStripped: false, note: '', link: '' }]), 'text/csv;charset=utf-8');
@@ -666,7 +984,7 @@
       return exportCatalogPDF({ name: pristine ? origin.label : c.name, revision: c.revision || (origin && origin.builtin ? BUILTIN_REV : ''),
         items: c.items, hidden: draft.hiddenCategories || [], disclaimer: c.disclaimer, url: !draftDirty && origin ? shareUrl() : '' });
     }
-    if (act === 'connect') { const u = document.getElementById('ced-url').value; if (await connect(u)) { catToast('✓ ' + T('Connected')); closeEditor(); openCatalog(); } return; }
+    if (act === 'connect') { const u = $('ced-url').value; if (await connect(u)) { catToast('✓ ' + T('Connected')); closeEditor(); openCatalog(); } return; }
     if (act === 'syncnow') return sync(true);
     if (act === 'disconnect') { if (await ask(T('Disconnect the published catalog?'), esc(T('Quote stops checking it. Items already on your quote stay.')), T('Disconnect'))) disconnect(); return; }
     if (act === 'copylink') {
@@ -676,20 +994,42 @@
       return;
     }
     if (act === 'save') {
+      if (formDirty && !(await ask(T('Discard changes?'), esc(T('This item has changes that are not saved.')), T('Discard')))) return;
       const c = cleanDraft();
       if (!c.items.length) { catToast(T('Add at least one item with a description'), 'err'); return; }
       if (getMine() && draftOrigin !== 'mine' && !(await askReplaceMine())) return;
-      if (!lsSet(LS_MINE, { name: c.name, revision: c.revision, items: c.items, hiddenCategories: c.hiddenCategories || [], disclaimer: c.disclaimer, defaults: c.defaults, saved: new Date().toISOString() })) return;
+      if (!lsSet(LS_MINE, { name: c.name, revision: c.revision, items: c.items, hiddenCategories: c.hiddenCategories || [], disclaimer: c.disclaimer, defaults: c.defaults, saved: new Date().toISOString() })) {
+        saveError = T('Not saved: this browser refused to store the catalog. Export it as JSON so nothing is lost.'); renderState(); return;
+      }
       appState.hiddenCats = Object.assign({}, appState.hiddenCats, { mine: c.hiddenCategories || [] });
-      activate('mine', false, true); draftDirty = false; closeEditor();
+      const keepSel = ui.sel, keepUi = Object.assign({}, ui);
+      activate('mine', false, true); draftDirty = false; formDirty = false;
       catToast(`✓ ${T('Saved')}: ${c.name} · ${c.items.length} ${T('items')}` + (c.dropped ? ` · ${c.dropped} ${T('skipped (no description)')}` : ''));
-      if (document.getElementById('cat-modal').classList.contains('open')) renderCatalog();
+      // Stay in the workspace, now on My catalog, where the person was.
+      Object.assign(ui, keepUi, { origin: 'mine', sel: typeof keepSel === 'number' ? keepSel : null });
+      openEditor(ui.view);
+      if ($('cat-modal').classList.contains('open')) renderCatalog();
     }
   }
+  // The header's Quote tab (and the phone's More › Quote) goes back to the quote, asking first about unsaved edits.
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[href="./"]'), m = $('ced-modal');
+    if (!a || !m || !m.classList.contains('open') || m.contains(a)) return;
+    e.preventDefault(); requestClose();
+  });
+  // Leaving the page with unsaved catalog edits asks the browser's own question.
+  window.addEventListener('beforeunload', e => { if (draft && (draftDirty || formDirty)) { e.preventDefault(); e.returnValue = ''; } });
   document.addEventListener('keydown', e => {
-    const m = document.getElementById('ced-modal');
+    const m = $('ced-modal');
     // An open ask() takes the Escape itself (its Cancel), instead of stacking a second one.
-    if (e.key === 'Escape' && m && m.classList.contains('open') && !document.querySelector('.modal-scrim[data-ask]')) { e.stopImmediatePropagation(); requestClose(); }
+    if (e.key !== 'Escape' || !m || !m.classList.contains('open') || document.querySelector('.modal-scrim[data-ask]')) return;
+    e.stopImmediatePropagation();
+    const rm = $('ced-rowmenu'), em = $('ced-edmenu');
+    if (rm && !rm.hidden) { rm.hidden = true; return; }
+    if (em && !em.hidden) { em.hidden = true; return; }
+    if (m.classList.contains('cw-rail-open')) { m.classList.remove('cw-rail-open'); return; }
+    if (form) { onEditorClick({ target: { closest: s => (s === '[data-ced]' ? { dataset: { ced: 'edcancel' }, closest: () => null } : null) } }); return; }
+    requestClose();
   }, true);
 
   const askReplaceMine = () => ask(T('Replace My catalog?'), esc(T('You already have a catalog saved in this browser. Saving replaces it. Export it first if you want to keep it.')), T('Replace'));
@@ -758,7 +1098,7 @@
     if (browse !== false) openCatalog();
   }
   // A dropped .csv: open the editor on the current catalog and import into it, for review before saving.
-  function importInEditor(text, name) { openEditor(); importText(text, name); }
+  function importInEditor(text, name) { openEditor('import'); importText(text, name); }
 
   window.QuoteCatalog = { printActive, stamp, revisionLine, shareUrl, shopCartUrl, shopCartLeftOut, boot, adopt, importInEditor, afterBoot, renderSwitch, isHidden, hiddenList, activeLabel, openEditor, useShop, safeLink, parseAny, toCSV, toJSON };
 })();
