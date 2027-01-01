@@ -78,6 +78,7 @@ function loadPage(opts = {}) {
   vm.createContext(g);
   const inline = [...read('index.html').matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]).find((s) => s.includes('const GENERAL_CATALOG'));
   vm.runInContext(read('i18n.js'), g, { filename: 'i18n.js' });
+  vm.runInContext(read('quote-calc.js'), g, { filename: 'quote-calc.js' });
   if (opts.lang) vm.runInContext(`LOCALE = ${JSON.stringify(opts.lang)}`, g);
   vm.runInContext(inline, g, { filename: 'index.html' });
   vm.runInContext(read('catalog.js'), g, { filename: 'catalog.js' });

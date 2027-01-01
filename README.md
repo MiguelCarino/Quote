@@ -5,14 +5,41 @@ https://quote.carino.systems
 
 ![Quote](screenshot.webp)
 
+## The workspace
+
+On a wide screen the editor sits on the left and the live quotation on the right. The editor starts with
+**Quote details** (client, quote number, valid until), then the **Items** (each with its category's icon,
+quantity × unit price and amount; a row opens it for editing, its ⋮ menu edits, duplicates or removes it, with
+Undo), **Add item** and **Browse catalog**, and three sections that open on demand: **Currency and tax** (quote
+currency, VAT, the exchange rates, lock and manual rates), **Branding and layout** (issuer name, website and
+logo, kept in this browser) and **Terms and extras** (payment terms, disclaimer and QR code). The total with VAT
+stays in view at the foot of the editor.
+
+The preview draws the quotation as the files are drawn: a white A4 sheet with the issuer and *Quotation* at the
+top, bill-to and dates, the items, the totals in a dark block, and the payment terms. Zoom it, fit it to the
+width or expand it to the whole window; dashed lines mark roughly where A4 pages fall (the PDF lays out its own
+pages, with the table head repeated and `n / N` at the foot).
+
+At 900px and narrower the editor and the preview are one view at a time, switched by **Edit · Preview · Export**
+along the bottom; Export opens as a sheet and closing it returns to the view it came from. The header's ⋯ menu
+holds the Catalog and Brochure, the price list, Load config, Start, the theme, the language and About.
+
+**Settings** (the gear) holds the theme, the language, Load config, *Download a copy* (the draft as a `.json` file
+that Load config opens again) and, set apart, **Reset All**. A draft is saved in this browser on every change, and
+nothing is shown when that works; if the browser refuses (storage full or blocked), a *Not saved* button and a
+notice in the editor say so and offer *Download a copy*.
+
+**Try example** (on an empty quote) shows a filled-in example, labelled as one. It is never saved: *Exit example*
+puts the draft from before it back exactly as it was.
+
 ## Start screen
 
 A visitor's very first visit opens with three choices: **Make a quote** (the Carino shop's catalog, with its
 current prices, in the catalog browser), **Edit or import the catalog** (the catalog editor on a copy of the shop's
 items, or its *Import & share* tab to import a file or connect a published catalog by URL) and **Prepare a
 brochure** (the [brochure editor](#brochure-editor)). It is shown once: not when something is already saved in this
-browser, and not when a link already says what to open (`?catalog=…`, a brochure's prices). Export › *Start* brings
-it back.
+browser, and not when a link already says what to open (`?catalog=…`, a brochure's prices). Settings (the gear) › *Start*, or
+⋯ › *Start* on a phone, brings it back.
 
 ## Catalogs
 
@@ -30,7 +57,7 @@ quote's shop items and quantities (`/cart?add=…`): the customer pays there, at
 as one month, like the catalog's monthly prices, and can be made a year in the cart. For work priced after a visit,
 Carino makes an order in its console and the order's payment link goes in *Another link*.
 
-**Edit your own:** Export › *Edit catalog* (or ✎ in the catalog browser). Edit the rows in place, or
+**Edit your own:** the *Catalog* tab, Settings › *Edit catalog* (or ✎ in the catalog browser). Edit the rows in place, or
 import a `.json` or a spreadsheet saved as `.csv`, and *Save as my catalog*. It stays in this browser.
 Export it as JSON or CSV at any time; the CSV round-trips through Excel or Google Sheets.
 

@@ -67,7 +67,7 @@ test('the quote HTML carries every string of the model, escaped, and stands alon
   standsAlone(html);
   assert.ok(html.includes('<html lang="es">'));
   assert.ok(html.includes('<title>Acme - Cotización</title>'));
-  for (const s of [m.org, ...m.lines, m.fiscal, ...m.head, ...m.notes, m.qr.caption]) assert.ok(body.includes(s), s);
+  for (const s of [m.org, ...m.lines, m.fiscal, m.head[1], m.head[0], m.head[4], m.head[5], ...m.notes, m.qr.caption]) assert.ok(body.includes(s), s);
   m.rows.forEach(r => [r[0], r[2], r[4], r[5]].forEach(v => assert.ok(body.includes(String(v)), v)));
   assert.ok(body.includes('Switch 24 ports\nrack mount'), 'line breaks kept (pre-line)');
   m.foot.forEach(f => { assert.ok(body.includes(f.label)); assert.ok(body.includes(f.value)); });
@@ -77,12 +77,25 @@ test('the quote HTML carries every string of the model, escaped, and stands alon
   assert.ok(!html.includes('javascript:'), 'non-http link dropped');
   assert.ok(html.includes('<a href="https://carino.systems/"><img src="data:image/png'), 'QR links like the PDF');
   assert.ok(html.includes('class="q-logo" src="data:image/png'), 'logo written in');
-  // AutoTable striped theme: the first body row and every other one are grey.
-  const rows = html.match(/<tbody>[\s\S]*<\/tbody>/)[0].match(/<tr[^>]*>/g);
-  assert.deepStrictEqual(rows, ['<tr class="odd">', '<tr>', '<tr class="odd">']);
-  assert.ok(/<td class="r" colspan="5">TOTAL \(IVA incl\.\)<\/td>/.test(html), 'totals span the first five columns');
-  assert.ok(/<tr class="total">/.test(html), 'the total is bold');
-  assert.ok(/thead th \{ background: #eab308; color: #050505/.test(html), 'gold head as the PDF');
+  // The quotation sheet: four columns, the totals after the table with the total as its own block.
+  assert.strictEqual((html.match(/<tbody>[\s\S]*<\/tbody>/)[0].match(/<tr>/g) || []).length, 3, 'one row per item');
+  assert.ok(/<div class="qd-total"><span>TOTAL \(IVA incl\.\)<\/span><strong>4524\.00 MXN<\/strong><\/div>/.test(html), 'the total block');
+  assert.ok(/\.qd \{ border-top: 2\.2mm solid #eab308/.test(html), 'thin gold rule at the top');
+  assert.ok(/counter\(page\) " \/ " counter\(pages\)/.test(html), 'page numbers');
+});
+
+test('the quote HTML carries the sheet\'s own parts: title, number, bill-to, dates, details and terms', () => {
+  const m = Object.assign(quote(), {
+    docTitle: 'Cotización', number: 'Q-7', billTo: { label: 'Facturar a', name: '"Clínica" Norte' }, dates: [['Emitida', '31 dic 2026'], ['Válida hasta', '14 ene 2027']],
+    cols: ['Descripción', 'Cant.', 'Unitario (neto)', 'Importe (neto)'], details: [{ note: 'PoE', orig: '80.00 USD' }, {}, {}], linkLabel: 'Enlace',
+    terms: { label: 'Condiciones de pago', text: 'A 15 días <b>' }, site: 'carino.systems',
+  });
+  const html = R.quoteHtml(m), body = text(html);
+  for (const s of ['Cotización', 'Q-7', 'Facturar a', '"Clínica" Norte', 'Emitida', '14 ene 2027', ...m.cols, 'PoE', '80.00 USD', 'Condiciones de pago', 'A 15 días <b>', 'carino.systems'])
+    assert.ok(body.includes(s), s);
+  assert.ok(!html.includes('<ul class="q-lines">'), 'dates replace the plain lines');
+  assert.ok(html.includes('A 15 días &lt;b&gt;'), 'terms escaped');
+  assert.ok(html.includes('>Enlace ↗</a>'), 'link labelled');
 });
 
 test('pictures that are not data: images never reach the file', () => {
