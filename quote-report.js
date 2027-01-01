@@ -4,8 +4,8 @@
 // PDF and the HTML are made from the same plain model (quoteData(), catalogData(cat) in
 // index.html: every string already formatted and translated), so the two files say the same
 // thing: header, issuer's tax block, table, totals, rates line, catalog revision, disclaimer, QR.
-// The HTML copies the PDF's look: A4 with the same margins, the gold table head, the striped rows,
-// the grey foot, the same type sizes in pt; on paper it prints as the PDF does.
+// The HTML copies the PDF's look: A4 with the same margins, the same layout and type sizes in pt
+// (the quote: quotation sheet; the price list: gold head, striped rows); on paper it prints as the PDF does.
 //
 // The file stands alone: one <style>, no script, no linked file, the logo and the QR written in
 // as data: URLs, so it opens offline and CarinoPdf.htmlFile() hands it back byte for byte.
@@ -104,30 +104,85 @@ thead { display: table-header-group; }
     return h + '</div>\n';
   }
 
-  // model: { lang, title, org, logo: { src } | null, logoAlt, lines: [string], fiscal: string,
-  //          head: [6 labels], rows: [[qty, description, provider, link, unit, amount]],
-  //          foot: [{ label, value, bold }], notes: [string], qr: { src, url, caption } | null }
+  // The quotation sheet, as the PDF draws it (buildPDF in index.html): a thin gold rule at the top,
+  // the issuer on the left and "Quotation" with its number on the right, bill-to and dates, a grey
+  // column head repeated on every printed page, a hairline under each row, the totals kept together
+  // with a dark total block (its border keeps it when a browser prints without backgrounds), payment
+  // terms, then the notes and QR. Scoped under .qd so the price list keeps its own look.
+  const QUOTE_CSS = `
+.qd { border-top: 2.2mm solid #eab308; margin: -12mm -14mm 0; padding: 8mm 14mm 0; color: #111113; }
+@media print { .qd { margin-top: -12mm; } }
+.qd-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8mm; padding-bottom: 6mm; border-bottom: 0.3mm solid #e4e4e7; }
+.qd-issuer { display: flex; align-items: center; gap: 4mm; min-width: 0; }
+.qd .q-logo { position: static; width: auto; max-width: 30mm; height: 14mm; object-fit: contain; }
+.qd .q-org { padding: 0; font-size: 17pt; font-weight: bold; }
+.qd-doc { text-align: right; flex: none; }
+.qd-title { font-size: 20pt; font-weight: bold; line-height: 1.1; }
+.qd-no { margin-top: 2mm; font-size: 10pt; color: #5f6368; }
+.qd .q-fiscal { color: #5f6368; }
+.qd-parties { display: flex; justify-content: space-between; gap: 10mm; margin: 7mm 0 6mm; }
+.qd-bill span { display: block; font-size: 7.5pt; letter-spacing: 0.12em; text-transform: uppercase; color: #5f6368; }
+.qd-bill strong { display: block; margin-top: 1.5mm; font-size: 13pt; overflow-wrap: anywhere; }
+.qd-dates { display: grid; grid-template-columns: auto auto; gap: 1.5mm 10mm; margin: 0; font-size: 9.5pt; }
+.qd-dates dt { color: #5f6368; }
+.qd-dates dd { margin: 0; text-align: right; white-space: nowrap; }
+.qd-t { margin-top: 0; color: #111113; font-size: 9.5pt; }
+.qd-t thead th { background: #f3f4f6; color: #111113; font-weight: bold; padding: 2.6mm 3.5mm; }
+.qd-t td { padding: 3.5mm; border-bottom: 0.3mm solid #e4e4e7; }
+.qd-t .c { text-align: center; width: 16mm; }
+.qd-t .r { text-align: right; width: 32mm; white-space: nowrap; }
+.qd-t .sub { display: block; margin-top: 1mm; font-size: 8.3pt; color: #5f6368; white-space: pre-line; }
+.qd-t .sub a { color: #a16207; text-decoration: none; }
+.qd-t .amt { font-weight: bold; }
+.qd-totals { margin: 4mm 0 0 auto; width: 76mm; break-inside: avoid; page-break-inside: avoid; font-size: 9.5pt; }
+.qd-totals .row { display: flex; justify-content: space-between; padding: 1.5mm 3.5mm; }
+.qd-totals .row span:first-child { color: #5f6368; }
+.qd-total { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; margin-top: 2mm; padding: 3.5mm; border: 0.4mm solid #111113; border-radius: 1mm; background: #111113; color: #fff; }
+.qd-total strong { color: #eab308; font-size: 13pt; white-space: nowrap; }
+.qd-terms { margin-top: 8mm; break-inside: avoid; page-break-inside: avoid; }
+.qd-terms h2 { margin: 0 0 1.5mm; font-size: 10pt; }
+.qd-terms p { margin: 0; color: #5f6368; white-space: pre-line; overflow-wrap: anywhere; }
+.qd-foot { margin-top: 10mm; padding-top: 3mm; border-top: 0.3mm solid #e4e4e7; font-size: 8.5pt; font-weight: bold; }
+`;
+
+  // model: see quoteData() in index.html: { lang, title, org, logo: { src } | null, logoAlt, docTitle, number,
+  //          billTo: { label, name } | null, dates: [[label, value]], lines: [string] (older models), fiscal,
+  //          cols: [4 labels], rows: [[qty, description, provider, link, unit, amount]], details: [{ note, orig }],
+  //          linkLabel, foot: [{ label, value, bold }], terms: { label, text } | null, site, notes: [string],
+  //          qr: { src, url, caption } | null }
   function quoteHtml(o) {
     o = o || {};
     const head = o.head || [];
-    let h = '<header class="q-head">' + logo(o) + '<h1 class="q-org">' + esc(o.org) + '</h1>';
-    h += '<ul class="q-lines">' + (o.lines || []).map(l => '<li>' + esc(l) + '</li>').join('') + '</ul>';
-    if (o.fiscal) h += '<p class="q-fiscal">' + esc(o.fiscal) + '</p>';
-    h += '</header>\n<table>\n<thead><tr>' + head.map((x, i) => '<th' + (i === 0 ? ' class="qty"' : '') + '>' + esc(x) + '</th>').join('') + '</tr></thead>\n<tbody>\n';
+    const cols = o.cols || [head[1], head[0], head[4], head[5]];
+    let h = '<div class="qd">\n<header class="qd-head"><div class="qd-issuer">' + logo(o) + '<h1 class="q-org">' + esc(o.org) + '</h1></div>' +
+      '<div class="qd-doc"><div class="qd-title">' + esc(o.docTitle || 'Quotation') + '</div>' + (o.number ? '<div class="qd-no">' + esc(o.number) + '</div>' : '') + '</div></header>\n';
+    if (o.fiscal) h += '<p class="q-fiscal">' + esc(o.fiscal) + '</p>\n';
+    if (o.billTo || o.dates) {
+      h += '<section class="qd-parties"><div class="qd-bill">' + (o.billTo ? '<span>' + esc(o.billTo.label) + '</span><strong>' + esc(o.billTo.name) + '</strong>' : '') + '</div>' +
+        '<dl class="qd-dates">' + (o.dates || []).map(d => '<dt>' + esc(d[0]) + '</dt><dd>' + esc(d[1]) + '</dd>').join('') + '</dl></section>\n';
+    } else {
+      h += '<ul class="q-lines">' + (o.lines || []).map(l => '<li>' + esc(l) + '</li>').join('') + '</ul>\n';
+    }
+    h += '<table class="qd-t">\n<thead><tr><th>' + esc(cols[0]) + '</th><th class="c">' + esc(cols[1]) + '</th><th class="r">' + esc(cols[2]) + '</th><th class="r">' + esc(cols[3]) + '</th></tr></thead>\n<tbody>\n';
     (o.rows || []).forEach((r, i) => {
-      const link = httpLink(r[3]);
-      h += '<tr' + (i % 2 === 0 ? ' class="odd"' : '') + '>' +
-        '<td class="qty">' + esc(r[0]) + '</td><td class="desc">' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td>' +
-        '<td class="link">' + (link ? '<a href="' + esc(link) + '">' + esc(link) + '</a>' : '') + '</td>' +
-        '<td class="money">' + esc(r[4]) + '</td><td class="money">' + esc(r[5]) + '</td></tr>\n';
+      const d = (o.details || [])[i] || {}, link = httpLink(r[3]);
+      const by = [r[2] ? esc(r[2]) : '', link ? '<a href="' + esc(link) + '">' + esc(o.linkLabel ? o.linkLabel + ' ↗' : link) + '</a>' : ''].filter(Boolean).join(' · ');
+      h += '<tr><td class="desc">' + esc(r[1]) + (d.note ? '<span class="sub">' + esc(d.note) + '</span>' : '') + (by ? '<span class="sub">' + by + '</span>' : '') + '</td>' +
+        '<td class="c">' + esc(r[0]) + '</td><td class="r">' + esc(r[4]) + (d.orig ? '<span class="sub">' + esc(d.orig) + '</span>' : '') + '</td>' +
+        '<td class="r amt">' + esc(r[5]) + '</td></tr>\n';
     });
-    h += '</tbody>\n<tfoot>\n';
+    h += '</tbody>\n</table>\n<div class="qd-totals">';
     (o.foot || []).forEach(f => {
-      h += '<tr' + (f.bold ? ' class="total"' : '') + '><td class="r" colspan="' + Math.max(1, head.length - 1) + '">' + esc(f.label) +
-        '</td><td class="money">' + esc(f.value) + '</td></tr>\n';
+      h += f.bold ? '<div class="qd-total"><span>' + esc(f.label) + '</span><strong>' + esc(f.value) + '</strong></div>'
+        : '<div class="row"><span>' + esc(f.label) + '</span><span>' + esc(f.value) + '</span></div>';
     });
-    h += '</tfoot>\n</table>\n' + after(o);
-    return page(o, h);
+    h += '</div>\n';
+    if (o.terms && o.terms.text) h += '<section class="qd-terms"><h2>' + esc(o.terms.label) + '</h2><p>' + esc(o.terms.text) + '</p></section>\n';
+    h += after(o);
+    if (o.site) h += '<footer class="qd-foot">' + esc(o.site) + '</footer>\n';
+    h += '</div>\n';
+    // Page numbers, n / N, at the bottom right of every printed page, as in the PDF.
+    return page(o, h, QUOTE_CSS + '@page { @bottom-right { content: counter(page) " / " counter(pages); font-size: 8pt; color: #5f6368; } }\n');
   }
 
   // model: { lang, title, org, logo, logoAlt, heading, meta, fiscal, head: [3 labels],

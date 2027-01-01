@@ -28,7 +28,7 @@ test('a config\'s dictionary is text, never markup', async () => {
   const p = loadPage({ lang: 'es', rates: { EUR: 0.9 } });
   add(p, { currency: 'EUR', stripVat: true, link: 'https://a.example/' });
   p.state.meta.client = 'C'; p.state.meta.validUntil = '2027-01-01'; p.state.config.fiscal = p.run('({ label: "x", lines: ["y"] })');
-  const keys = ['Subtotal', 'VAT', 'TOTAL (Inc. VAT)', 'Link', 'incl. VAT', 'Bill To', 'Quote #', 'Valid Until', 'Add Item', 'Remove tax details', 'No matching items'];
+  const keys = ['Subtotal', 'VAT', 'TOTAL (Inc. VAT)', 'Link', 'incl. VAT', 'Bill To', 'Quote #', 'Valid Until', 'Add Item', 'Remove tax details', 'No matching items', 'Issued', 'Valid until', 'Total (incl. VAT)'];
   await p.load({ dictionary: { es: Object.fromEntries(keys.map((k) => [k, '"' + XSS + k])) } });
   p.run('renderCatalog()');
   const row = p.el('#quoteTable tbody').children[0].innerHTML;
@@ -92,9 +92,15 @@ test('an item at no charge can be filled from the catalog and edited; a missing 
   p.el('quantity').value = 3;
   p.run('handleUpsert()');
   assert.strictEqual(p.state.items[0].qty, 3);
-  for (const price of ['', '-1']) { p.el('description').value = 'X'; p.el('price').value = price; p.run('handleUpsert()'); }
+  for (const price of ['', '-1']) {
+    p.el('description').value = 'X'; p.el('price').value = price;
+    assert.strictEqual(p.run('handleUpsert()'), false);
+    // Said under the field (✖ comes from the CSS), with the field marked, never as a blocking alert.
+    assert.strictEqual(p.el('price-err').hidden, false);
+    assert.strictEqual(p.el('price').attrs['aria-invalid'], 'true');
+  }
   assert.strictEqual(p.state.items.length, 1);
-  assert.strictEqual(p.alerts.length, 2);
+  assert.strictEqual(p.alerts.length, 0);
 });
 
 test('adding an item in a currency with no rate yet asks for it', () => {
@@ -127,4 +133,131 @@ test('days are this browser\'s, not UTC\'s', () => {
   }
   assert.strictEqual(p.run('localDay(0) + localDay(null) + localDay("x")'), '');
   assert.strictEqual(p.state.meta.quoteNo, 'Q-' + p.run('localDay(Date.now())').replace(/-/g, ''));
+});
+
+// ---- The redesign's flows ----
+const fixture = (p) => {
+  add(p, { id: 11, desc: 'Network assessment', price: 180, qty: 1 });
+  add(p, { id: 12, desc: 'Wi-Fi 6 access point', price: 125, qty: 3 });
+  add(p, { id: 13, desc: 'Installation and setup', price: 65, qty: 4 });
+};
+
+test('the fixture totals 815.00 + 130.40 = 945.40 USD on the sheet, in the PDF/HTML model and in the editor', () => {
+  const p = loadPage();
+  p.state.config.vatRate = 16;
+  fixture(p);
+  assert.match(foot(p), />815\.00 USD</);
+  assert.match(foot(p), />130\.40 USD</);
+  assert.match(foot(p), />945\.40 USD</);
+  const q = p.json('quoteData()');
+  assert.deepStrictEqual(q.foot.map((f) => f.value), ['815.00 USD', '130.40 USD', '945.40 USD']);
+  assert.deepStrictEqual(q.rows.map((r) => r[5]), ['180.00 USD', '375.00 USD', '260.00 USD']);
+  assert.ok(p.el('itemList').innerHTML.includes('Wi-Fi 6 access point'));
+  assert.strictEqual(p.el('itemCount').textContent, 3);
+});
+
+test('payment terms are the issuer\'s own words, saved with the draft and printed only when written', () => {
+  const p = loadPage();
+  add(p);
+  assert.strictEqual(p.json('quoteData()').terms, null, 'none invented');
+  assert.strictEqual(p.el('print-terms').innerHTML, '');
+  p.state.config.terms = 'Payment is due within 15 days of invoice.';
+  p.run('saveState(); renderTable()');
+  assert.ok(p.el('print-terms').innerHTML.includes('15 days'));
+  assert.strictEqual(p.json('quoteData()').terms.text, 'Payment is due within 15 days of invoice.');
+  assert.strictEqual(JSON.parse(p.store.quoteConfig).config.terms, 'Payment is due within 15 days of invoice.');
+});
+
+test('a refused write is shown with a way out, and the next good one clears it; success shows nothing', () => {
+  const p = loadPage();
+  add(p);
+  p.run('localStorage.setItem = () => { throw new Error("QuotaExceededError") }');
+  assert.strictEqual(p.run('saveState()'), false);
+  assert.strictEqual(p.el('storeFail').hidden, false);
+  assert.strictEqual(p.el('saveFail').hidden, false);
+  p.run('localStorage.setItem = (k, v) => {}');
+  assert.strictEqual(p.run('saveState()'), true);
+  assert.strictEqual(p.el('storeFail').hidden, true);
+  assert.strictEqual(p.el('saveFail').hidden, true);
+});
+
+test('the example quote is never saved, and Exit example puts the draft back exactly', () => {
+  const p = loadPage();
+  add(p, { desc: 'My own item', price: 42 });
+  p.state.meta.client = 'Real client';
+  p.run('saveState()');
+  const before = p.store.quoteConfig;
+  p.run('QuoteUI = { demo() {}, afterRender() {} }; tryExample()');
+  assert.strictEqual(p.state.items.length, 3);
+  assert.strictEqual(p.state.meta.client, 'Northstar Studio');
+  p.run('appState.items[0].qty = 9; saveState()');
+  assert.strictEqual(p.store.quoteConfig, before, 'storage untouched while the example shows');
+  p.run('exitExample()');
+  assert.strictEqual(p.run('appState.demo'), false);
+  assert.deepStrictEqual(p.json('appState.items.map(i => i.desc)'), ['My own item']);
+  assert.strictEqual(p.state.meta.client, 'Real client');
+  assert.strictEqual(p.store.quoteConfig, before);
+});
+
+test('duplicate copies under the original; remove takes it out and Undo puts it back in its place', () => {
+  const p = loadPage();
+  fixture(p);
+  p.run('duplicateItem(12)');
+  assert.deepStrictEqual(p.json('appState.items.map(i => i.desc)'), ['Network assessment', 'Wi-Fi 6 access point', 'Wi-Fi 6 access point', 'Installation and setup']);
+  assert.notStrictEqual(p.state.items[2].id, 12);
+  p.run('deleteItem(11)');
+  assert.strictEqual(p.state.items.length, 3);
+  assert.strictEqual(JSON.parse(p.store.quoteConfig).items.length, 3, 'saved without it');
+  p.run('undoRemove()');
+  assert.strictEqual(p.state.items[0].desc, 'Network assessment');
+  assert.strictEqual(JSON.parse(p.store.quoteConfig).items.length, 4);
+});
+
+test('a copy of the draft (Download a copy) loads back as the quote', async () => {
+  const p = loadPage();
+  fixture(p);
+  p.state.meta.client = 'Northstar Studio';
+  const draft = p.json('draftPayload()');
+  const q = loadPage();
+  await q.load({ appType: 'carino_quote_draft', version: 1, draft });
+  assert.deepStrictEqual(q.json('appState.items.map(i => i.desc)'), ['Network assessment', 'Wi-Fi 6 access point', 'Installation and setup']);
+  assert.strictEqual(q.state.meta.client, 'Northstar Studio');
+  assert.strictEqual(JSON.parse(q.store.quoteConfig).items.length, 3);
+});
+
+test('a catalog item keeps its category (the editor\'s icon), and a VAT-inclusive price is shown net', () => {
+  const p = loadPage();
+  p.state.config.vatRate = 16;
+  p.state.catalog = p.run('[{ category: "Networking", description: "Switch", price: 116, currency: "USD", vatStripped: true }]');
+  p.run('quickAddCatalog(0)');
+  assert.strictEqual(p.state.items[0].category, 'Networking');
+  assert.strictEqual(p.run('catIcon("Networking")'), 'network');
+  assert.strictEqual(p.run('catIcon("Something else")'), '');
+  assert.match(foot(p), />100\.00 USD</);
+  assert.match(foot(p), />116\.00 USD</);
+});
+
+test('every string index.html shows (data-i18n, data-i18n-aria, t()) is translated in es, pt-BR, ja and ru', () => {
+  const fs = require('fs'), path = require('path');
+  global.window = global; global.document = { addEventListener() {}, documentElement: {} }; global.addEventListener = () => {};
+  const I18N = new Function(fs.readFileSync(path.join(__dirname, '..', 'i18n.js'), 'utf8') + '; return I18N;')();
+  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8'), keys = new Set();
+  for (const m of html.matchAll(/<[^>]*data-i18n(?:-aria="([^"]+)")?[^>]*>([^<]*)</g)) {
+    if (m[1]) keys.add(m[1]); else if (m[2].trim()) keys.add(m[2].trim().replace(/&amp;/g, '&'));
+  }
+  for (const m of html.matchAll(/\bt\('((?:[^'\\]|\\.)+)'\)/g)) keys.add(m[1].replace(/\\'/g, "'"));
+  const same = /^(PDF|Excel|Image|Email|Auto)$/;   // product names, or the same word in a language
+  for (const l of ['es', 'pt-BR', 'ja', 'ru']) for (const k of keys) if (!same.test(k)) assert.ok(I18N[l][k], `${l}: ${k}`);
+});
+
+test('the email body carries the same amounts and the payment terms (built, never sent)', () => {
+  const p = loadPage();
+  p.state.config.vatRate = 16;
+  fixture(p);
+  p.state.config.terms = 'Payment is due within 15 days of invoice.';
+  p.run('sendEmail()');
+  const href = String(p.window.location.href);
+  assert.ok(href.startsWith('mailto:?subject='), 'a mailto: link for the person\'s own mail app');
+  const body = decodeURIComponent(href.split('&body=')[1]);
+  for (const s of ['815.00 USD', '130.40 USD', '945.40 USD', '• 3x Wi-Fi 6 access point: 375.00 USD', 'Payment is due within 15 days of invoice.']) assert.ok(body.includes(s), s);
 });

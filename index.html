@@ -36,6 +36,7 @@
     <script src="vendor/qrcode-generator-1.4.4.min.js"></script>
     <script src="pdf-preview.js"></script>
     <script src="quote-report.js"></script>
+    <script src="quote-calc.js"></script>
     <script src="carino-pdf.js" defer></script>
     <script src="carino-fx.js"></script>
     <!-- Theme before first paint, so neither theme flashes the other:
@@ -69,24 +70,9 @@
         .ws { flex: 1; min-height: 0; }
         [hidden] { display: none !important; }
 
-        .section-title { font-family: var(--mono); font-size: var(--fs-label); text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-sec); font-weight: 700; margin-bottom: 12px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
-
-        .form-row { display: flex; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
-        .form-group { flex: 1; display: flex; flex-direction: column; min-width: 90px; }
-        .form-group label, .check-row label { font-family: var(--mono); font-size: var(--fs-micro); color: var(--text-muted); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.1em; }
-        .check-row { display: flex; align-items: center; gap: 8px; margin-bottom: 15px; }
-        .check-row label { margin: 0; }
-        .check-row input { accent-color: var(--accent); width: 15px; height: 15px; }
-        input[type=date].input { color-scheme: dark; }
-
-        .edit-indicator {
-            display: none; background: rgba(234,179,8,0.08); border: 1px solid rgba(234,179,8,0.5); color: var(--accent);
-            padding: 8px 10px; border-radius: 6px; font-family: var(--mono); font-size: var(--fs-sm); margin-bottom: 12px;
-            align-items: center; justify-content: space-between;
-        }
-        .edit-x { background: none; border: none; cursor: pointer; }
-        .btn-block { width: 100%; justify-content: center; }
-        .form-row > .btn { flex: 1; justify-content: center; }
+        .check-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+        .check-row label { margin: 0; font-size: var(--fs-sec); color: var(--text); }
+        .check-row input { accent-color: var(--accent); width: 18px; height: 18px; flex: none; }
         .btn-danger { border-color: rgba(239,68,68,0.5); color: var(--err); }
         .btn-danger:hover { border-color: var(--err); color: var(--err); background: rgba(239,68,68,0.08); }
 
@@ -96,58 +82,6 @@
 
 
         /* Export menu: every output in one navbar dropdown (Branding #workspace). */
-
-        /* The preview pane. A loaded config may set its background (theme.background). */
-        .ws-pane.preview-area { padding: 40px; display: flex; flex-direction: column; align-items: center; background: var(--q-page-bg, var(--bg)); }
-        .ws-pane.preview-area > * { flex-shrink: 0; }
-        .pane-toggle { align-self: flex-start; margin-bottom: 14px; }
-
-        /* The printable quotation keeps its own LIGHT palette (scoped vars) so it
-           prints/exports as a clean white document regardless of the dark chrome. */
-        .paper {
-            background: #ffffff; width: 100%; max-width: 900px; min-height: 800px; padding: 44px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5); border-radius: 6px; color: #1f2937; font-family: var(--sans);
-            --pp-border: #e5e7eb; --pp-muted: #6b7280; --pp-primary: #b45309; --pp-ink: #1f2937;
-        }
-        .paper h1 { font-family: var(--display); font-weight: 900; }
-
-        .paper table { width: 100%; border-collapse: collapse; }
-        /* The quote table keeps its columns on a phone and pans inside this box
-           instead of pushing the whole preview sideways. */
-        #quoteTable .q-prov-inline { display: none; }   /* phones only, see the 640px block */
-        .q-table-scroll { margin-top: 20px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-        .paper th { text-align: left; padding: 12px 8px; border-bottom: 2px solid var(--pp-border); color: var(--pp-muted); font-family: var(--mono); font-size: var(--fs-label); text-transform: uppercase; letter-spacing: 0.05em; }
-        .paper td { padding: 12px 8px; border-bottom: 1px solid var(--pp-border); vertical-align: top; font-size: var(--fs-sec); }
-        .paper tbody tr:hover { background-color: #faf7ef; cursor: pointer; }
-        .numeric { text-align: right; font-family: var(--mono); }
-        .center { text-align: center; }
-        .provider-link { color: var(--pp-primary); text-decoration: none; font-size: 0.8rem; word-break: break-all; }
-        .note { display: block; font-size: 0.78rem; color: var(--pp-muted); margin-top: 2px; font-style: italic; }
-
-        .snapshot-mode .delete-col { display: none; }
-        .print-header { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-bottom: 28px; border-bottom: 2px solid var(--pp-primary); padding-bottom: 18px; }
-        /* A flex item's min-content basis is its default floor, so a long legal
-           name in the left column would otherwise squeeze the quote number into
-           one character per line. */
-        .print-header > div:first-child { min-width: 0; }
-        .print-header > div:last-child { flex: 0 0 auto; }
-        .print-logo { height: 56px; width: auto; }
-
-        .paper .print-meta { font-family: var(--mono); font-size: 0.72rem; color: var(--pp-muted); margin-top: 8px; line-height: 1.6; }
-        /* Issuer tax details, handed over by Fiscal (fiscal.carino.systems).
-           A quotation that becomes an invoice needs the issuer's tax number on
-           it, and retyping an RFC is exactly the error this avoids. */
-        .paper .print-fiscal { font-family: var(--mono); font-size: 0.7rem; color: var(--pp-muted);
-            line-height: 1.6; margin: -18px 0 14px; }
-        /* The block is rendered whether or not there is a card, and the negative
-           margin above pulls it up under the header rule — which on a quotation
-           with no card would be the header rule pulled onto Bill To. */
-        .paper .print-fiscal:empty { display: none; }
-        .paper .print-fiscal b { color: #1f2937; font-weight: 600; }
-        .paper .print-billto { font-size: 0.9rem; color: #1f2937; margin: 0 0 6px; }
-        .paper .print-billto b { font-family: var(--mono); font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--pp-muted); display: block; margin-bottom: 2px; }
-        .paper tfoot td { border-bottom: none; padding: 6px 8px; }
-        .paper tfoot .grand td { border-top: 2px solid var(--pp-primary); font-size: 1.05rem; padding-top: 10px; }
 
         /* --- Catalog browser modal --- */
         .cat-modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.72); backdrop-filter: blur(2px); z-index: 1002; display: none; align-items: center; justify-content: center; padding: 40px; }
@@ -263,14 +197,6 @@
         #carinoNav .cn-more-menu #exportMenu { max-height: none; overflow: visible; }
 
         @media (max-width: 900px) {
-            /* The drawer starts under the navbar, which sits above it. */
-            .ws-rail { top: var(--nav-h); }
-            .ws-pane.preview-area { padding: 18px 16px; }
-            .form-row { flex-direction: column; }
-            /* In a column flex-basis is the height: the inline flex on Qty
-               became a 70px gap and flex: 1 squashed the buttons to 16px. */
-            .form-row > .form-group { flex: 0 0 auto !important; }
-            .form-row > .btn { flex: 0 0 auto; height: 44px; }
             /* iOS zooms the page into any field under 16px. */
             .input, .select, .textarea, .disc-box textarea, .fx-row .input { font-size: 16px; }
             .fx-row { grid-template-columns: 70px 1fr auto; }
@@ -287,27 +213,6 @@
         @media (max-width: 640px) {
             /* carino-lang.js injects #cnLangBtn{display:flex} at runtime. */
             #cnLangBtn, #cnLangBox { display: none !important; }
-
-            .ws-pane.preview-area { padding: 12px; }
-            .paper { padding: 20px 16px; min-height: 0; }
-            .q-table-scroll { margin: 20px -16px 0; padding: 0 0 0 16px; }
-            /* Qty · description · amount fit a phone: Details and Unit go, and the provider and
-               "qty × unit" are shown under the description instead. */
-            #quoteTable th:nth-child(3), #quoteTable tbody td:nth-child(3),
-            #quoteTable th:nth-child(4), #quoteTable tbody td:nth-child(4) { display: none; }
-            #quoteTable .delete-col { width: 44px; padding-left: 2px; padding-right: 2px; }
-            #quoteTable .q-prov-inline { display: block; }
-            #quoteTable td.numeric { white-space: nowrap; font-size: .82rem; }
-            #quoteTable th.numeric { white-space: normal; }
-            #quoteTable th, #quoteTable td { padding-left: 6px; padding-right: 6px; }
-            /* The remove button stays in reach while the table pans. */
-            .paper .delete-col { position: sticky; right: 0; background: #fff; box-shadow: -10px 0 8px -8px rgba(0,0,0,.12); }
-            .paper tbody tr:hover .delete-col { background: #faf7ef; }
-            .print-header { flex-direction: column; align-items: flex-start; gap: 10px; }
-            .print-header > div:last-child { text-align: left !important; }
-            /* The rule this tucks under is no longer directly above it. */
-            .paper .print-fiscal { margin: 0 0 14px; }
-            .print-foot { flex-wrap: wrap; }
 
             /* The catalog is a sheet under the navbar: centred, its top slid under
                the navbar, and vh heights ignore the browser's own toolbars. */
@@ -371,17 +276,13 @@
             .fx-link { padding: 10px 4px; }
             .disc-presets { gap: 8px; }
             .disc-presets .chip-tag { min-height: 36px; padding: 8px 12px; }
-            .edit-x { min-width: 40px; min-height: 40px; }
             #carinoNav #exportMenuBtn, #carinoNav .cn-more { min-height: 40px; min-width: 40px; }
             #exportMenu .cs-menu-item { min-height: 44px; }
-            #paneToggle { min-height: 44px; }
             #heroExample { min-height: 36px; padding: 8px 14px; }
             .pc-add { min-height: 40px; font-size: .7rem; }
             .cat-switch button { min-height: 40px; white-space: nowrap; }
             .cat-close { min-width: 44px; min-height: 44px; }
             .modal-scrim .modal-foot .btn { min-height: 44px; }
-            /* The quote row's remove button (hidden in the exported image). */
-            #quoteTable .delete-col button { min-width: 40px; min-height: 40px; }
             /* Catalog editor on any touch screen, tablets and landscape phones
                included: iOS zooms into fields under 16px. */
             #ced-modal .input, #ced-modal textarea { font-size: 16px; }
@@ -411,13 +312,7 @@
             .cat-eye { opacity: 1; position: static; transform: none; min-width: 32px; min-height: 32px; display: inline-flex; align-items: center; justify-content: center; margin-left: 4px; }
         }
 
-        /* the hero mark in both colourings; the theme picks one */
-        .short-hero .mark.mk-color, :root[data-carino-theme="color"] .short-hero .mark.mk-gold { display: none; }
-        :root[data-carino-theme="color"] .short-hero .mark.mk-color { display: block; }
     
-        /* Quote · Catalog · Brochure: the same switch on both pages. */
-        .q-switch { display: inline-flex; gap: 4px; align-items: center; }
-        .q-switch .toggle-btn { padding: 6px 12px; text-decoration: none; white-space: nowrap; }
         /* Start screen (first visit, and Export › Start): three ways in. */
         #startDlg .modal { width: min(880px, 94vw); max-width: min(880px, 94vw); max-height: min(92vh, 720px); }
         .st-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
@@ -428,16 +323,16 @@
         .st-card .st-acts { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
         @media (max-width: 760px) { .st-cards { grid-template-columns: 1fr; } }
     </style>
+    <!-- The Quote workspace: header, editor rail, preview and the white quotation. -->
+    <link rel="stylesheet" href="quote.css">
     <!-- Colourful theme + the switch; nothing applies until data-carino-theme="color". -->
     <link rel="stylesheet" href="carino-theme.css">
     <style>
         /* Colourful: carino-theme.css remaps the tokens, so everything that reads
            one follows; these are the values above that were written for black.
            The .paper quotation keeps its own white print palette in both themes. */
-        :root[data-carino-theme="color"] .edit-indicator { background: var(--accent-faint); border-color: var(--accent-dim); }
         :root[data-carino-theme="color"] .btn-danger { border-color: color-mix(in srgb, var(--err) 50%, transparent); }
         :root[data-carino-theme="color"] .btn-danger:hover { background: color-mix(in srgb, var(--err) 8%, transparent); }
-        :root[data-carino-theme="color"] .paper { box-shadow: var(--ct-shadow-2); }
         :root[data-carino-theme="color"] .cat-modal-backdrop { background: var(--ct-scrim); }
         :root[data-carino-theme="color"] .cat-modal { box-shadow: var(--ct-shadow-3); }
         :root[data-carino-theme="color"] .cat-rail button.active,
@@ -481,205 +376,439 @@
 </div>
 
 
+    <!-- Outline icons for the workspace (drawn here, 24px grid, 1.6px stroke; currentColor). -->
+    <svg class="q-sprite" aria-hidden="true" focusable="false">
+        <symbol id="i-quote" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 11h6M9 15h6"/></symbol>
+        <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></symbol>
+        <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5C10.5 5 8 4.5 4 4.5v13c4 0 6.5.5 8 2 1.5-1.5 4-2 8-2v-13c-4 0-6.5.5-8 2z"/><path d="M12 6.5v13"/></symbol>
+        <symbol id="i-gear" viewBox="0 0 24 24"><path d="M18.9 10.3 21.2 10.6 21.2 13.4 18.9 13.7 18.1 15.7 19.5 17.5 17.5 19.5 15.7 18.1 13.7 18.9 13.4 21.2 10.6 21.2 10.3 18.9 8.3 18.1 6.5 19.5 4.5 17.5 5.9 15.7 5.1 13.7 2.8 13.4 2.8 10.6 5.1 10.3 5.9 8.3 4.5 6.5 6.5 4.5 8.3 5.9 10.3 5.1 10.6 2.8 13.4 2.8 13.7 5.1 15.7 5.9 17.5 4.5 19.5 6.5 18.1 8.3z"/><circle cx="12" cy="12" r="3"/></symbol>
+        <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M4.5 16.5v3h15v-3"/></symbol>
+        <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+        <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+        <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+        <symbol id="i-dots-v" viewBox="0 0 24 24"><circle cx="12" cy="5.5" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="18.5" r="1.5" fill="currentColor" stroke="none"/></symbol>
+        <symbol id="i-dots-h" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="18.5" cy="12" r="1.7" fill="currentColor" stroke="none"/></symbol>
+        <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M15.5 4.5l4 4L9 19H5v-4zM13.5 6.5l4 4"/></symbol>
+        <symbol id="i-edit" viewBox="0 0 24 24"><path d="M11 4.5H6A1.5 1.5 0 0 0 4.5 6v12A1.5 1.5 0 0 0 6 19.5h12a1.5 1.5 0 0 0 1.5-1.5v-5"/><path d="M17.5 3.5l3 3-8 8H9.5v-3z"/></symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="1.5"/><path d="M15.5 8.5V6A1.5 1.5 0 0 0 14 4.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></symbol>
+        <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/></symbol>
+        <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+        <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
+        <symbol id="i-fit" viewBox="0 0 24 24"><path d="M3.5 12h17M7 8.5 3.5 12 7 15.5M17 8.5l3.5 3.5-3.5 3.5"/></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+        <symbol id="i-coins" viewBox="0 0 24 24"><circle cx="9.5" cy="9.5" r="5.5"/><path d="M15.6 9.2a5.5 5.5 0 1 1-6.4 6.4M9.5 7v5"/></symbol>
+        <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.2 0 1.8-.8 1.8-1.7 0-1.3-1-1.6-1-2.8 0-1 .8-1.7 1.8-1.7H17a3.5 3.5 0 0 0 3.5-3.5c0-4.1-3.8-7.3-8.5-7.3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7.5" r="1"/><circle cx="14.5" cy="7.5" r="1"/></symbol>
+        <symbol id="i-terms" viewBox="0 0 24 24"><path d="M18 11V7l-4-4H7A1.5 1.5 0 0 0 5.5 4.5v15A1.5 1.5 0 0 0 7 21h4M14 3v4h4"/><path d="M19.5 14.5l1.5 1.5-5 5h-1.5v-1.5z"/></symbol>
+        <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4.5M12 17v.5"/></symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="1.5"/><path d="m4 6.5 8 6.5 8-6.5"/></symbol>
+        <symbol id="i-sheet" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M4 9.5h16M4 14.5h16M10 9.5V20"/></symbol>
+        <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><circle cx="9" cy="9.5" r="1.6"/><path d="m4 17.5 5-5 4 4 2.5-2.5 5 5"/></symbol>
+        <symbol id="i-ext" viewBox="0 0 24 24"><path d="M13.5 4.5h6v6M19.5 4.5 11 13M17.5 13.5v5a1.5 1.5 0 0 1-1.5 1.5H6a1.5 1.5 0 0 1-1.5-1.5V8A1.5 1.5 0 0 1 6 6.5h5"/></symbol>
+        <symbol id="i-printer" viewBox="0 0 24 24"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7.5" rx="1.5"/><path d="M7 14h10v6H7z"/></symbol>
+        <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7A1.5 1.5 0 0 1 5 5.5h4l2 2h8a1.5 1.5 0 0 1 1.5 1.5v8.5A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5z"/></symbol>
+        <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7M6 9.5V20h12V9.5"/></symbol>
+        <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.1-2.4 3.6M12 16.8v.4"/></symbol>
+        <symbol id="i-contrast" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></symbol>
+        <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.6 5.4 3.6 8.5s-1.1 5.9-3.6 8.5c-2.5-2.6-3.6-5.4-3.6-8.5S9.5 6.1 12 3.5z"/></symbol>
+        <symbol id="i-c-network" viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="5" rx="1"/><rect x="3.5" y="15.5" width="6" height="5" rx="1"/><rect x="14.5" y="15.5" width="6" height="5" rx="1"/><path d="M12 8.5V12M6.5 15.5V12h11v3.5"/></symbol>
+        <symbol id="i-c-wifi" viewBox="0 0 24 24"><path d="M3 9.5a13 13 0 0 1 18 0M6 13a8.5 8.5 0 0 1 12 0M9 16.5a4 4 0 0 1 6 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor" stroke="none"/></symbol>
+        <symbol id="i-c-tool" viewBox="0 0 24 24"><path d="M14.5 4a5 5 0 0 0-4.6 6.9L4 16.8 7.2 20l5.9-5.9A5 5 0 0 0 20 9.5l-3 3-3-1-1-3 3-3a5 5 0 0 0-1.5-.5z"/></symbol>
+        <symbol id="i-c-cloud" viewBox="0 0 24 24"><path d="M7 18.5h10.5a4 4 0 0 0 .6-8 6 6 0 0 0-11.6 1.3A3.4 3.4 0 0 0 7 18.5z"/></symbol>
+        <symbol id="i-c-code" viewBox="0 0 24 24"><path d="M8.5 7.5 4 12l4.5 4.5M15.5 7.5 20 12l-4.5 4.5M13.5 5l-3 14"/></symbol>
+        <symbol id="i-c-shield" viewBox="0 0 24 24"><path d="M12 3.5 5 6v5.5c0 4.3 3 7.6 7 9 4-1.4 7-4.7 7-9V6z"/></symbol>
+        <symbol id="i-c-server" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="7" rx="1.5"/><rect x="4" y="13" width="16" height="7" rx="1.5"/><path d="M7.5 7.5h1M7.5 16.5h1"/></symbol>
+        <symbol id="i-c-monitor" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="11.5" rx="1.5"/><path d="M9 20h6M12 16v4"/></symbol>
+        <symbol id="i-c-support" viewBox="0 0 24 24"><path d="M4.5 14v-2a7.5 7.5 0 0 1 15 0v2"/><rect x="3.5" y="13" width="4" height="6" rx="1.2"/><rect x="16.5" y="13" width="4" height="6" rx="1.2"/></symbol>
+        <symbol id="i-c-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8.5-8.5M16 6l2.5 2.5M13.5 8.5l2 2"/></symbol>
+        <symbol id="i-c-medical" viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"/></symbol>
+        <symbol id="i-c-chat" viewBox="0 0 24 24"><path d="M4.5 5.5h15v10h-8L7 19v-3.5H4.5z"/></symbol>
+        <symbol id="i-c-box" viewBox="0 0 24 24"><path d="M12 3.5 20 7.5v9L12 20.5 4 16.5v-9zM4 7.5l8 4 8-4M12 11.5v9"/></symbol>
+    </svg>
+
     <div class="nav-actions" data-carino-actions>
-        <div class="q-switch" role="group" aria-label="Quote" data-priority="2">
-            <a class="toggle-btn active" href="./" aria-current="page" data-i18n>Quote</a>
-            <button type="button" class="toggle-btn" data-action="editCatalog" data-i18n>Catalog</button>
-            <a class="toggle-btn" href="brochure.html" data-i18n>Brochure</a>
-        </div>
-        <div class="cs-menu">
-            <button type="button" class="cs-btn primary cs-menu-btn" id="exportMenuBtn" data-priority="1" aria-haspopup="true" aria-expanded="false"><span data-i18n>Export</span> <span class="cs-caret">▾</span></button>
+        <!-- Quote · Catalog · Brochure: moved beside the brand once the navbar is up (see the script at the end). -->
+        <nav class="q-switch q-tabs" id="qTabs" aria-label="Workspaces" data-i18n-aria="Workspaces">
+            <a class="q-tab active" href="./" aria-current="page"><svg class="ic" aria-hidden="true"><use href="#i-quote"/></svg><span data-i18n>Quote</span></a>
+            <button type="button" class="q-tab" data-action="editCatalog"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg><span data-i18n>Catalog</span></button>
+            <a class="q-tab" href="brochure.html"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><span data-i18n>Brochure</span></a>
+        </nav>
+        <!-- Shown only when this browser refused to save: a successful save shows nothing. -->
+        <button type="button" class="q-savefail" id="saveFail" data-action="openStorage" data-priority="1" hidden><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg><span data-i18n>Not saved</span></button>
+        <button type="button" class="q-icon-btn" id="settingsBtn" data-action="openSettings" data-priority="1" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg></button>
+        <div class="cs-menu q-export">
+            <button type="button" class="cs-btn primary cs-menu-btn q-export-btn" id="exportMenuBtn" data-priority="1" aria-haspopup="true" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg><span data-i18n>Export</span><svg class="ic q-caret" aria-hidden="true"><use href="#i-chev"/></svg></button>
             <div class="cs-menu-panel" id="exportMenu" role="menu" aria-labelledby="exportMenuBtn" hidden>
-                <button type="button" class="cs-menu-item q-out" role="menuitem" data-action="exportPDF"><span>📄</span> <span data-i18n>PDF</span></button>
-                <button type="button" class="cs-menu-item q-out" role="menuitem" data-action="exportXLSX"><span>📊</span> <span data-i18n>Excel</span> <span class="cs-menu-note">.xlsx</span></button>
-                <button type="button" class="cs-menu-item q-out" role="menuitem" data-action="exportImage"><span>🖼️</span> <span data-i18n>Image</span> <span class="cs-menu-note">.png</span></button>
-                <button type="button" class="cs-menu-item q-out" role="menuitem" data-action="sendEmail"><span>📧</span> <span data-i18n>Email</span></button>
+                <button type="button" class="cs-menu-item q-out" role="menuitem" data-action="exportPDF"><svg class="ic" aria-hidden="true"><use href="#i-quote"/></svg> <span data-i18n>PDF</span> <span class="cs-menu-note">.pdf · .html</span></button>
+                <button type="button" class="cs-menu-item q-out" role="menuitem" data-action="exportXLSX"><svg class="ic" aria-hidden="true"><use href="#i-sheet"/></svg> <span data-i18n>Excel</span> <span class="cs-menu-note">.xlsx</span></button>
+                <button type="button" class="cs-menu-item q-out" role="menuitem" data-action="exportImage"><svg class="ic" aria-hidden="true"><use href="#i-image"/></svg> <span data-i18n>Image</span> <span class="cs-menu-note">.png</span></button>
+                <button type="button" class="cs-menu-item q-out" role="menuitem" data-action="sendEmail"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg> <span data-i18n>Email</span></button>
+                <button type="button" class="cs-menu-item q-out" role="menuitem" data-action="openInFiles"><svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg> <span data-i18n>Open in Files</span> <span class="cs-menu-note">PDF</span></button>
                 <div class="cs-menu-div"></div>
-                <button type="button" class="cs-menu-item q-out" role="menuitem" data-action="openInFiles"><span>↗</span> <span data-i18n>Open in Files</span> <span class="cs-menu-note">PDF</span></button>
+                <button type="button" class="cs-menu-item" role="menuitem" data-action="printCatalog"><svg class="ic" aria-hidden="true"><use href="#i-printer"/></svg> <span data-i18n>Price list</span> <span class="cs-menu-note">.pdf</span></button>
+            </div>
+        </div>
+        <!-- Phones and narrow tablets: every destination and setting the wide header shows. -->
+        <div class="cs-menu q-more">
+            <button type="button" class="q-icon-btn" id="qMoreBtn" data-priority="1" aria-haspopup="true" aria-expanded="false" aria-controls="qMoreMenu"><svg class="ic" aria-hidden="true"><use href="#i-dots-h"/></svg></button>
+            <div class="cs-menu-panel q-more-menu" id="qMoreMenu" role="menu" aria-labelledby="qMoreBtn" hidden>
+                <div class="q-menu-label" data-i18n>Workspaces</div>
+                <a class="cs-menu-item active" role="menuitem" href="./" aria-current="page"><svg class="ic" aria-hidden="true"><use href="#i-quote"/></svg> <span data-i18n>Quote</span></a>
+                <button type="button" class="cs-menu-item" role="menuitem" data-action="editCatalog"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg> <span data-i18n>Catalog</span></button>
+                <a class="cs-menu-item" role="menuitem" href="brochure.html"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg> <span data-i18n>Brochure</span></a>
                 <div class="cs-menu-div"></div>
-                <button type="button" class="cs-menu-item" role="menuitem" data-action="openStart"><span>⌂</span> <span data-i18n>Start</span> <span class="cs-menu-note" data-i18n>quote · catalog · brochure</span></button>
-                <button type="button" class="cs-menu-item" role="menuitem" data-action="loadConfig"><span>📂</span> <span data-i18n>Load config…</span> <span class="cs-menu-note">.json</span></button>
-                <button type="button" class="cs-menu-item" role="menuitem" data-action="editCatalog"><span>✎</span> <span data-i18n>Edit catalog</span> <span class="cs-menu-note">.json · .csv</span></button>
-                <button type="button" class="cs-menu-item" role="menuitem" data-action="printCatalog"><span>⎙</span> <span data-i18n>Price list</span> <span class="cs-menu-note">.pdf</span></button>
+                <button type="button" class="cs-menu-item" role="menuitem" data-action="printCatalog"><svg class="ic" aria-hidden="true"><use href="#i-printer"/></svg> <span data-i18n>Price list</span> <span class="cs-menu-note">.pdf</span></button>
+                <button type="button" class="cs-menu-item" role="menuitem" data-action="loadConfig"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg> <span data-i18n>Load config…</span> <span class="cs-menu-note">.json</span></button>
+                <button type="button" class="cs-menu-item" role="menuitem" data-action="openStart"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg> <span data-i18n>Start</span></button>
                 <div class="cs-menu-div"></div>
-                <button type="button" class="cs-menu-item danger" role="menuitem" data-action="resetAll"><span data-i18n>Reset All</span></button>
+                <button type="button" class="cs-menu-item" role="menuitem" data-action="toggleTheme"><svg class="ic" aria-hidden="true"><use href="#i-contrast"/></svg> <span data-i18n>Theme</span> <span class="cs-menu-note" id="qMoreTheme"></span></button>
+                <button type="button" class="cs-menu-item" role="menuitem" data-action="openLanguage"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg> <span data-i18n>Language</span> <span class="cs-menu-note" id="qMoreLang"></span></button>
+                <button type="button" class="cs-menu-item" role="menuitem" data-action="openAbout"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg> <span data-i18n>About and help</span></button>
             </div>
         </div>
         <input type="file" id="config-input" accept=".json" hidden>
+        <input type="file" id="logo-input" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden>
     </div>
 
-    <div class="ws">
-        <aside class="ws-rail">
+    <div class="ws q-ws" id="qws" data-view="edit">
+        <aside class="ws-rail q-rail" id="qEdit" aria-labelledby="qEditTitle">
+            <div class="q-mhead"><h1 class="q-mtitle" id="qEditTitle" data-i18n>Edit quote</h1></div>
 
-            <div>
-                <div class="section-title" data-i18n>Global Settings</div>
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="global-currency" data-i18n>Target Currency</label>
-                        <select id="global-currency" class="select dynamic-currency"></select>
-                    </div>
-                    <div class="form-group">
-                        <label for="global-vat" data-i18n>VAT (%)</label>
-                        <input class="input" type="number" id="global-vat" value="16">
-                    </div>
-                </div>
-                <div id="rates-box" class="rates-box" translate="no"></div>
-                <div id="fiscal-box" class="fiscal-box" translate="no" style="display:none;"></div>
+            <div class="q-demo" id="demoBar" role="status" hidden>
+                <div><b data-i18n>Example quote</b> <span data-i18n>Sample data, not saved. Your own draft is kept as it was.</span></div>
+                <button type="button" class="btn" data-action="exitExample" data-i18n>Exit example</button>
+            </div>
+            <div class="alert err q-storefail" id="storeFail" role="alert" hidden>
+                <p><b data-i18n>This browser did not save the quote.</b> <span data-i18n>Storage may be full or blocked (private window). Download a copy so nothing is lost; Load config opens it again.</span></p>
+                <div class="q-row-btns"><button type="button" class="btn" data-action="downloadDraft" data-i18n>Download a copy</button><button type="button" class="btn btn-ghost" data-action="retrySave" data-i18n>Try again</button></div>
             </div>
 
-            <div id="rates-warn" class="alert warn rates-warn" style="display:none;"></div>
+            <section class="q-sec q-open" id="secDetails">
+                <h2 class="q-sec-h"><button type="button" class="q-sec-btn" aria-expanded="true" aria-controls="secDetailsBody"><span data-i18n>Quote details</span><svg class="ic q-chev" aria-hidden="true"><use href="#i-chev"/></svg></button></h2>
+                <button type="button" class="q-summary" id="detailsSummary" aria-controls="secDetailsBody" aria-expanded="false">
+                    <span class="q-sum-main" id="sumClient" translate="no"></span>
+                    <span class="q-sum-sub" id="sumMeta" translate="no"></span>
+                    <svg class="ic q-sum-pen" aria-hidden="true"><use href="#i-pencil"/></svg>
+                </button>
+                <div class="q-sec-b" id="secDetailsBody">
+                    <div class="field">
+                        <label for="q-client" data-i18n>Client</label>
+                        <div class="q-input-ic"><input class="input" type="text" id="q-client" translate="no" autocomplete="organization"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></div>
+                    </div>
+                    <div class="q-2col">
+                        <div class="field">
+                            <label for="q-number" data-i18n>Quote number</label>
+                            <input class="input num" type="text" id="q-number" translate="no">
+                        </div>
+                        <div class="field">
+                            <label for="q-valid" data-i18n>Valid until</label>
+                            <input class="input" type="date" id="q-valid">
+                        </div>
+                    </div>
+                </div>
+            </section>
 
-            <div>
-                <div class="section-title" data-i18n>Quotation</div>
-                <div class="form-group" style="margin-bottom:12px;">
-                    <label for="q-client" data-i18n>Bill To (Client)</label>
-                    <input class="input" type="text" id="q-client" translate="no">
+            <section class="q-items" aria-labelledby="itemsTitle">
+                <div class="q-items-h">
+                    <h2 id="itemsTitle"><span data-i18n>Items</span> <span class="q-count num" id="itemCount">0</span></h2>
+                    <button type="button" class="q-link q-only-phone" data-action="openCatalog"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg><span data-i18n>Browse catalog</span></button>
                 </div>
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="q-number" data-i18n>Quote #</label>
-                        <input class="input" type="text" id="q-number">
+                <ul class="q-list" id="itemList"></ul>
+                <p class="q-empty" id="itemsEmpty" data-i18n>No items yet. Add one, or pick from the catalog.</p>
+                <div class="q-undo" id="undoBar" role="status" hidden><span id="undoText"></span><button type="button" class="q-link" data-action="undoRemove"><svg class="ic" aria-hidden="true"><use href="#i-undo"/></svg><span data-i18n>Undo</span></button></div>
+                <div class="q-items-acts">
+                    <button type="button" class="btn btn-primary" id="addItemBtn" data-action="newItem"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span data-i18n>Add item</span></button>
+                    <button type="button" class="btn q-only-wide" data-action="openCatalog"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg><span data-i18n>Browse catalog</span></button>
+                </div>
+            </section>
+
+            <section class="q-sec q-fold" id="secTax">
+                <h2 class="q-sec-h"><button type="button" class="q-sec-btn" aria-expanded="false" aria-controls="secTaxBody"><svg class="ic" aria-hidden="true"><use href="#i-coins"/></svg><span data-i18n>Currency and tax</span><span class="q-sec-sum num" id="taxSummary" translate="no"></span><svg class="ic q-chev" aria-hidden="true"><use href="#i-chev"/></svg></button></h2>
+                <div class="q-sec-b" id="secTaxBody" hidden>
+                    <div class="q-2col">
+                        <div class="field">
+                            <label for="global-currency" data-i18n>Quote currency</label>
+                            <select id="global-currency" class="select dynamic-currency"></select>
+                        </div>
+                        <div class="field">
+                            <label for="global-vat" data-i18n>VAT (%)</label>
+                            <input class="input num" type="number" id="global-vat" value="16" min="0" step="0.01" inputmode="decimal">
+                        </div>
                     </div>
-                    <div class="form-group">
-                        <label for="q-valid" data-i18n>Valid Until</label>
-                        <input class="input" type="date" id="q-valid">
+                    <div id="rates-box" class="rates-box" translate="no"></div>
+                    <div id="fiscal-box" class="fiscal-box" translate="no" style="display:none;"></div>
+                </div>
+                <div id="rates-warn" class="alert warn rates-warn" role="alert" style="display:none;"></div>
+            </section>
+
+            <section class="q-sec q-fold" id="secBrand">
+                <h2 class="q-sec-h"><button type="button" class="q-sec-btn" aria-expanded="false" aria-controls="secBrandBody"><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg><span data-i18n>Branding and layout</span><svg class="ic q-chev" aria-hidden="true"><use href="#i-chev"/></svg></button></h2>
+                <div class="q-sec-b" id="secBrandBody" hidden>
+                    <p class="q-hint" data-i18n>Shown at the top of the quotation and in every file.</p>
+                    <div class="field">
+                        <label for="q-org" data-i18n>Issuer name</label>
+                        <input class="input" type="text" id="q-org" translate="no" maxlength="120" autocomplete="organization">
+                    </div>
+                    <div class="field">
+                        <label for="q-site" data-i18n>Website</label>
+                        <input class="input" type="url" id="q-site" translate="no" placeholder="https://" maxlength="300" inputmode="url">
+                        <p class="q-field-err" id="q-site-err" hidden></p>
+                    </div>
+                    <div class="field">
+                        <span class="q-label" id="logoLabel" data-i18n>Logo</span>
+                        <div class="q-logo-row">
+                            <img id="logoThumb" class="q-logo-thumb" alt="" hidden>
+                            <button type="button" class="btn" data-action="pickLogo" aria-describedby="logoLabel" data-i18n>Choose an image…</button>
+                            <button type="button" class="btn btn-ghost" id="logoClear" data-action="clearLogo" data-i18n>No logo</button>
+                        </div>
+                        <p class="q-hint" data-i18n>PNG, JPEG, WebP or SVG, up to 300 KB. It stays in this browser.</p>
+                        <p class="q-field-err" id="logo-err" role="alert" hidden></p>
                     </div>
                 </div>
-                <div class="check-row">
-                    <input type="checkbox" id="disc-on">
-                    <label for="disc-on" data-i18n>Add a disclaimer</label>
+            </section>
+
+            <section class="q-sec q-fold" id="secTerms">
+                <h2 class="q-sec-h"><button type="button" class="q-sec-btn" aria-expanded="false" aria-controls="secTermsBody"><svg class="ic" aria-hidden="true"><use href="#i-terms"/></svg><span data-i18n>Terms and extras</span><svg class="ic q-chev" aria-hidden="true"><use href="#i-chev"/></svg></button></h2>
+                <div class="q-sec-b" id="secTermsBody" hidden>
+                    <div class="field">
+                        <label for="q-terms" data-i18n>Payment terms</label>
+                        <textarea class="input" id="q-terms" rows="3" maxlength="1000" translate="no"></textarea>
+                        <p class="q-hint" data-i18n>Printed on the quotation under the totals. Leave it empty to leave it out.</p>
+                    </div>
+                    <div class="check-row">
+                        <input type="checkbox" id="disc-on">
+                        <label for="disc-on" data-i18n>Add a disclaimer</label>
+                    </div>
+                    <div id="disc-box" class="disc-box" hidden>
+                        <textarea class="input" id="disc-text" rows="4" maxlength="2000" aria-label="Disclaimer" data-i18n-aria="Disclaimer"></textarea>
+                        <div class="disc-presets" id="disc-presets"></div>
+                    </div>
+                    <div class="check-row">
+                        <input type="checkbox" id="qr-on">
+                        <label for="qr-on" data-i18n>Add a QR code</label>
+                    </div>
+                    <div id="qr-box" class="disc-box" hidden>
+                        <select class="select" id="qr-target" aria-label="QR code" data-i18n-aria="QR code">
+                            <option value="catalog" data-i18n>Link to this catalog</option>
+                            <option value="website" data-i18n>Link to the website</option>
+                            <option value="shop" data-i18n>Buy online (Carino shop)</option>
+                            <option value="custom" data-i18n>Another link</option>
+                        </select>
+                        <input class="input" id="qr-url" placeholder="https://" hidden>
+                        <input class="input" id="qr-caption" maxlength="60">
+                        <p class="qr-hint" id="qr-hint"></p>
+                    </div>
                 </div>
-                <div id="disc-box" class="disc-box" hidden>
-                    <textarea class="input" id="disc-text" rows="4" maxlength="2000"></textarea>
-                    <div class="disc-presets" id="disc-presets"></div>
-                </div>
-                <div class="check-row">
-                    <input type="checkbox" id="qr-on">
-                    <label for="qr-on" data-i18n>Add a QR code</label>
-                </div>
-                <div id="qr-box" class="disc-box" hidden>
-                    <select class="select" id="qr-target">
-                        <option value="catalog" data-i18n>Link to this catalog</option>
-                        <option value="website" data-i18n>Link to the website</option>
-                        <option value="shop" data-i18n>Buy online (Carino shop)</option>
-                        <option value="custom" data-i18n>Another link</option>
-                    </select>
-                    <input class="input" id="qr-url" placeholder="https://" hidden>
-                    <input class="input" id="qr-caption" maxlength="60">
-                    <p class="qr-hint" id="qr-hint"></p>
+            </section>
+
+            <div class="q-total" aria-live="polite">
+                <div class="q-total-l" data-i18n>Total including VAT</div>
+                <div class="q-total-v"><span class="num" id="railTotal" translate="no">0.00</span> <span class="q-total-cur" id="railCur" translate="no"></span></div>
+            </div>
+        </aside>
+
+        <main class="ws-pane q-pane" id="qPreview" aria-labelledby="qPrevTitle">
+            <div class="q-mhead"><h1 class="q-mtitle" id="qPrevTitle" data-i18n>Quote preview</h1></div>
+            <div class="q-toolbar" id="qToolbar">
+                <div class="q-tb-l"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg><span data-i18n>Live preview</span><span class="pill info plain q-demo-pill" id="demoPill" hidden data-i18n>Example</span></div>
+                <div class="q-tb-r" role="group" aria-label="Zoom" data-i18n-aria="Zoom">
+                    <button type="button" class="q-icon-btn" data-action="zoomOut"><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg></button>
+                    <output class="q-zoom num" id="zoomVal" aria-live="polite">100%</output>
+                    <button type="button" class="q-icon-btn" data-action="zoomIn"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button>
+                    <span class="q-tb-div" aria-hidden="true"></span>
+                    <button type="button" class="q-icon-btn" data-action="zoomFit" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-fit"/></svg></button>
+                    <button type="button" class="q-icon-btn" id="expandBtn" data-action="toggleExpand" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-expand"/></svg></button>
                 </div>
             </div>
-
-            <div>
-                <div class="section-title" data-i18n>Item Details</div>
-
-                <div id="edit-indicator" class="edit-indicator">
-                    <span data-i18n>Editing Item</span>
-                    <button class="edit-x" data-action="cancelEdit">✖</button>
-                </div>
-
-                <div class="form-group" style="margin-bottom: 12px;">
-                    <label data-i18n>Catalog</label>
-                    <button type="button" class="btn btn-primary btn-block" data-action="openCatalog">&#8862; <span data-i18n>Browse Catalog</span></button>
-                </div>
-
-                <div class="form-group" style="margin-bottom: 12px;">
-                    <label data-i18n>Description</label>
-                    <input class="input" type="text" id="description">
-                </div>
-
-                <div class="form-row">
-                    <div class="form-group" style="flex: 0 0 70px;">
-                        <label for="quantity" data-i18n>Qty</label>
-                        <input class="input" type="number" id="quantity" value="1" min="1">
+            <div class="q-stage" id="qStage">
+                <div class="q-intro" id="quoteHero" hidden>
+                    <h2><span data-i18n>A clean quote</span> <span class="gold" data-i18n>in a minute.</span></h2>
+                    <p data-i18n>Pick items from the catalog or type your own, then export a PDF, a spreadsheet or an image.</p>
+                    <div class="q-row-btns">
+                        <button type="button" class="btn btn-primary" data-action="newItem"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span data-i18n>Add item</span></button>
+                        <button type="button" class="btn" data-action="openCatalog"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg><span data-i18n>Browse catalog</span></button>
+                        <button type="button" class="btn btn-ghost" id="heroExample" data-action="tryExample" data-i18n>Try example</button>
                     </div>
-                    <div class="form-group" style="flex: 1.5;">
-                        <label for="price" data-i18n>Price</label>
-                        <input class="input" type="number" id="price" step="0.01">
+                </div>
+                <div class="q-sheet" id="qSheet">
+                <div id="paper" class="paper" translate="no">
+                    <div class="pp-head">
+                        <div class="pp-issuer">
+                            <img id="print-logo" class="print-logo" style="display:none;" alt="Logo">
+                            <div class="pp-org" id="print-org-name">General Quotation</div>
+                        </div>
+                        <div class="pp-doc">
+                            <div class="pp-title" id="print-title" data-i18n>Quotation</div>
+                            <div class="pp-no num" id="print-no"></div>
+                        </div>
                     </div>
-                    <div class="form-group">
+                    <div id="print-fiscal" class="print-fiscal"></div>
+                    <div class="pp-parties">
+                        <div id="print-billto" class="print-billto"></div>
+                        <dl id="print-meta" class="print-meta"></dl>
+                    </div>
+                    <table id="quoteTable">
+                        <thead>
+                            <tr>
+                                <th data-i18n>Description</th>
+                                <th class="center pp-qty" data-i18n>Qty</th>
+                                <th class="numeric" data-i18n>Unit (net)</th>
+                                <th class="numeric" data-i18n>Amount (net)</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                        <tfoot></tfoot>
+                    </table>
+                    <div id="print-terms" class="pp-terms"></div>
+                    <div class="print-foot"><div id="print-notes" class="print-notes"></div><div id="print-qr" class="print-qr"></div></div>
+                    <div class="pp-foot"><span id="print-site"></span><span id="print-date"></span></div>
+                </div>
+                </div>
+                <button type="button" class="btn btn-ghost q-expand-m" data-action="toggleExpand"><svg class="ic" aria-hidden="true"><use href="#i-expand"/></svg><span data-i18n>Expand</span></button>
+            </div>
+            <dl class="q-msum" id="mobileSum" translate="no"></dl>
+        </main>
+    </div>
+
+    <!-- Phones: one view at a time. -->
+    <nav class="q-bnav" id="qBnav" aria-label="Quote views" data-i18n-aria="Quote views">
+        <button type="button" class="q-bnav-btn" data-view="edit" aria-current="page"><svg class="ic" aria-hidden="true"><use href="#i-edit"/></svg><span data-i18n>Edit</span></button>
+        <button type="button" class="q-bnav-btn" data-view="preview"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg><span data-i18n>Preview</span></button>
+        <button type="button" class="q-bnav-btn" data-action="openExportSheet" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg><span data-i18n>Export</span></button>
+    </nav>
+
+    <!-- The item editor: Add item, a row's Edit, and a catalog card all open it. -->
+    <div class="modal-scrim q-itemdlg" id="itemDlg" hidden>
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="itemDlgTitle">
+            <div class="modal-head">
+                <div class="modal-title" id="itemDlgTitle" data-i18n>Add item</div>
+                <button type="button" class="modal-x" data-action="closeItem" aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+            </div>
+            <form class="modal-body q-itemform" id="itemForm" novalidate>
+                <div class="field">
+                    <label for="description" data-i18n>Description</label>
+                    <input class="input" type="text" id="description" translate="no" required aria-describedby="desc-err">
+                    <p class="q-field-err" id="desc-err" hidden></p>
+                </div>
+                <div class="q-3col">
+                    <div class="field">
+                        <label for="quantity" data-i18n>Quantity</label>
+                        <input class="input num" type="number" id="quantity" value="1" min="0" step="any" inputmode="decimal">
+                    </div>
+                    <div class="field">
+                        <label for="price" data-i18n>Unit price</label>
+                        <input class="input num" type="number" id="price" step="any" min="0" inputmode="decimal" aria-describedby="price-err">
+                    </div>
+                    <div class="field">
                         <label for="item-currency" data-i18n>Currency</label>
                         <select id="item-currency" class="select dynamic-currency"></select>
                     </div>
                 </div>
-
+                <p class="q-field-err" id="price-err" hidden></p>
                 <div class="check-row">
                     <input type="checkbox" id="remove-vat">
-                    <label for="remove-vat" data-i18n>Price includes VAT (Strip it)</label>
+                    <label for="remove-vat" data-i18n>The price includes VAT</label>
                 </div>
-
-                <div class="form-row">
-                    <div class="form-group">
+                <details class="q-more-details" id="itemMore">
+                    <summary data-i18n>More details</summary>
+                    <div class="field">
+                        <label for="item-category" data-i18n>Category</label>
+                        <input class="input" type="text" id="item-category" list="item-cats" translate="no" maxlength="120">
+                        <datalist id="item-cats"></datalist>
+                    </div>
+                    <div class="field">
                         <label for="provider" data-i18n>Provider</label>
-                        <input class="input" type="text" id="provider">
+                        <input class="input" type="text" id="provider" translate="no">
                     </div>
-                    <div class="form-group">
+                    <div class="field">
                         <label for="link" data-i18n>Link</label>
-                        <input class="input" type="text" id="link">
+                        <input class="input" type="url" id="link" translate="no" placeholder="https://" inputmode="url">
                     </div>
-                </div>
-
-                <div class="form-group" style="margin-bottom: 12px;">
-                    <label data-i18n>Notes</label>
-                    <input class="input" type="text" id="notes">
-                </div>
-
-                <div class="form-row">
-                    <button id="btn-add-update" class="btn btn-primary" data-action="handleUpsert" data-i18n>Add Item</button>
-                    <button class="btn" data-action="clearForm" data-i18n>Clear</button>
-                </div>
+                    <div class="field">
+                        <label for="notes" data-i18n>Notes</label>
+                        <textarea class="input" id="notes" rows="2" translate="no"></textarea>
+                    </div>
+                </details>
+            </form>
+            <div class="modal-foot">
+                <button type="button" class="btn btn-ghost" data-action="closeItem" data-i18n>Cancel</button>
+                <button type="button" id="btn-add-update" class="btn btn-primary" data-action="handleUpsert" data-i18n>Save item</button>
             </div>
+        </div>
+    </div>
 
-        </aside>
+    <!-- A row's ⋮ menu: one, moved under the row that opened it. -->
+    <div class="cs-menu-panel q-rowmenu" id="rowMenu" role="menu" hidden>
+        <button type="button" class="cs-menu-item" role="menuitem" data-row="edit"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg> <span data-i18n>Edit</span></button>
+        <button type="button" class="cs-menu-item" role="menuitem" data-row="dup"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg> <span data-i18n>Duplicate</span></button>
+        <div class="cs-menu-div"></div>
+        <button type="button" class="cs-menu-item danger" role="menuitem" data-row="del"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg> <span data-i18n>Remove</span></button>
+    </div>
 
-        <main class="ws-pane preview-area">
-            <div class="short-hero" id="quoteHero" hidden>
-                <img class="mark mk-gold" src="logo.svg" alt="" width="48" height="48">
-                <img class="mark mk-color" src="logo-color.svg" alt="" width="48" height="48">
-                <h1><span data-i18n>A clean quote</span><br><span class="gold" data-i18n>in a minute.</span></h1>
-                <p class="sh-lede" data-i18n>Pick items from the catalog or type your own, then export a PDF, a spreadsheet or an image.</p>
-                <div class="sh-input">
-                    <div class="lh-actions">
-                        <button type="button" class="btn btn-primary" data-action="openCatalog">&#8862; <span data-i18n>Browse Catalog</span></button>
-                        <button type="button" class="btn" id="heroAddOwn" data-i18n>Add your own item</button>
-                    </div>
-                </div>
-                <div class="examples"><span class="ex-label" data-i18n>Try:</span><button type="button" class="chip-tag" id="heroExample" data-i18n>An example quote</button></div>
+    <!-- Settings: appearance, language, files, and what this browser keeps (Reset All lives here, apart). -->
+    <div class="modal-scrim" id="settingsDlg" hidden>
+        <div class="modal q-settings" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+            <div class="modal-head">
+                <div class="modal-title" id="settingsTitle" data-i18n>Settings</div>
+                <button type="button" class="modal-x" data-action="closeSettings" aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
             </div>
-            <button type="button" class="cs-btn ws-toggle pane-toggle" id="paneToggle" data-ws-toggle aria-expanded="false">☰ <span data-i18n>Edit the quote</span></button>
-            <div id="paper" class="paper" translate="no">
-                <div class="print-header">
-                    <div>
-                        <h1 id="print-org-name" style="margin:0; color:var(--pp-primary); font-size: 1.9rem;">General Quotation</h1>
-                        <p id="print-date" style="margin:5px 0 0 0; color: var(--pp-muted); font-size: 0.9rem;"></p>
+            <div class="modal-body">
+                <fieldset class="q-set">
+                    <legend data-i18n>Theme</legend>
+                    <div class="q-seg" role="radiogroup" aria-label="Theme" data-i18n-aria="Theme">
+                        <label><input type="radio" name="qTheme" value="gold"> <span data-i18n>Gold &amp; Black</span></label>
+                        <label><input type="radio" name="qTheme" value="color"> <span data-i18n>Colourful</span></label>
                     </div>
-                    <div style="text-align:right;">
-                        <img id="print-logo" class="print-logo" style="display:none;" alt="Logo">
-                        <div id="print-meta" class="print-meta"></div>
+                    <p class="q-hint" data-i18n>Colourful follows your system's light or dark setting. The quotation stays white in both.</p>
+                </fieldset>
+                <div class="q-set field">
+                    <label for="qLang" data-i18n>Language</label>
+                    <select class="select" id="qLang">
+                        <option value="auto">Auto</option>
+                        <option value="en">English</option>
+                        <option value="es">Español</option>
+                        <option value="pt-BR">Português (Brasil)</option>
+                        <option value="ja">日本語</option>
+                        <option value="ru">Русский</option>
+                    </select>
+                </div>
+                <fieldset class="q-set">
+                    <legend data-i18n>Files</legend>
+                    <div class="q-row-btns">
+                        <button type="button" class="btn" data-action="loadConfig"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg><span data-i18n>Load config…</span></button>
+                        <button type="button" class="btn" data-action="downloadDraft"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg><span data-i18n>Download a copy</span></button>
+                        <button type="button" class="btn" data-action="editCatalog"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg><span data-i18n>Edit catalog</span></button>
+                        <button type="button" class="btn" data-action="openStart"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><span data-i18n>Start</span></button>
                     </div>
-                </div>
-                <div id="print-fiscal" class="print-fiscal"></div>
-                <div id="print-billto" class="print-billto"></div>
-
-                <div class="q-table-scroll">
-                <table id="quoteTable">
-                    <thead>
-                        <tr>
-                            <th style="width: 50px;" class="center" data-i18n>Qty</th>
-                            <th data-i18n>Description</th>
-                            <th data-i18n>Details</th>
-                            <th class="numeric" data-i18n>Unit (net)</th>
-                            <th class="numeric" data-i18n>Amount (net)</th>
-                            <th class="delete-col"></th>
-                        </tr>
-                    </thead>
-                    <tbody></tbody>
-                    <tfoot></tfoot>
-                </table>
-                </div>
-                <div class="print-foot"><div id="print-notes" class="print-notes"></div><div id="print-qr" class="print-qr"></div></div>
+                    <p class="q-hint" data-i18n>A copy (.json) holds this quote's items, details and settings; Load config opens it again.</p>
+                </fieldset>
+                <fieldset class="q-set q-danger">
+                    <legend data-i18n>This browser</legend>
+                    <p class="q-hint" data-i18n>The quote is kept only in this browser, on this device. Nothing is uploaded.</p>
+                    <button type="button" class="btn btn-danger" data-action="resetAll" data-i18n>Reset All</button>
+                </fieldset>
             </div>
-        </main>
+        </div>
+    </div>
+
+    <!-- Phones: Export opens as a sheet; closing it goes back to the view it came from. -->
+    <div class="modal-scrim q-sheetdlg" id="exportSheet" hidden>
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="exportSheetTitle">
+            <div class="modal-head">
+                <div class="modal-title" id="exportSheetTitle" data-i18n>Export</div>
+                <button type="button" class="modal-x" data-action="closeExportSheet" aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+            </div>
+            <div class="modal-body q-sheet-list">
+                <button type="button" class="cs-menu-item q-out" data-action="exportPDF" data-sheet><svg class="ic" aria-hidden="true"><use href="#i-quote"/></svg> <span data-i18n>PDF</span> <span class="cs-menu-note">.pdf · .html</span></button>
+                <button type="button" class="cs-menu-item q-out" data-action="exportXLSX" data-sheet><svg class="ic" aria-hidden="true"><use href="#i-sheet"/></svg> <span data-i18n>Excel</span> <span class="cs-menu-note">.xlsx</span></button>
+                <button type="button" class="cs-menu-item q-out" data-action="exportImage" data-sheet><svg class="ic" aria-hidden="true"><use href="#i-image"/></svg> <span data-i18n>Image</span> <span class="cs-menu-note">.png</span></button>
+                <button type="button" class="cs-menu-item q-out" data-action="sendEmail" data-sheet><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg> <span data-i18n>Email</span></button>
+                <button type="button" class="cs-menu-item q-out" data-action="openInFiles" data-sheet><svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg> <span data-i18n>Open in Files</span> <span class="cs-menu-note">PDF</span></button>
+                <div class="cs-menu-div"></div>
+                <button type="button" class="cs-menu-item" data-action="printCatalog" data-sheet><svg class="ic" aria-hidden="true"><use href="#i-printer"/></svg> <span data-i18n>Price list</span> <span class="cs-menu-note">.pdf</span></button>
+                <p class="q-hint q-sheet-empty" id="exportEmpty" data-i18n>Add an item first: the quotation exports once it has one.</p>
+            </div>
+        </div>
     </div>
 
     <!-- Catalog browser: category rail + searchable product cards. Business
@@ -1513,9 +1642,17 @@
         }
 
         function loadState() {
-            const saved = localStorage.getItem('quoteConfig');
+            let saved = null;
+            try { saved = localStorage.getItem('quoteConfig'); } catch (e) { /* storage blocked: start empty */ }
             if (saved) {
-                const parsed = JSON.parse(saved);
+                let parsed;
+                try { parsed = JSON.parse(saved); } catch (e) { console.warn('Quote: the saved draft could not be read', e); return; }
+                mergeDraft(parsed);
+            }
+        }
+        // A saved draft (from storage, or a file Download a copy wrote) over the defaults.
+        function mergeDraft(parsed) {
+            if (parsed) {
                 // We merge saved state on top of the default config
                 const target = appState.config.targetCurrency;
                 appState.config = { ...appState.config, ...parsed.config };
@@ -1638,11 +1775,38 @@
             renderFiscalBox();
         }
 
-        function saveState() {
-            // Persist a lean subset (skip transient rates / logo data-URI / editing flag).
-            const { rates, ratesOk, ratesDate, fxLive, editingId, config, ...rest } = appState;
+        // What is kept of the quote: a lean subset (no transient rates, logo data-URI, editing flag or example).
+        function draftPayload() {
+            const { rates, ratesOk, ratesDate, fxLive, editingId, demo, config, ...rest } = appState;
             const { logoData, logoAspect, ...cfg } = config;
-            localStorage.setItem('quoteConfig', JSON.stringify({ ...rest, config: cfg }));
+            return { ...rest, config: cfg };
+        }
+        // Writes the draft to this browser. True when it was written. The example quote is never written
+        // (the draft from before it stays as it was), and a refused write is shown with a way out
+        // (storeFail: Download a copy, Try again) instead of failing silently.
+        let saveFailed = false;
+        function saveState() {
+            if (appState.demo) return true;
+            let ok = true;
+            try { localStorage.setItem('quoteConfig', JSON.stringify(draftPayload())); }
+            catch (e) { ok = false; console.warn('Quote: could not save', e); }
+            if (ok !== !saveFailed) {
+                saveFailed = !ok;
+                const a = document.getElementById('storeFail'), b = document.getElementById('saveFail');
+                if (a) a.hidden = ok;
+                if (b) b.hidden = ok;
+            }
+            return ok;
+        }
+        // The draft as a file: what this browser would keep, for when it will not (or to move it). Load config reads it back.
+        function downloadDraft() {
+            const file = { appType: 'carino_quote_draft', version: 1, saved: new Date().toISOString(), draft: draftPayload() };
+            const blob = new Blob([JSON.stringify(file, null, 2)], { type: 'application/json' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'quote-' + (String((appState.meta || {}).quoteNo || localDay(Date.now())).replace(/[^\w.-]+/g, '_')) + '.json';
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(a.href), 1000);
         }
 
         function setupUI() {
@@ -1706,6 +1870,22 @@
                 renderTable();
                 saveState();
             };
+
+            // Issuer (Branding and layout): the name, website and logo the quotation and every file carry.
+            const qo = document.getElementById('q-org'), qs = document.getElementById('q-site');
+            if (qo) { qo.value = appState.config.orgName || ''; qo.oninput = () => { appState.config.orgName = qo.value; document.getElementById('print-org-name').innerText = qo.value; saveState(); }; }
+            if (qs) {
+                qs.value = appState.config.url || '';
+                qs.oninput = () => {
+                    const v = qs.value.trim(), ok = !v || /^https?:\/\/[^\s/]+\.[^\s]+$/i.test(v);
+                    fieldError('q-site', 'q-site-err', ok ? '' : t('Type a web address that starts with https://'));
+                    if (!ok) return;
+                    appState.config.url = v; saveState(); renderTable();
+                };
+            }
+            renderLogoThumb();
+            const tm = document.getElementById('q-terms');
+            if (tm) { tm.value = appState.config.terms || ''; tm.placeholder = t('E.g. Payment is due within 15 days of invoice.'); tm.oninput = () => { appState.config.terms = tm.value; saveState(); renderTable(); }; }
 
             // Quotation meta (client / quote # / valid-until)
             if (!appState.meta) appState.meta = { client: '', quoteNo: '', validUntil: '' };
@@ -1777,6 +1957,22 @@
             reader.onload = async (event) => {
                 try {
                     const json = JSON.parse(event.target.result);
+
+                    // A copy of a draft (Settings › Download a copy): the quote comes back as it was saved.
+                    if (json && json.appType === 'carino_quote_draft' && json.draft && typeof json.draft === 'object') {
+                        if (appState.demo) exitExample();
+                        appState.items = Array.isArray(json.draft.items) ? json.draft.items.filter(i => i && typeof i === 'object' && typeof i.desc === 'string') : [];
+                        mergeDraft(json.draft);
+                        mergeCustomDictionary();
+                        saveState();
+                        setupUI();
+                        applyStaticI18n();
+                        updatePlaceholders();
+                        renderTable();
+                        fetchRates().then(renderTable);
+                        catToast('✓ ' + t('Quote opened'));
+                        return;
+                    }
 
                     // Use the shared apply function
                     applyConfig(json);
@@ -1913,6 +2109,8 @@
         function fillFromCatalog(idx) {
             const it = appState.catalog[idx];
             if (!it) return;
+            appState.editingId = null;
+            clearForm();
             document.getElementById('description').value = it.description || '';
             document.getElementById('price').value = it.price == null ? '' : it.price;
             document.getElementById('quantity').value = 1;
@@ -1921,9 +2119,10 @@
             document.getElementById('link').value = it.link || '';
             document.getElementById('notes').value = it.note || '';
             document.getElementById('remove-vat').checked = it.vatStripped || false;
+            const c = document.getElementById('item-category'); if (c) c.value = it.category || '';
             catPending = { desc: it.description || '', cat: QuoteCatalog.stamp() };
             closeCatalog();
-            document.getElementById('description').focus();
+            openItemDialog('Add item');
         }
 
         // "+" button: add straight to the quote (qty 1) and keep the browser open
@@ -1937,6 +2136,7 @@
                 currency: it.currency || appState.config.targetCurrency,
                 provider: it.provider || '', link: it.link || '',
                 note: it.note || '', stripVat: it.vatStripped || false,
+                category: it.category || undefined,
                 cat: QuoteCatalog.stamp()
             });
             saveState();
@@ -1955,23 +2155,39 @@
         }
 
         let catPending = null;   // the catalog stamp of the card that last filled the form
+        let catPendingCategory = '';
+        // Inline errors under the item editor's fields (never colour alone: ✖, text and aria-invalid).
+        function fieldError(inputId, errId, msg) {
+            const inp = document.getElementById(inputId), err = document.getElementById(errId);
+            if (inp && inp.setAttribute) { if (msg) inp.setAttribute('aria-invalid', 'true'); else inp.removeAttribute('aria-invalid'); }
+            if (err) { err.textContent = msg || ''; err.hidden = !msg; }
+        }
         function handleUpsert() {
-            const desc = document.getElementById('description').value;
-            const price = parseFloat(document.getElementById('price').value);
+            const desc = String(document.getElementById('description').value || '').trim();
+            const priceRaw = String(document.getElementById('price').value == null ? '' : document.getElementById('price').value).trim();
+            const price = parseFloat(priceRaw);
             const qty = parseFloat(document.getElementById('quantity').value) || 1;
 
             // 0 is a price: catalogs have items at no charge.
-            if (!desc || isNaN(price) || price < 0) return alert(t('Description and a price of 0 or more are required'));
-
+            fieldError('description', 'desc-err', desc ? '' : t('Type a description.'));
+            fieldError('price', 'price-err', priceRaw !== '' && !isNaN(price) && price >= 0 ? '' : t('Type a price of 0 or more.'));
+            if (!desc || isNaN(price) || price < 0) {
+                const bad = document.getElementById(!desc ? 'description' : 'price');
+                if (bad && bad.focus) bad.focus();
+                return false;
+            }
+            const link = String(document.getElementById('link').value || '').trim();
             const itemData = {
-                id: appState.editingId || Date.now(),
+                id: appState.editingId || nextId(),
                 desc, price, qty,
                 currency: document.getElementById('item-currency').value,
                 provider: document.getElementById('provider').value,
-                link: document.getElementById('link').value,
+                link: QuoteCatalog.safeLink(link) ? link : '',
                 note: document.getElementById('notes').value,
                 stripVat: document.getElementById('remove-vat').checked
             };
+            const category = String((document.getElementById('item-category') || {}).value || '').trim();
+            if (category) itemData.category = category;
             const prev = appState.editingId && appState.items.find(i => i.id === appState.editingId);
             if (catPending && catPending.desc === desc) itemData.cat = catPending.cat;
             else if (prev && prev.cat && prev.desc === desc) itemData.cat = prev.cat;
@@ -1980,56 +2196,96 @@
             if (appState.editingId) {
                 const index = appState.items.findIndex(i => i.id === appState.editingId);
                 if (index !== -1) appState.items[index] = itemData;
-                cancelEdit();
             } else {
                 appState.items.push(itemData);
-                clearForm();
             }
+            appState.editingId = null;
+            clearForm();
+            closeItemDialog(true);
             saveState();
             renderTable();
             fetchMissingRates();
+            return true;
+        }
+
+        // The item editor: a dialog on wide screens, the whole screen on a phone (quote.css).
+        function openItemDialog(title) {
+            const dlg = document.getElementById('itemDlg');
+            const h = document.getElementById('itemDlgTitle');
+            if (h) { h.dataset.i18nKey = title; h.textContent = t(title); }
+            const dl = document.getElementById('item-cats');
+            if (dl) dl.innerHTML = [...new Set((appState.catalog || []).map(c => c.category).filter(Boolean))].map(c => `<option value="${escapeAttr(c)}"></option>`).join('');
+            if (!dlg || !dlg.isConnected) return;
+            if (window.CarinoUI && CarinoUI.modal && !CarinoUI.modal.isOpen(dlg)) CarinoUI.modal.open(dlg, { initialFocus: document.getElementById('description') });
+            else dlg.hidden = false;
+            setTimeout(() => { const d = document.getElementById('description'); if (d && d.focus) d.focus(); }, 30);
+        }
+        function closeItemDialog(saved) {
+            const dlg = document.getElementById('itemDlg');
+            if (!saved) { appState.editingId = null; catPending = null; clearForm(); }
+            if (!dlg) return;
+            if (window.CarinoUI && CarinoUI.modal && CarinoUI.modal.isOpen(dlg)) CarinoUI.modal.close(dlg); else dlg.hidden = true;
+        }
+        function newItem() {
+            appState.editingId = null;
+            catPending = null;
+            clearForm();
+            openItemDialog('Add item');
         }
 
         function loadItemForEdit(id) {
             const item = appState.items.find(i => i.id === id);
             if(!item) return;
             appState.editingId = id;
+            clearForm();
             document.getElementById('description').value = item.desc;
             document.getElementById('price').value = item.price;
             document.getElementById('quantity').value = item.qty || 1;
             document.getElementById('item-currency').value = ensureCurrency(item.currency);
-            document.getElementById('provider').value = item.provider;
-            document.getElementById('link').value = item.link;
-            document.getElementById('notes').value = item.note;
-            document.getElementById('remove-vat').checked = item.stripVat;
-
-            document.getElementById('edit-indicator').style.display = 'flex';
-            const btn = document.getElementById('btn-add-update');
-            btn.dataset.i18nKey = 'Update Item'; // keep applyStaticI18n in sync
-            btn.innerText = t('Update Item');
-            btn.classList.remove('btn-primary');
-            btn.classList.add('btn-warning');
+            document.getElementById('provider').value = item.provider || '';
+            document.getElementById('link').value = item.link || '';
+            document.getElementById('notes').value = item.note || '';
+            document.getElementById('remove-vat').checked = !!item.stripVat;
+            const c = document.getElementById('item-category'); if (c) c.value = item.category || '';
+            const more = document.getElementById('itemMore'); if (more) more.open = !!(item.provider || item.link || item.note);
+            openItemDialog('Edit item');
         }
 
-        function cancelEdit() {
-            appState.editingId = null;
-            clearForm();
-            document.getElementById('edit-indicator').style.display = 'none';
-            const btn = document.getElementById('btn-add-update');
-            btn.dataset.i18nKey = 'Add Item'; // keep applyStaticI18n in sync
-            btn.innerText = t('Add Item');
-            btn.classList.remove('btn-warning');
-            btn.classList.add('btn-primary');
+        function cancelEdit() { closeItemDialog(false); }
+
+        // A copy right under the original, so the row being copied stays in view.
+        function duplicateItem(id) {
+            const i = appState.items.findIndex(x => x.id === id);
+            if (i < 0) return;
+            const copy = JSON.parse(JSON.stringify(appState.items[i]));
+            copy.id = nextId();
+            appState.items.splice(i + 1, 0, copy);
+            saveState();
+            renderTable();
         }
 
+        // Remove at once, with Undo: the item and its place come back exactly as they were.
+        let lastRemoved = null;
         function deleteItem(id, event) {
-            event.stopPropagation();
-            if(confirm(t('Remove this item?'))) {
-                appState.items = appState.items.filter(i => i.id !== id);
-                if(appState.editingId === id) cancelEdit();
-                saveState();
-                renderTable();
-            }
+            if (event && event.stopPropagation) event.stopPropagation();
+            const index = appState.items.findIndex(i => i.id === id);
+            if (index < 0) return;
+            const [item] = appState.items.splice(index, 1);
+            if (appState.editingId === id) cancelEdit();
+            lastRemoved = { item, index };
+            saveState();
+            renderTable();
+            const bar = document.getElementById('undoBar'), txt = document.getElementById('undoText');
+            if (txt) txt.textContent = t('Removed') + ': ' + item.desc;
+            if (bar) { bar.hidden = false; clearTimeout(deleteItem._t); deleteItem._t = setTimeout(() => { bar.hidden = true; lastRemoved = null; }, 10000); }
+        }
+        function undoRemove() {
+            if (!lastRemoved) return;
+            appState.items.splice(Math.min(lastRemoved.index, appState.items.length), 0, lastRemoved.item);
+            lastRemoved = null;
+            const bar = document.getElementById('undoBar'); if (bar) bar.hidden = true;
+            saveState();
+            renderTable();
         }
 
         function clearForm() {
@@ -2040,10 +2296,16 @@
             document.getElementById('link').value = "";
             document.getElementById('notes').value = "";
             document.getElementById('remove-vat').checked = false;
+            const c = document.getElementById('item-category'); if (c) c.value = '';
+            const ic = document.getElementById('item-currency'); if (ic && appState.config) ic.value = ensureCurrency(appState.config.targetCurrency);
+            fieldError('description', 'desc-err', '');
+            fieldError('price', 'price-err', '');
         }
 
         // Reset is the one action with no undo, so it confirms in a modal.
         function resetAll() {
+            const s = document.getElementById('settingsDlg');
+            if (s && window.CarinoUI && CarinoUI.modal && CarinoUI.modal.isOpen(s)) CarinoUI.modal.close(s);
             document.getElementById('resetDlg').hidden = false;
             document.getElementById('resetRun').focus();
         }
@@ -2173,86 +2435,138 @@
             img.src = src;
         }
 
-        function getRate(from, to) {
-            const r = rateOf(from, to);
-            return r == null ? 1 : r;
+        function renderLogoThumb() {
+            const th = document.getElementById('logoThumb'), clr = document.getElementById('logoClear');
+            if (!th || !th.isConnected) return;
+            const src = appState.config.logo;
+            if (src) { th.src = src; th.hidden = false; } else { th.removeAttribute('src'); th.hidden = true; }
+            if (clr) clr.disabled = !src;
+        }
+        // A logo from a file: kept as a data: URL in this browser (with the draft), so it needs no server.
+        function setLogoFile(file) {
+            if (!file) return;
+            const err = (m) => { const e = document.getElementById('logo-err'); if (e) { e.textContent = m; e.hidden = !m; } };
+            if (!/^image\/(png|jpeg|webp|svg\+xml)$/.test(file.type)) return err(t('Choose a PNG, JPEG, WebP or SVG image.'));
+            if (file.size > 300 * 1024) return err(t('That image is over 300 KB. Choose a smaller one.'));
+            err('');
+            const fr = new FileReader();
+            fr.onload = () => {
+                appState.config.logo = String(fr.result);
+                if (!saveState()) { /* shown by saveState; the logo still shows on this page */ }
+                setupUI();
+                renderTable();
+            };
+            fr.readAsDataURL(file);
+        }
+        function clearLogo() {
+            appState.config.logo = null;
+            saveState();
+            setupUI();
+            renderTable();
         }
 
-        const PHONE_TABLE = window.matchMedia('(max-width: 640px)');
-        PHONE_TABLE.addEventListener('change', () => renderTable());
+        // The quote's numbers, from quote-calc.js: the one calculation every view and file reads.
+        function calc() {
+            return QuoteCalc.compute({ items: appState.items, vatRate: appState.config.vatRate, target: appState.config.targetCurrency, rateOf });
+        }
+        const money = (n) => QuoteCalc.money(n);
+
+        // A category's outline icon in the editor's item list; a neutral box when nothing matches.
+        const CAT_ICONS = [
+            [/wi-?fi|wireless|inal[aá]mbr|access point|punto de acceso/i, 'wifi'],
+            [/network|redes?\b|rede\b|switch|lan\b|cabl/i, 'network'],
+            [/dicom|medical|m[eé]dic|pacs|imaging|salud|health|retina/i, 'medical'],
+            [/secur|segur|vpn|firewall|backup|respaldo/i, 'shield'],
+            [/server|servidor|storage|almacen|nas\b/i, 'server'],
+            [/cloud|nube|infra|hosting|self-hosted/i, 'cloud'],
+            [/web|develop|desarrollo|software|app\b|apps\b/i, 'code'],
+            [/licen|subscri|suscrip|plan\b|plans\b/i, 'key'],
+            [/install|instal|setup|repair|repara|mainten|manten|mounting/i, 'tool'],
+            [/support|soporte|suporte|help|hour|hora/i, 'support'],
+            [/consult|asesor|training|capacita|advis/i, 'chat'],
+            [/hardware|equipo|device|dispositivo|computer|comput|monitor|laptop/i, 'monitor'],
+        ];
+        function catIcon(category) {
+            const c = String(category || '');
+            const hit = c && CAT_ICONS.find(([re]) => re.test(c));
+            return hit ? hit[1] : '';
+        }
+        const svgUse = (id) => `<svg class="ic" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+
+        // A date input's YYYY-MM-DD in this browser's language ("Jan 14, 2027"); the raw value when it is not a date.
+        function fmtDay(v) {
+            const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(v || ''));
+            if (!m) return String(v || '');
+            const d = new Date(+m[1], +m[2] - 1, +m[3]);
+            try { return d.toLocaleDateString(document.documentElement.lang || undefined, { year: 'numeric', month: 'short', day: 'numeric' }); }
+            catch (e) { return v; }
+        }
+        // A money amount for the editor, with the currency's symbol where the browser knows one.
+        function fmtMoney(n, cur) {
+            try { return new Intl.NumberFormat(document.documentElement.lang || undefined, { style: 'currency', currency: cur, minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n); }
+            catch (e) { return money(n) + ' ' + cur; }
+        }
+
         function renderTable() {
             const tbody = document.querySelector('#quoteTable tbody');
             const tfoot = document.querySelector('#quoteTable tfoot');
             tbody.innerHTML = '';
 
-            // No items yet: the short hero stands in for an empty page, and the
-            // exports that need a quotation wait for one.
+            // No items yet: the introduction stands over a blank sheet, and the exports that need a quotation wait for one.
             const empty = !appState.items.length;
-            document.getElementById('quoteHero').hidden = !empty;
-            document.getElementById('paper').hidden = empty;
-            document.getElementById('paneToggle').hidden = empty;
+            document.getElementById('quoteHero').hidden = !empty || !!appState.demo;
             document.querySelectorAll('.q-out').forEach(b => { b.disabled = empty; });
+            const ee = document.getElementById('exportEmpty'); if (ee) ee.hidden = !empty;
 
             const targetCurr = appState.config.targetCurrency, cur = escapeHtml(targetCurr);
             const vatPct = appState.config.vatRate || 0;
-            let subtotal = 0;
+            const r = calc();
 
-            appState.items.forEach(item => {
-                const qty = item.qty || 1;
-                const rate = getRate(item.currency, targetCurr);
-                const netUnitSrc = item.stripVat ? item.price / (1 + (vatPct/100)) : item.price;  // normalise to ex-VAT
-                const netUnit = netUnitSrc * rate;                                                 // in target currency
-                const lineNet = netUnit * qty;
-                subtotal += lineNet;
-
+            r.lines.forEach(({ item, qty, netUnit, lineNet }) => {
                 const showOrig = (item.currency !== targetCurr) || item.stripVat;
                 const origNote = showOrig
-                    ? `<div style="font-size:0.72em;color:#9ca3af;">${item.price.toFixed(2)} ${escapeHtml(item.currency)}${item.stripVat ? ' ' + escapeHtml(t('incl. VAT')) : ''}</div>`
+                    ? `<span class="pp-orig">${money(item.price)} ${escapeHtml(item.currency)}${item.stripVat ? ' ' + escapeHtml(t('incl. VAT')) : ''}</span>`
                     : '';
-
+                const link = QuoteCatalog.safeLink(item.link);
+                const sub = [item.note ? escapeHtml(item.note) : '',
+                    [item.provider ? escapeHtml(item.provider) : '', link ? `<a href="${escapeAttr(item.link)}" target="_blank" rel="noopener" class="provider-link">${escapeHtml(t('Link'))} ↗</a>` : ''].filter(Boolean).join(' · ')].filter(Boolean);
                 const tr = document.createElement('tr');
                 tr.onclick = () => loadItemForEdit(item.id);
                 tr.innerHTML = `
-                    <td class="center" style="font-weight:600;">${qty}</td>
-                    <td><strong>${escapeHtml(item.desc)}</strong>${item.note ? `<span class="note">${escapeHtml(item.note)}</span>` : ''}${item.provider ? `<span class="note q-prov-inline">${escapeHtml(item.provider)}</span>` : ''}<span class="note q-prov-inline">${qty} × ${netUnit.toFixed(2)} ${cur}</span></td>
-                    <td>
-                        <div>${escapeHtml(item.provider || '-')}</div>
-                        ${QuoteCatalog.safeLink(item.link) ? `<a href="${escapeAttr(item.link)}" target="_blank" rel="noopener" class="provider-link">${escapeHtml(t('Link'))} ↗</a>` : ''}
-                    </td>
-                    <td class="numeric">${netUnit.toFixed(2)} ${cur}${origNote}</td>
-                    <td class="numeric"><strong>${lineNet.toFixed(2)} ${cur}</strong></td>
-                    <td class="delete-col">
-                        <button class="q-del" style="color:var(--err); background:none; border:none; cursor:pointer; font-size:1.2em;">&times;</button>
-                    </td>
-                `;
-                // The row opens the item for editing; the link and × must not.
-                const link = tr.querySelector('.provider-link');
-                if (link) link.onclick = (e) => e.stopPropagation();
-                tr.querySelector('.q-del').onclick = (e) => deleteItem(item.id, e);
+                    <td><span class="pp-desc">${escapeHtml(item.desc)}</span>${sub.map(s => `<span class="pp-sub">${s}</span>`).join('')}</td>
+                    <td class="center num">${qty}</td>
+                    <td class="numeric">${money(netUnit)}${origNote}</td>
+                    <td class="numeric"><strong>${money(lineNet)}</strong></td>`;
+                // The row opens the item for editing; its link must not.
+                const a = tr.querySelector('.provider-link');
+                if (a) a.onclick = (e) => e.stopPropagation();
                 tbody.appendChild(tr);
             });
+            if (empty) {
+                const tr = document.createElement('tr');
+                tr.className = 'pp-empty';
+                tr.innerHTML = `<td colspan="4">${escapeHtml(t('No items yet. Add one, or pick from the catalog.'))}</td>`;
+                tbody.appendChild(tr);
+            }
 
-            const vatAmount = subtotal * (vatPct/100);
-            const total = subtotal + vatAmount;
-            // Phones drop the Details and Unit columns (provider and "qty × unit" move under the
-            // description), so the totals' label spans two columns there.
-            const lab = PHONE_TABLE.matches ? 2 : 4;
             tfoot.innerHTML = `
-                <tr class="sub"><td colspan="${lab}" style="text-align:right; color:var(--pp-muted);">${escapeHtml(t('Subtotal'))}</td>
-                    <td class="numeric">${subtotal.toFixed(2)} ${cur}</td><td></td></tr>
-                <tr><td colspan="${lab}" style="text-align:right; color:var(--pp-muted);">${escapeHtml(t('VAT'))} (${vatPct}%)</td>
-                    <td class="numeric">${vatAmount.toFixed(2)} ${cur}</td><td></td></tr>
-                <tr class="grand" style="font-weight:bold;"><td colspan="${lab}" style="text-align:right;">${escapeHtml(t('TOTAL (Inc. VAT)'))}</td>
-                    <td class="numeric" style="color:var(--pp-primary);">${total.toFixed(2)} ${cur}</td><td></td></tr>
-            `;
+                <tr class="sub"><td colspan="2"></td><td class="pp-lab">${escapeHtml(t('Subtotal'))}</td><td class="numeric">${money(r.subtotal)} ${cur}</td></tr>
+                <tr><td colspan="2"></td><td class="pp-lab">${escapeHtml(t('VAT'))} (${vatPct}%)</td><td class="numeric">${money(r.vat)} ${cur}</td></tr>
+                <tr class="grand pp-grand"><td colspan="4"><div class="pp-total"><span class="pp-total-l">${escapeHtml(t('Total (incl. VAT)'))}</span><span class="pp-total-v">${money(r.total)} ${cur}</span></div></td></tr>`;
 
-            document.getElementById('print-date').innerText = `${t('Date')}: ${new Date().toLocaleDateString()}`;
             const meta = appState.meta || {};
-            const metaLines = [];
-            if (meta.quoteNo) metaLines.push(`${escapeHtml(t('Quote #'))}: ${escapeHtml(meta.quoteNo)}`);
-            if (meta.validUntil) metaLines.push(`${escapeHtml(t('Valid Until'))}: ${escapeHtml(meta.validUntil)}`);
-            const pm = document.getElementById('print-meta'); if (pm) pm.innerHTML = metaLines.join('<br>');
+            const pn = document.getElementById('print-no'); if (pn) pn.textContent = meta.quoteNo || '';
+            const metaRows = [[t('Issued'), fmtDay(localDay(Date.now()))]];
+            if (meta.validUntil) metaRows.push([t('Valid until'), fmtDay(meta.validUntil)]);
+            const pm = document.getElementById('print-meta');
+            if (pm) pm.innerHTML = metaRows.map(([k, v]) => `<dt>${escapeHtml(k)}</dt><dd>${escapeHtml(v)}</dd>`).join('');
             const bt = document.getElementById('print-billto'); if (bt) bt.innerHTML = meta.client ? `<b>${escapeHtml(t('Bill To'))}</b>${escapeHtml(meta.client)}` : '';
+            const site = String(appState.config.url || '').replace(/^https?:\/\//i, '').replace(/\/$/, '');
+            const ps = document.getElementById('print-site'); if (ps) ps.textContent = site;
+            const pd = document.getElementById('print-date'); if (pd) pd.textContent = meta.quoteNo || '';
+            const terms = termsText();
+            const pt = document.getElementById('print-terms');
+            if (pt) pt.innerHTML = terms ? `<b>${escapeHtml(t('Payment terms'))}</b><p>${escapeHtml(terms)}</p>` : '';
 
             const pf = document.getElementById('print-fiscal');
             if (pf) {
@@ -2273,8 +2587,54 @@
                 pq.innerHTML = q ? `<img src="${qrPng(q.url, 240)}" alt="${escapeAttr(q.url)}" width="96" height="96"><span>${escapeHtml(q.caption)}</span>` : '';
                 renderQrHint(q);
             }
+            renderItemList(r);
+            renderSummaries(r);
             renderRatesWarning();
             renderRatesBox();
+            if (window.QuoteUI) QuoteUI.afterRender();
+        }
+
+        // The editor's item list: icon, title, quantity × unit, amount and a ⋮ menu per row.
+        function renderItemList(r) {
+            const list = document.getElementById('itemList');
+            if (!list || !list.isConnected) return;
+            const target = appState.config.targetCurrency;
+            list.innerHTML = r.lines.map(({ item, qty, netUnit, lineNet, rateKnown }) => {
+                const ic = catIcon(item.category);
+                const label = `${item.desc} — ${qty} × ${fmtMoney(netUnit, target)} = ${fmtMoney(lineNet, target)}`;
+                return `<li class="q-row" data-id="${escapeAttr(item.id)}">
+                    <button type="button" class="q-item-main" data-row-edit aria-label="${escapeAttr(t('Edit') + ': ' + label)}">
+                        <span class="q-cat-ic${ic ? '' : ' neutral'}">${svgUse('c-' + (ic || 'box'))}</span>
+                        <span class="q-item-t" translate="no">${escapeHtml(item.desc)}</span>
+                        <span class="q-item-s" translate="no">${qty} × ${escapeHtml(fmtMoney(netUnit, target))}${rateKnown ? '' : ` <span class="q-item-warn" title="${escapeAttr(t('No exchange rate for') + ' ' + item.currency)}">⚠ 1:1</span>`}</span>
+                        <span class="q-item-a" translate="no">${escapeHtml(fmtMoney(lineNet, target))}</span>
+                    </button>
+                    <button type="button" class="q-icon-btn" data-row-menu aria-haspopup="true" aria-expanded="false" aria-label="${escapeAttr(t('Actions for') + ' ' + item.desc)}">${svgUse('dots-v')}</button>
+                </li>`;
+            }).join('');
+            const n = r.lines.length;
+            const cnt = document.getElementById('itemCount'); if (cnt) cnt.textContent = n;
+            const em = document.getElementById('itemsEmpty'); if (em) em.hidden = n > 0;
+        }
+
+        // The rail's total, the tax summary, the phone's details card and its totals under the preview.
+        function renderSummaries(r) {
+            const target = appState.config.targetCurrency, meta = appState.meta || {};
+            const set = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+            set('railTotal', fmtMoney(r.total, target));
+            set('railCur', target);
+            set('taxSummary', `${target} · ${appState.config.vatRate || 0}% ${t('VAT')}`);
+            set('sumClient', meta.client || t('No client yet'));
+            set('sumMeta', [meta.quoteNo, meta.validUntil ? t('Valid') + ' ' + fmtDay(meta.validUntil) : ''].filter(Boolean).join(' · '));
+            const ms = document.getElementById('mobileSum');
+            if (ms) ms.innerHTML = `<dt>${escapeHtml(t('Subtotal'))}</dt><dd>${escapeHtml(fmtMoney(r.subtotal, target))}</dd>
+                <dt>${escapeHtml(t('VAT'))} (${r.vatRate}%)</dt><dd>${escapeHtml(fmtMoney(r.vat, target))}</dd>
+                <dt class="q-msum-t">${escapeHtml(t('Total'))}</dt><dd class="q-msum-t">${escapeHtml(fmtMoney(r.total, target))} ${escapeHtml(target)}</dd>`;
+        }
+
+        // Payment terms: optional, the issuer's own words (never filled in for them).
+        function termsText() {
+            return String(appState.config.terms || '').trim();
         }
         // The optional QR code: the active catalog's link, the org's website, or any https link.
         function qrTarget() {
@@ -2315,31 +2675,25 @@
             const targetCurr = appState.config.targetCurrency;
             const vatPct = appState.config.vatRate;
 
-            let subtotal = 0;
-            const data = appState.items.map(i => {
-                const qty = i.qty || 1;
-                const rate = getRate(i.currency, targetCurr);
-                const netUnitSrc = i.stripVat ? i.price / (1 + (vatPct/100)) : i.price;
-                const netUnit = netUnitSrc * rate;
-                const lineNet = netUnit * qty;
-                subtotal += lineNet;
-                return {
-                    [t('Qty')]: qty,
-                    [t('Description')]: i.desc,
-                    [t('Provider')]: i.provider,
-                    "URL": i.link,
-                    [t('Price')]: i.price,
-                    [t('Currency')]: i.currency,
-                    [`${t('Unit (net)')} (${targetCurr})`]: +netUnit.toFixed(2),
-                    [`${t('Amount (net)')} (${targetCurr})`]: +lineNet.toFixed(2)
-                };
-            });
+            const r = calc();
+            const subtotal = r.subtotal;
+            const data = r.lines.map(({ item: i, qty, netUnit, lineNet }) => ({
+                [t('Qty')]: qty,
+                [t('Description')]: i.desc,
+                [t('Provider')]: i.provider,
+                "URL": i.link,
+                [t('Price')]: i.price,
+                [t('Currency')]: i.currency,
+                [`${t('Unit (net)')} (${targetCurr})`]: +netUnit.toFixed(2),
+                [`${t('Amount (net)')} (${targetCurr})`]: +lineNet.toFixed(2)
+            }));
             const vatAmount = subtotal * (vatPct/100);
             data.push({},
                 { [t('Description')]: t('Subtotal'), [`${t('Amount (net)')} (${targetCurr})`]: +subtotal.toFixed(2) },
                 { [t('Description')]: `${t('VAT')} (${vatPct}%)`, [`${t('Amount (net)')} (${targetCurr})`]: +vatAmount.toFixed(2) },
-                { [t('Description')]: t('TOTAL (Inc. VAT)'), [`${t('Amount (net)')} (${targetCurr})`]: +(subtotal + vatAmount).toFixed(2) }
+                { [t('Description')]: t('Total (incl. VAT)'), [`${t('Amount (net)')} (${targetCurr})`]: +(subtotal + vatAmount).toFixed(2) }
             );
+            if (termsText()) data.push({}, { [t('Description')]: t('Payment terms') + ': ' + termsText() });
             if (fxLine()) data.push({}, { [t('Description')]: fxLine() });
             if (QuoteCatalog.revisionLine(appState.items)) data.push({ [t('Description')]: QuoteCatalog.revisionLine(appState.items) });
             if (disclaimerText()) data.push({}, { [t('Description')]: disclaimerText() });
@@ -2362,13 +2716,12 @@
             el.classList.add('snapshot-mode');
             // Laid out at desktop width in the clone, so the PNG is the same page
             // on any device instead of a phone-wide strip with the table cut off.
-            html2canvas(el, { useCORS: true, scale: 2, windowWidth: 1000, width: 900, onclone: d => {
+            // Laid out at the sheet's own width (780px, no zoom) in a wide clone, so the PNG is the same page on any device.
+            html2canvas(el, { useCORS: true, scale: 2, windowWidth: 1440, width: 780, onclone: d => {
                 const p = d.getElementById('paper');
-                Object.assign(p.style, { width: '900px', maxWidth: '900px', padding: '44px', minHeight: '800px' });
-                // The clone is laid out at desktop width: the Details column is back, so the totals span 4.
-                d.querySelectorAll('#quoteTable tfoot td[colspan]').forEach(td => { td.colSpan = 4; });
-                const s = d.querySelector('.q-table-scroll');
-                if (s) Object.assign(s.style, { overflow: 'visible', margin: '20px 0 0', padding: '0' });
+                p.style.setProperty('--q-zoom', '1');
+                Object.assign(p.style, { zoom: '1', width: '780px', maxWidth: '780px', boxShadow: 'none' });
+                const ws = d.getElementById('qws'); if (ws) ws.setAttribute('data-view', 'preview');
             } }).then(canvas => {
                 const link = document.createElement('a');
                 link.download = 'quote.png';
@@ -2395,24 +2748,25 @@
             const targetCurr = appState.config.targetCurrency;
             const vatPct = appState.config.vatRate;
             const meta = appState.meta || {};
-            const lines = [`${t('Date')}: ${new Date().toLocaleDateString()}`];
+            const issued = fmtDay(localDay(Date.now()));
+            // `lines`: the plain header lines, for any reader of the older model.
+            const lines = [`${t('Issued')}: ${issued}`];
             if (meta.quoteNo)    lines.push(`${t('Quote #')}: ${meta.quoteNo}`);
-            if (meta.validUntil) lines.push(`${t('Valid Until')}: ${meta.validUntil}`);
+            if (meta.validUntil) lines.push(`${t('Valid Until')}: ${fmtDay(meta.validUntil)}`);
             if (meta.client)     lines.push(`${t('Bill To')}: ${meta.client}`);
+            const dates = [[t('Issued'), issued]];
+            if (meta.validUntil) dates.push([t('Valid until'), fmtDay(meta.validUntil)]);
             const fis = fiscalCard();
             const fisHead = fis ? (fis.label || fis.country || '') : '';
-            let subtotal = 0;
-            const rows = appState.items.map(i => {
-                const qty = i.qty || 1;
-                const rate = getRate(i.currency, targetCurr);
-                const netUnitSrc = i.stripVat ? i.price / (1 + (vatPct/100)) : i.price;
-                const netUnit = netUnitSrc * rate;
-                const lineNet = netUnit * qty;
-                subtotal += lineNet;
-                return [qty, i.desc, i.provider || '', QuoteCatalog.safeLink(i.link), `${netUnit.toFixed(2)} ${targetCurr}`, `${lineNet.toFixed(2)} ${targetCurr}`];
-            });
-            const vatAmount = subtotal * (vatPct/100);
-            const total = subtotal + vatAmount;
+            const r = calc();
+            const subtotal = r.subtotal, vatAmount = r.vat, total = r.total;
+            const rows = r.lines.map(({ item: i, qty, netUnit, lineNet }) =>
+                [qty, i.desc, i.provider || '', QuoteCatalog.safeLink(i.link), `${money(netUnit)} ${targetCurr}`, `${money(lineNet)} ${targetCurr}`]);
+            // The same rows as the new sheet draws them: what is under each description, and the price before conversion.
+            const details = r.lines.map(({ item: i }) => ({
+                note: i.note || '',
+                orig: (i.currency !== targetCurr || i.stripVat) ? `${money(i.price)} ${i.currency}${i.stripVat ? ' ' + t('incl. VAT') : ''}` : '',
+            }));
             const qr = qrTarget();
             return {
                 lang: document.documentElement.lang || 'en',
@@ -2422,13 +2776,23 @@
                 logoAlt: t('Logo'),
                 lines,
                 fiscal: fis ? (fisHead ? fisHead + ' — ' : '') + fis.lines.join('  ·  ') : '',
+                docTitle: t('Quotation'),
+                number: meta.quoteNo || '',
+                billTo: meta.client ? { label: t('Bill To'), name: meta.client } : null,
+                dates,
+                // The sheet's four columns; `rows` keeps all six fields (qty, description, provider, link, unit, amount).
+                cols: [t('Description'), t('Qty'), t('Unit (net)'), t('Amount (net)')],
                 head: [t('Qty'), t('Description'), t('Provider'), t('Link'), t('Unit (net)'), t('Amount (net)')],
                 rows,
+                details,
+                linkLabel: t('Link'),
                 foot: [
-                    { label: t('Subtotal'), value: `${subtotal.toFixed(2)} ${targetCurr}` },
-                    { label: `${t('VAT')} (${vatPct}%)`, value: `${vatAmount.toFixed(2)} ${targetCurr}` },
-                    { label: t('TOTAL (Inc. VAT)'), value: `${total.toFixed(2)} ${targetCurr}`, bold: true },
+                    { label: t('Subtotal'), value: `${money(subtotal)} ${targetCurr}` },
+                    { label: `${t('VAT')} (${vatPct}%)`, value: `${money(vatAmount)} ${targetCurr}` },
+                    { label: t('Total (incl. VAT)'), value: `${money(total)} ${targetCurr}`, bold: true },
                 ],
+                terms: termsText() ? { label: t('Payment terms'), text: termsText() } : null,
+                site: String(appState.config.url || '').replace(/^https?:\/\//i, '').replace(/\/$/, ''),
                 notes: [fxLine(), QuoteCatalog.revisionLine(appState.items), disclaimerText()].filter(Boolean),
                 qr: qr ? { url: qr.url, caption: qr.caption, src: qrPng(qr.url, 300) } : null,
             };
@@ -2576,62 +2940,139 @@
         async function buildPDF() {
             const q = quoteData();
             const doc = newPdfDoc();
-
             const fontUsed = await pdfFont(doc);
-
+            const W = 210, H = 297, M = 16, R = W - M;          // A4, mm
+            const INK = [17, 17, 19], MUTED = [95, 99, 104], LINE = [228, 228, 231], HEAD = [243, 244, 246], GOLD = [234, 179, 8];
+            // Noto Sans JP ships one weight; a hairline stroke over the fill stands in for bold.
+            const bold = (txt, x, y, o) => { doc.setLineWidth(0.18); doc.setDrawColor(doc.getTextColor()); doc.text(txt, x, y, Object.assign({ renderingMode: 'fillThenStroke' }, o)); doc.setLineWidth(0.2); };
+            const ink = (c) => doc.setTextColor(c[0], c[1], c[2]);
+            const topRule = () => { doc.setFillColor(...GOLD); doc.rect(0, 0, W, 2.2, 'F'); };
             doc.setFont(fontUsed);
-            doc.setFontSize(16);
-            doc.text(q.org, 14, 20);
-            doc.setFontSize(10);
-            let hy = 28;
-            q.lines.forEach((ln, i) => { if (i) hy += 6; doc.text(ln, 14, hy); });
+            topRule();
 
-            if (q.fiscal) {
-                // Wrapped, not placed: the lines are free-form strings from
-                // Fiscal, and an unwrapped razon social runs off the page and
-                // under the logo drawn at x=168.
-                doc.setFontSize(8);
-                doc.splitTextToSize(q.fiscal, 150).forEach(ln => { hy += 4.5; doc.text(ln, 14, hy); });
-                doc.setFontSize(10);
-            }
-
+            // Issuer on the left (logo, name); Quotation and its number on the right.
+            let x = M, top = 18;
             if (q.logo) {
-                try { doc.addImage(q.logo.src, 'PNG', 168, 12, 26, 26 * q.logo.aspect); } catch(e){}
+                const lw = Math.min(30, 14 / (q.logo.aspect || 1)), lh = lw * (q.logo.aspect || 1);
+                try { doc.addImage(q.logo.src, 'PNG', M, top - 1, lw, lh); x = M + lw + 4; } catch (e) { /* unreadable logo: name only */ }
             }
+            doc.setFontSize(17); ink(INK);
+            const orgLines = doc.splitTextToSize(q.org || '', 112 - (x - M)).slice(0, 2);
+            orgLines.forEach((ln, i) => bold(ln, x, top + 7 + i * 7));
+            doc.setFontSize(20); bold(q.docTitle, R, top + 7, { align: 'right' });
+            if (q.number) { doc.setFontSize(10); ink(MUTED); doc.text(q.number, R, top + 14, { align: 'right' }); }
+            let y = Math.max(top + 18, top + 7 + orgLines.length * 7) + 2;
+            doc.setDrawColor(...LINE); doc.line(M, y, R, y);
+            y += 9;
 
-            const span = q.head.length - 1;
-            doc.autoTable({
-                head: [q.head],
-                body: q.rows,
-                foot: q.foot.map(f => f.bold
-                    ? [{ content: f.label, colSpan: span, styles: { halign: 'right', fontStyle: 'bold' } }, { content: f.value, styles: { fontStyle: 'bold' } }]
-                    : [{ content: f.label, colSpan: span, styles: { halign: 'right' } }, f.value]),
-                startY: hy + 6,
-                styles: { font: fontUsed, fontSize: 9, overflow: 'linebreak' },
-                headStyles: { fillColor: [234, 179, 8], textColor: [5, 5, 5] },
-                footStyles: { fillColor: [245, 245, 245], textColor: [31, 41, 55] },
-                columnStyles: { 3: { textColor: [0,0,255] } },
-                didDrawCell: (d) => {
-                    if (d.column.index === 3 && d.cell.raw && d.section === 'body') {
-                        doc.link(d.cell.x, d.cell.y, d.cell.width, d.cell.height, { url: d.cell.raw });
-                    }
-                }
+            // Bill to on the left, the dates on the right.
+            const yDates = y;
+            if (q.billTo) {
+                doc.setFontSize(7.5); ink(MUTED); doc.text(String(q.billTo.label).toUpperCase(), M, y, { charSpace: 0.4 });
+                doc.setFontSize(13); ink(INK);
+                doc.splitTextToSize(q.billTo.name, 105).slice(0, 3).forEach((ln, i) => bold(ln, M, y + 7 + i * 6));
+            }
+            doc.setFontSize(9.5);
+            q.dates.forEach(([k, v], i) => { ink(MUTED); doc.text(k, 132, yDates + i * 6.5); ink(INK); doc.text(v, R, yDates + i * 6.5, { align: 'right' }); });
+            y = Math.max(y + (q.billTo ? 7 + Math.min(3, doc.splitTextToSize(q.billTo.name, 105).length) * 6 : 0), yDates + q.dates.length * 6.5) + 2;
+            if (q.fiscal) {
+                doc.setFontSize(7.5); ink(MUTED);
+                doc.splitTextToSize(q.fiscal, R - M).forEach(ln => { doc.text(ln, M, y); y += 3.8; });
+            }
+            y += 4;
+
+            // The table: grey head on every page, a hairline under each row, numbers right-aligned.
+            const body = q.rows.map((r, i) => {
+                const d = q.details[i] || {};
+                const sub = [d.note, [r[2], r[3] ? q.linkLabel + ' ↗' : ''].filter(Boolean).join(' · ')].filter(Boolean).join('\n');
+                return [{ content: r[1], sub }, r[0], { content: r[4].replace(/ [A-Z]{3}$/, ''), orig: d.orig }, r[5].replace(/ [A-Z]{3}$/, '')];
             });
+            doc.autoTable({
+                head: [q.cols],
+                body: body.map(r => [r[0].content + (r[0].sub ? '\n' + r[0].sub : ''), r[1], r[2].content + (r[2].orig ? '\n' + r[2].orig : ''), r[3]]),
+                startY: y, margin: { left: M, right: M, top: 16, bottom: 20 }, theme: 'plain', showHead: 'everyPage', rowPageBreak: 'avoid',
+                styles: { font: fontUsed, fontSize: 9.5, textColor: INK, cellPadding: { top: 4, bottom: 4, left: 3.5, right: 3.5 }, overflow: 'linebreak', valign: 'top' },
+                headStyles: { fillColor: HEAD, textColor: INK, fontSize: 9, cellPadding: { top: 3.6, bottom: 3.6, left: 3.5, right: 3.5 } },
+                columnStyles: { 0: { cellWidth: 'auto' }, 1: { cellWidth: 16, halign: 'center' }, 2: { cellWidth: 32, halign: 'right' }, 3: { cellWidth: 32, halign: 'right' } },
+                didParseCell: (d) => { if (d.section === 'head' && d.column.index > 0) d.cell.styles.halign = d.column.index === 1 ? 'center' : 'right'; },
+                // A description's own lines are drawn as the item; the lines under it (note, provider, link, the
+                // price before conversion) are redrawn grey and smaller in the space the cell already measured.
+                willDrawCell: (d) => {
+                    if (d.section !== 'body' || (d.column.index !== 0 && d.column.index !== 2)) return;
+                    const b = body[d.row.index] && body[d.row.index][d.column.index];
+                    if (!b || typeof b !== 'object') return;
+                    const extra = d.column.index === 0 ? b.sub : b.orig;
+                    if (!extra) return;
+                    const w = d.cell.width - d.cell.padding('left') - d.cell.padding('right');
+                    const n = doc.splitTextToSize(String(b.content), w).length;
+                    d.cell._sub = d.cell.text.slice(n);
+                    d.cell.text = d.cell.text.slice(0, n);
+                },
+                didDrawCell: (d) => {
+                    if (d.section !== 'body') return;
+                    if (d.cell._sub && d.cell._sub.length) {
+                        const LH = 9.5 * 1.15 / doc.internal.scaleFactor, n = d.cell.text.length;
+                        doc.setFontSize(8.3); ink(MUTED);
+                        const al = d.column.index === 2 ? { align: 'right' } : undefined;
+                        const tx = d.column.index === 2 ? d.cell.x + d.cell.width - d.cell.padding('right') : d.cell.x + d.cell.padding('left');
+                        d.cell._sub.forEach((ln, i) => doc.text(ln, tx, d.cell.y + d.cell.padding('top') + (n + i) * LH + LH * 0.95, al));
+                        doc.setFontSize(9.5); ink(INK);
+                    }
+                    doc.setDrawColor(...LINE); doc.line(d.cell.x, d.cell.y + d.cell.height, d.cell.x + d.cell.width, d.cell.y + d.cell.height);
+                    const r = q.rows[d.row.index];
+                    if (d.column.index === 0 && r && r[3]) doc.link(d.cell.x, d.cell.y, d.cell.width, d.cell.height, { url: r[3] });
+                },
+                didDrawPage: () => topRule(),
+            });
+            y = doc.lastAutoTable.finalY + 4;
+
+            // Totals stay together: subtotal, VAT and the dark total block, moved whole to a new page if they do not fit.
+            const plain = q.foot.filter(f => !f.bold), grand = q.foot.find(f => f.bold);
+            const need = plain.length * 6.5 + 18;
+            if (y + need > H - 22) { doc.addPage(); topRule(); y = 20; }
+            doc.setFontSize(9.5);
+            plain.forEach(f => { y += 6.5; ink(MUTED); doc.text(f.label, 122, y); ink(INK); doc.text(f.value, R - 3.5, y, { align: 'right' }); });
+            y += 4;
+            if (grand) {
+                doc.setFillColor(...INK); doc.setDrawColor(...INK); doc.roundedRect(118, y, R - 118, 13, 1, 1, 'FD');
+                doc.setFontSize(10.5); doc.setTextColor(255, 255, 255); doc.text(grand.label, 122, y + 8.4);
+                doc.setFontSize(13); doc.setTextColor(...GOLD); bold(grand.value, R - 3.5, y + 8.8, { align: 'right' });
+                y += 13;
+            }
+            y += 10;
+
+            // Payment terms, then the rates, catalog and disclaimer lines, with the QR beside them.
+            if (q.terms) {
+                const tl = doc.splitTextToSize(q.terms.text, R - M);
+                if (y + 8 + tl.length * 4.6 > H - 22) { doc.addPage(); topRule(); y = 20; }
+                doc.setFontSize(10); ink(INK); bold(q.terms.label, M, y); y += 5.5;
+                doc.setFontSize(9.5); ink(MUTED); tl.forEach(ln => { doc.text(ln, M, y); y += 4.6; });
+                y += 4;
+            }
             const notes = q.notes, qr = q.qr;
-            let y = doc.lastAutoTable.finalY + 8;
-            if (qr && y + 32 > 290) { doc.addPage(); y = 16; }
+            if (qr && y + 34 > H - 22) { doc.addPage(); topRule(); y = 20; }
             if (qr) {
-                doc.addImage(qr.src, 'PNG', 168, y - 2, 28, 28);
-                doc.setFontSize(7); doc.setTextColor(90);
-                doc.splitTextToSize(qr.caption, 34).slice(0, 2).forEach((ln, i) => doc.text(ln, 182, y + 30 + i * 3, { align: 'center' }));
-                doc.link(168, y - 2, 28, 28, { url: qr.url });
+                doc.addImage(qr.src, 'PNG', R - 28, y - 2, 28, 28);
+                doc.setFontSize(7); ink(MUTED);
+                doc.splitTextToSize(qr.caption, 34).slice(0, 2).forEach((ln, i) => doc.text(ln, R - 14, y + 30 + i * 3, { align: 'center' }));
+                doc.link(R - 28, y - 2, 28, 28, { url: qr.url });
             }
             if (notes.length) {
-                doc.setFontSize(8); doc.setTextColor(90);
-                notes.forEach(n => doc.splitTextToSize(n, qr ? 148 : 182).forEach(ln => {
-                    if (y > 285) { doc.addPage(); y = 16; }
-                    doc.text(ln, 14, y); y += 4;
+                doc.setFontSize(8); ink(MUTED);
+                notes.forEach(n => doc.splitTextToSize(n, qr ? R - M - 34 : R - M).forEach(ln => {
+                    if (y > H - 24) { doc.addPage(); topRule(); y = 20; }
+                    doc.text(ln, M, y); y += 4;
                 }));
+            }
+
+            // Every page: the website on the left, "n / N" on the right.
+            const pages = doc.getNumberOfPages();
+            for (let p = 1; p <= pages; p++) {
+                doc.setPage(p);
+                doc.setDrawColor(...LINE); doc.line(M, H - 14, R, H - 14);
+                doc.setFontSize(8.5); ink(INK);
+                if (q.site) bold(q.site, M, H - 9);
+                ink(MUTED); doc.text(`${p} / ${pages}`, R, H - 9, { align: 'right' });
             }
             doc.setTextColor(0);
             return doc;
@@ -2666,21 +3107,17 @@
             if (meta.quoteNo) body += `${t('Quote #')}: ${meta.quoteNo}\n`;
             if (meta.validUntil) body += `${t('Valid Until')}: ${meta.validUntil}\n`;
             body += `\n`;
-            let subtotal = 0;
-            appState.items.forEach(i => {
-                const qty = i.qty || 1;
-                const rate = getRate(i.currency, targetCurr);
-                const netUnitSrc = i.stripVat ? i.price / (1 + (vatPct/100)) : i.price;
-                const lineNet = netUnitSrc * rate * qty;
-                subtotal += lineNet;
+            const r = calc(), subtotal = r.subtotal;
+            r.lines.forEach(({ item: i, qty, lineNet }) => {
                 const qtyStr = qty > 1 ? `${qty}x ` : '';
-                body += `• ${qtyStr}${i.desc} (${i.provider}): ${lineNet.toFixed(2)} ${targetCurr}\n`;
+                body += `• ${qtyStr}${i.desc}${i.provider ? ` (${i.provider})` : ''}: ${money(lineNet)} ${targetCurr}\n`;
                 if(i.link) body += `  ${i.link}\n`;
             });
             const vatAmount = subtotal * (vatPct/100);
             body += `\n${t('Subtotal')}: ${subtotal.toFixed(2)} ${targetCurr}`;
             body += `\n${t('VAT')} (${vatPct}%): ${vatAmount.toFixed(2)} ${targetCurr}`;
-            body += `\n${t('TOTAL (Inc. VAT)')}: ${(subtotal + vatAmount).toFixed(2)} ${targetCurr}`;
+            body += `\n${t('Total (incl. VAT)')}: ${money(subtotal + vatAmount)} ${targetCurr}`;
+            if (termsText()) body += `\n\n${t('Payment terms')}: ${termsText()}`;
             // After the totals, where it reads as the issuer signing off rather
             // than as part of the recipient's details.
             if (fxLine()) body += `\n\n${fxLine()}`;
@@ -2750,6 +3187,47 @@
             if (window.CarinoUI && CarinoUI.modal && CarinoUI.modal.isOpen(dlg)) CarinoUI.modal.close(dlg); else dlg.hidden = true;
         }
 
+        /* ---- The example quote ------------------------------------------
+           Try example shows a filled-in quote, labelled as an example. It is never written to this browser:
+           saveState() skips it, so the draft from before it is still the saved one, and Exit example puts
+           that draft back on screen exactly as it was. The data is fictional and English, as any client's
+           data would be (business data is not translated). */
+        let demoSnap = null;
+        function tryExample() {
+            if (appState.demo) return;
+            demoSnap = JSON.parse(JSON.stringify({ items: appState.items, meta: appState.meta, config: appState.config, cur: appState.availableCurrencies }));
+            appState.demo = true;
+            const day = (n) => localDay(Date.now() + n * 864e5);
+            const ex = (desc, qty, price, category, note) => ({ id: nextId(), desc, qty, price, currency: 'USD', category, provider: '', link: '', note, stripVat: false });
+            appState.items = [
+                ex('Network assessment', 1, 180, 'Networking', 'On-site review and recommendations'),
+                ex('Wi-Fi 6 access point', 3, 125, 'Wi-Fi', 'Dual-band access point with PoE'),
+                ex('Installation and setup', 4, 65, 'Installation', 'Mounting, configuration and testing'),
+            ];
+            appState.meta = Object.assign({}, appState.meta, { client: 'Northstar Studio', quoteNo: 'Q-' + day(0).slice(0, 4) + '-084', validUntil: day(14), fx: null });
+            appState.config.targetCurrency = 'USD';
+            appState.config.vatRate = 16;
+            appState.config.terms = 'Payment is due within 15 days of invoice.';
+            ensureCurrency('USD');
+            setupUI();
+            renderTable();
+            QuoteUI.demo(true);
+        }
+        function exitExample() {
+            if (!appState.demo) return;
+            const s = demoSnap || {};
+            appState.items = s.items || [];
+            appState.meta = s.meta || { client: '', quoteNo: '', validUntil: '' };
+            if (s.config) appState.config = Object.assign(s.config, { logoData: appState.config.logoData, logoAspect: appState.config.logoAspect });
+            if (s.cur) appState.availableCurrencies = s.cur;
+            appState.demo = false;
+            demoSnap = null;
+            setupUI();
+            renderTable();
+            fetchRates().then(renderTable);
+            QuoteUI.demo(false);
+        }
+
         // Buttons in the markup name their action in data-action (no inline onclick, so LibreJS
         // can run the page). QuoteCatalog loads after this script, hence the arrows.
         const ACTIONS = {
@@ -2774,10 +3252,34 @@
             startImport: async () => { closeStart(); await QuoteCatalog.useShop(false); QuoteCatalog.openEditor('share'); },
             handleUpsert: () => handleUpsert(),
             clearForm: () => clearForm(),
+            newItem: () => newItem(),
+            closeItem: () => closeItemDialog(false),
+            undoRemove: () => undoRemove(),
+            downloadDraft: () => downloadDraft(),
+            retrySave: () => { if (saveState()) catToast('✓ ' + t('Saved')); },
+            openStorage: () => QuoteUI.showStorage(),
+            pickLogo: () => document.getElementById('logo-input').click(),
+            clearLogo: () => clearLogo(),
+            tryExample: () => tryExample(),
+            exitExample: () => exitExample(),
+            openSettings: () => QuoteUI.openSettings(),
+            closeSettings: () => QuoteUI.closeSettings(),
+            openLanguage: () => QuoteUI.openSettings('qLang'),
+            toggleTheme: () => QuoteUI.toggleTheme(),
+            openAbout: () => { const b = document.getElementById('cnLegal'); if (b) b.click(); },
+            zoomIn: () => QuoteUI.zoom(1),
+            zoomOut: () => QuoteUI.zoom(-1),
+            zoomFit: () => QuoteUI.zoom(0),
+            toggleExpand: (el) => QuoteUI.expand(null, el),
+            openExportSheet: () => QuoteUI.exportSheet(true),
+            closeExportSheet: () => QuoteUI.exportSheet(false),
         };
         document.addEventListener('click', (e) => {
             const el = e.target.closest('[data-action]');
-            if (el && ACTIONS[el.dataset.action]) ACTIONS[el.dataset.action](el, e);
+            if (!el || !ACTIONS[el.dataset.action] || el.disabled) return;
+            // An item in the phone's Export sheet closes the sheet first, so what it opens is on top.
+            if (el.hasAttribute('data-sheet')) QuoteUI.exportSheet(false, true);
+            ACTIONS[el.dataset.action](el, e);
         });
         document.addEventListener('input', (e) => {
             if (e.target.dataset && e.target.dataset.input === 'catSearch') { catState.q = e.target.value; renderCatalog(); }
@@ -2793,35 +3295,282 @@
   <script src="carino-ui.js" defer></script>
   <script>
   // @license magnet:?xt=urn:btih:0b31508aeb0634b347b8270c7bee4d411b5d4109&dn=agpl-3.0.txt AGPL-3.0-or-later
-  /* The empty state's second doors. The Export menu and the form rail's
-     drawer (900px and below) are carino-ui.js's. */
+  /* The workspace around the quote: the header's tabs, the editor's sections, the phone's views, the
+     preview's zoom, the row menus, Settings and the Export sheet. The quote itself (state, totals,
+     files) is the script above; this one only shows and hides. The Export dropdown and the modals'
+     focus handling are carino-ui.js's. */
   (function () {
     'use strict';
+    var $ = function (id) { return document.getElementById(id); };
+    var NARROW = window.matchMedia('(max-width: 900px)');
+    var ws = $('qws'), pane = $('qPreview'), stage = $('qStage'), paper = $('paper');
+    var PAPER_W = 780, PAGE_H = Math.round(PAPER_W * 297 / 210);
+    var STEPS = [0.5, 0.67, 0.75, 0.9, 1, 1.1, 1.25, 1.5, 1.75, 2];
+    var zoomMode = 'fit', zoomVal = 1;
+    var lastFocus = null;
 
-    // Esc also closes the reset confirmation; the Export menu is carino-ui.js's.
+    function modalOpen(el, opts) { if (window.CarinoUI && CarinoUI.modal) CarinoUI.modal.open(el, opts); else el.hidden = false; }
+    function modalClose(el) { if (window.CarinoUI && CarinoUI.modal && CarinoUI.modal.isOpen(el)) CarinoUI.modal.close(el); else el.hidden = true; }
+
+    // ---- Icon buttons say what they do (aria-label and tooltip), in the page's language ----
+    var LABELS = { settingsBtn: 'Settings', qMoreBtn: 'More', expandBtn: 'Expand' };
+    function labelIcons() {
+      Object.keys(LABELS).forEach(function (id) { var b = $(id); if (b) { b.setAttribute('aria-label', t(LABELS[id])); b.title = t(LABELS[id]); } });
+      [['zoomOut', 'Zoom out'], ['zoomIn', 'Zoom in'], ['zoomFit', 'Fit to width']].forEach(function (p) {
+        document.querySelectorAll('[data-action="' + p[0] + '"]').forEach(function (b) { b.setAttribute('aria-label', t(p[1])); b.title = t(p[1]); });
+      });
+      document.querySelectorAll('[data-i18n-aria]').forEach(function (el) { el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))); });
+      var ex = pane && pane.classList.contains('q-expanded');
+      if ($('expandBtn')) { $('expandBtn').setAttribute('aria-label', t(ex ? 'Close the expanded preview' : 'Expand')); $('expandBtn').title = $('expandBtn').getAttribute('aria-label'); }
+      var th = $('qMoreTheme'); if (th) th.textContent = window.CarinoTheme && CarinoTheme.current() === 'color' ? t('Colourful') : t('Gold & Black');
+      var lg = $('qMoreLang'); if (lg) lg.textContent = (window.CarinoLang && CarinoLang.current || 'en').toUpperCase();
+    }
+
+    // ---- Quote · Catalog · Brochure beside the brand (the navbar draws itself after this script) ----
+    function mountTabs() {
+      var left = document.querySelector('#carinoNav .cn-left'), tabs = $('qTabs');
+      if (!left || !tabs) return false;
+      if (tabs.parentNode !== left) left.appendChild(tabs);
+      return true;
+    }
+    function whenNavbar() {
+      if (mountTabs()) return;
+      var mo = new MutationObserver(function () { if (mountTabs()) mo.disconnect(); });
+      mo.observe(document.body, { childList: true, subtree: true });
+      setTimeout(function () { mo.disconnect(); }, 10000);
+    }
+
+    // ---- Sections ----
+    function setSection(btn, open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      var body = $(btn.getAttribute('aria-controls'));
+      if (body) body.hidden = !open;
+    }
+    // Quote details: the heading's state on wide screens, the summary card's on narrow ones.
+    var detailsWide = true, detailsNarrow = false;
+    function syncDetails() {
+      var body = $('secDetailsBody'), head = document.querySelector('#secDetails .q-sec-btn'), sum = $('detailsSummary');
+      var open = NARROW.matches ? detailsNarrow : detailsWide;
+      body.hidden = !open;
+      head.setAttribute('aria-expanded', detailsWide ? 'true' : 'false');
+      sum.setAttribute('aria-expanded', detailsNarrow ? 'true' : 'false');
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('.q-sec-btn');
+      if (b) {
+        if (b.closest('#secDetails')) { detailsWide = b.getAttribute('aria-expanded') !== 'true'; syncDetails(); }
+        else setSection(b, b.getAttribute('aria-expanded') !== 'true');
+        return;
+      }
+      if (e.target.closest('#detailsSummary')) {
+        detailsNarrow = !detailsNarrow; syncDetails();
+        if (detailsNarrow) $('q-client').focus();
+      }
+    });
+
+    // ---- Views (900px and below): Edit or Preview, each keeping its own scroll ----
+    var scrolls = { edit: 0, preview: 0 };
+    function scroller(v) { return v === 'edit' ? $('qEdit') : stage; }
+    function setView(v, focus) {
+      var cur = ws.getAttribute('data-view');
+      if (cur && cur !== v) scrolls[cur] = scroller(cur).scrollTop;
+      ws.setAttribute('data-view', v);
+      document.querySelectorAll('.q-bnav-btn[data-view]').forEach(function (b) {
+        if (b.getAttribute('data-view') === v) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+      });
+      requestAnimationFrame(function () { scroller(v).scrollTop = scrolls[v] || 0; fit(); });
+      if (focus) { var h = $(v === 'edit' ? 'qEditTitle' : 'qPrevTitle'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
+    }
+    document.querySelectorAll('.q-bnav-btn[data-view]').forEach(function (b) {
+      b.addEventListener('click', function () { setView(b.getAttribute('data-view'), true); });
+    });
+
+    // ---- Export sheet (phones) ----
+    var sheetBack = null;
+    function exportSheet(open, quiet) {
+      var s = $('exportSheet'), exp = document.querySelector('.q-bnav-btn[data-action="openExportSheet"]');
+      if (open) {
+        sheetBack = ws.getAttribute('data-view');
+        document.querySelectorAll('.q-bnav-btn[data-view]').forEach(function (b) { b.removeAttribute('aria-current'); });
+        if (exp) exp.setAttribute('aria-current', 'page');
+        modalOpen(s, { returnFocus: exp, onClose: function () { if (exp) exp.removeAttribute('aria-current'); setView(sheetBack || 'edit'); } });
+      } else {
+        modalClose(s);
+        if (quiet && exp) exp.removeAttribute('aria-current');
+      }
+    }
+
+    // ---- Zoom: fit to the pane's width by default, or a fixed step; the sheet keeps its A4 shape ----
+    function applyZoom(z) {
+      zoomVal = Math.max(0.2, Math.min(2, z));
+      paper.style.setProperty('--q-zoom', String(zoomVal));
+      pane.style.setProperty('--q-sheet-w', Math.round(PAPER_W * zoomVal) + 'px');
+      var o = $('zoomVal'); if (o) o.textContent = Math.round(zoomVal * 100) + '%';
+      document.querySelectorAll('[data-action="zoomFit"]').forEach(function (b) { b.setAttribute('aria-pressed', zoomMode === 'fit' ? 'true' : 'false'); });
+      var zi = document.querySelector('[data-action="zoomIn"]'), zo = document.querySelector('[data-action="zoomOut"]');
+      if (zi) zi.disabled = zoomVal >= 2; if (zo) zo.disabled = zoomVal <= STEPS[0];
+    }
+    function fitScale() {
+      var cs = getComputedStyle(stage);
+      var w = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      var cap = pane.classList.contains('q-expanded') && !NARROW.matches ? 1.5 : 1;
+      return w > 0 ? Math.min(cap, w / PAPER_W) : 1;
+    }
+    function fit() { if (zoomMode === 'fit') applyZoom(fitScale()); }
+    function zoom(dir) {
+      if (dir === 0) { zoomMode = 'fit'; applyZoom(fitScale()); return; }
+      var z = zoomVal, next = dir > 0 ? STEPS.find(function (s) { return s > z + 0.001; }) : STEPS.slice().reverse().find(function (s) { return s < z - 0.001; });
+      if (next == null) return;
+      zoomMode = 'step';
+      applyZoom(next);
+    }
+    if (window.ResizeObserver) new ResizeObserver(function () { fit(); }).observe(stage);
+    else window.addEventListener('resize', fit);
+
+    // ---- Expand: the preview fills the window ----
+    var expandFrom = null;
+    function expand(on, from) {
+      var now = pane.classList.contains('q-expanded');
+      on = on == null ? !now : on;
+      if (on === now) return;
+      pane.classList.toggle('q-expanded', on);
+      if (on) { expandFrom = from || document.activeElement; pane.setAttribute('role', 'dialog'); pane.setAttribute('aria-modal', 'true'); zoomMode = 'fit'; }
+      else { pane.removeAttribute('role'); pane.removeAttribute('aria-modal'); zoomMode = 'fit'; }
+      document.querySelectorAll('[data-action="toggleExpand"]').forEach(function (b) { if (b.hasAttribute('aria-pressed')) b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+      labelIcons();
+      requestAnimationFrame(fit);
+      if (on) $('expandBtn').focus();
+      else if (expandFrom && expandFrom.focus && expandFrom.isConnected && expandFrom.offsetParent) expandFrom.focus();
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && pane.classList.contains('q-expanded') && !(window.CarinoUI && CarinoUI.modal && CarinoUI.modal.top())) { e.preventDefault(); expand(false); }
+    });
+
+    // ---- Page guides: where A4 pages fall on the sheet (the exported PDF lays out its own, with page numbers) ----
+    function pageGuides() {
+      paper.querySelectorAll('.pp-break').forEach(function (n) { n.remove(); });
+      var h = paper.scrollHeight;
+      for (var p = 1; p * PAGE_H < h - 8; p++) {
+        var d = document.createElement('div');
+        d.className = 'pp-break'; d.style.top = (p * PAGE_H) + 'px'; d.setAttribute('aria-hidden', 'true');
+        d.innerHTML = '<span></span>'; d.firstChild.textContent = t('Page') + ' ' + (p + 1);
+        paper.appendChild(d);
+      }
+    }
+
+    // ---- A row's ⋮ menu ----
+    var menu = $('rowMenu'), menuFor = null, menuBtn = null;
+    function closeRowMenu(back) {
+      if (menu.hidden) return;
+      menu.hidden = true;
+      if (menuBtn) { menuBtn.setAttribute('aria-expanded', 'false'); if (back) menuBtn.focus(); }
+      menuFor = null;
+    }
+    function openRowMenu(btn) {
+      var row = btn.closest('.q-row'); if (!row) return;
+      menuFor = row.getAttribute('data-id'); menuBtn = btn;
+      menu.hidden = false;
+      var r = btn.getBoundingClientRect(), mw = menu.offsetWidth, mh = menu.offsetHeight;
+      var top = r.bottom + 4; if (top + mh > window.innerHeight - 8) top = Math.max(8, r.top - mh - 4);
+      menu.style.top = top + 'px';
+      menu.style.left = Math.max(8, Math.min(window.innerWidth - mw - 8, r.right - mw)) + 'px';
+      btn.setAttribute('aria-expanded', 'true');
+      var first = menu.querySelector('.cs-menu-item'); if (first) first.focus();
+    }
+    function itemById(id) { return appState.items.find(function (i) { return String(i.id) === String(id); }); }
+    $('itemList').addEventListener('click', function (e) {
+      var m = e.target.closest('[data-row-menu]');
+      if (m) { e.stopPropagation(); if (!menu.hidden && menuBtn === m) closeRowMenu(); else openRowMenu(m); return; }
+      var ed = e.target.closest('[data-row-edit]');
+      if (ed) { var it = itemById(ed.closest('.q-row').getAttribute('data-id')); if (it) loadItemForEdit(it.id); }
+    });
+    menu.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-row]'); if (!b) return;
+      var it = itemById(menuFor), act = b.getAttribute('data-row');
+      closeRowMenu();
+      if (!it) return;
+      if (act === 'edit') loadItemForEdit(it.id);
+      else if (act === 'dup') duplicateItem(it.id);
+      else if (act === 'del') { deleteItem(it.id); var u = document.querySelector('#undoBar .q-link'); if (u) u.focus(); }
+    });
+    menu.addEventListener('keydown', function (e) {
+      var items = Array.prototype.slice.call(menu.querySelectorAll('.cs-menu-item')), i = items.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown') { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+      else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeRowMenu(true); }
+      else if (e.key === 'Tab') closeRowMenu();
+    });
+    document.addEventListener('click', function (e) { if (!menu.hidden && !menu.contains(e.target)) closeRowMenu(); });
+    window.addEventListener('resize', function () { closeRowMenu(); });
+    $('qEdit').addEventListener('scroll', function () { closeRowMenu(); }, { passive: true });
+
+    // ---- Item editor: Enter saves, Esc and the scrim discard (only the open edit) ----
+    $('itemForm').addEventListener('submit', function (e) { e.preventDefault(); handleUpsert(); });
+    $('itemForm').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); handleUpsert(); }
+    });
+    var itemDlg = $('itemDlg');
+    itemDlg.addEventListener('carino:modalclose', function (e) { if (e.detail && e.detail.reason !== 'button' && e.detail.reason !== undefined) closeItemDialog(false); });
+
+    // ---- Settings ----
+    function openSettings(focusId) {
+      var cur = window.CarinoTheme ? CarinoTheme.current() : 'gold';
+      document.querySelectorAll('input[name="qTheme"]').forEach(function (r) { r.checked = r.value === cur; });
+      var sel = $('qLang');
+      if (sel && window.CarinoLang) sel.value = CarinoLang.mode === 'auto' ? 'auto' : CarinoLang.current;
+      modalOpen($('settingsDlg'), {});
+      if (focusId) setTimeout(function () { var f = $(focusId); if (f) f.focus(); }, 30);
+    }
+    function closeSettings() { modalClose($('settingsDlg')); }
+    function toggleTheme() {
+      var sw = $('ctSwitch');
+      if (sw) sw.click();
+      setTimeout(labelIcons, 50);
+    }
+    document.querySelectorAll('input[name="qTheme"]').forEach(function (r) {
+      r.addEventListener('change', function () {
+        if (r.checked && window.CarinoTheme && CarinoTheme.current() !== r.value) toggleTheme();
+      });
+    });
+    $('qLang').addEventListener('change', function (e) { if (window.CarinoLang) CarinoLang.set(e.target.value); });
+    window.addEventListener('carino:themechange', labelIcons);
+
+    function showStorage() {
+      setView('edit');
+      var b = $('storeFail'); if (b) { b.scrollIntoView({ block: 'nearest' }); var f = b.querySelector('button'); if (f) f.focus(); }
+    }
+
+    // ---- Example quote: labelled in the rail and on the preview ----
+    function demo(on) {
+      $('demoBar').hidden = !on; $('demoPill').hidden = !on;
+      if (on) { var b = $('demoBar').querySelector('button'); if (b) b.focus(); }
+      else { var a = $('heroExample'); if (a && a.offsetParent) a.focus(); }
+    }
+
+    // ---- The logo file picker ----
+    $('logo-input').addEventListener('change', function (e) { var f = e.target.files[0]; e.target.value = ''; setLogoFile(f); });
+
+    // Narrow ↔ wide: details follow the matching state; the expanded view and menus close.
+    NARROW.addEventListener('change', function () { syncDetails(); closeRowMenu(); requestAnimationFrame(fit); });
+
+    // Escape also closes the reset confirmation.
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeReset(); });
 
-    // "Add your own item": the form lives in the rail, which is a drawer on phones.
-    document.getElementById('heroAddOwn').addEventListener('click', function () {
-      var ws = document.querySelector('.ws');
-      if (window.matchMedia('(max-width: 900px)').matches && !ws.classList.contains('drawer-open')) document.getElementById('paneToggle').click();
-      document.getElementById('description').focus();
-    });
+    window.QuoteUI = {
+      afterRender: function () { requestAnimationFrame(function () { pageGuides(); fit(); }); },
+      openSettings: openSettings, closeSettings: closeSettings, toggleTheme: toggleTheme,
+      zoom: zoom, expand: expand, exportSheet: exportSheet, showStorage: showStorage, demo: demo, setView: setView,
+    };
 
-    // A sample quotation, labelled as one, built from the first catalog entries.
-    document.getElementById('heroExample').addEventListener('click', function () {
-      normalizeCatalog();
-      appState.catalog.slice(0, 3).forEach(function (it, i) {
-        appState.items.push({ id: nextId(), desc: it.description, provider: it.provider || '', link: it.link || '',
-          note: it.note || '', price: +it.price || 0, currency: it.currency || appState.config.targetCurrency,
-          stripVat: !!it.vatStripped, qty: i === 0 ? 3 : 1 });
-      });
-      appState.meta = Object.assign(appState.meta || {}, { client: t('Example client (sample)') });
-      document.getElementById('q-client').value = appState.meta.client;
-      saveState();
-      fetchRates().then(renderTable);
-      renderTable();
+    whenNavbar();
+    document.addEventListener('DOMContentLoaded', function () {
+      // A phone opens on Edit with the details folded into their summary once there is a client.
+      detailsNarrow = !(appState.meta && appState.meta.client);
+      syncDetails();
+      setTimeout(function () { labelIcons(); fit(); pageGuides(); }, 0);
     });
+    window.addEventListener('carino:langchange', function () { setTimeout(function () { labelIcons(); renderTable(); }, 0); });
+    applyZoom(1);
   })();
   // @license-end
   </script>
