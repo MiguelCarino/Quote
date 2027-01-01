@@ -237,7 +237,7 @@ test('a catalog item keeps its category (the editor\'s icon), and a VAT-inclusiv
   assert.match(foot(p), />116\.00 USD</);
 });
 
-test('every string index.html shows (data-i18n, data-i18n-aria, t()) is translated in es, pt-BR, ja and ru', () => {
+test('every string index.html and catalog.js show (data-i18n, data-i18n-aria, t(), T()) is translated in es, pt-BR, ja and ru', () => {
   const fs = require('fs'), path = require('path');
   global.window = global; global.document = { addEventListener() {}, documentElement: {} }; global.addEventListener = () => {};
   const I18N = new Function(fs.readFileSync(path.join(__dirname, '..', 'i18n.js'), 'utf8') + '; return I18N;')();
@@ -246,6 +246,8 @@ test('every string index.html shows (data-i18n, data-i18n-aria, t()) is translat
     if (m[1]) keys.add(m[1]); else if (m[2].trim()) keys.add(m[2].trim().replace(/&amp;/g, '&'));
   }
   for (const m of html.matchAll(/\bt\('((?:[^'\\]|\\.)+)'\)/g)) keys.add(m[1].replace(/\\'/g, "'"));
+  // The catalog workspace's strings (T('…') in catalog.js) too.
+  for (const m of fs.readFileSync(path.join(__dirname, '..', 'catalog.js'), 'utf8').matchAll(/\bT\('((?:[^'\\]|\\.)+)'\)/g)) keys.add(m[1].replace(/\\'/g, "'"));
   const same = /^(PDF|Excel|Image|Email|Auto)$/;   // product names, or the same word in a language
   for (const l of ['es', 'pt-BR', 'ja', 'ru']) for (const k of keys) if (!same.test(k)) assert.ok(I18N[l][k], `${l}: ${k}`);
 });

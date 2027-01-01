@@ -148,3 +148,109 @@ test('the "Buy online" hint says how many items the cart link leaves out', () =>
   for (const l of ['es', 'pt-BR', 'ja', 'ru']) for (const k of ['The cart link holds 20 items: {n} more on this quote are not in it.', 'Description and a price of 0 or more are required'])
     assert.ok(p.run(`I18N[${JSON.stringify(l)}][${JSON.stringify(k)}]`), `${l}: ${k}`);
 });
+
+// ---- The catalog workspace ----
+const modalOf = (p) => p.document.body.children.find((c) => c.id === 'ced-modal');
+const row = async (p, i) => { modalOf(p).fire('click', { target: { closest: (s) => (s === '.cw-row' ? { dataset: { i: String(i) } } : null) } }); await tick(); };
+const change = async (p, id, value) => { modalOf(p).fire('change', { target: { id, value } }); await tick(); };
+const form = (p, o) => Object.entries(o).forEach(([k, v]) => { if (k === 'vatStripped') p.el('cf-' + k).checked = v; else p.el(k === 'currency' ? 'cf-cur' : 'cf-' + k).value = v; });
+const mine = (p) => JSON.parse(p.store.quoteMyCatalog);
+
+test('editing a built-in catalog changes a copy: Save changes, then Save as my catalog; the source stays as it was', async () => {
+  const p = loadPage({ editor: true });
+  const before = p.json('GENERAL_CATALOG[0]');
+  p.run('QuoteCatalog.openEditor()');
+  await row(p, 0);
+  form(p, { description: 'Consulting, café hour', price: '', currency: 'eur', link: '' });
+  await press(p, 'edsave');
+  assert.ok(!('quoteMyCatalog' in p.store), 'nothing stored before the catalog is saved');
+  assert.ok(p.el('ced-state').textContent.includes('Unsaved'), 'says it is not saved');
+  await press(p, 'save');
+  const m = mine(p);
+  assert.strictEqual(m.items[0].description, 'Consulting, café hour');
+  assert.strictEqual(m.items[0].price, null, 'a blank price is On request');
+  assert.strictEqual(m.items[0].currency, 'EUR');
+  assert.strictEqual(m.items.length, 55);
+  assert.deepStrictEqual(p.json('GENERAL_CATALOG[0]'), before, 'the built-in catalog is never written');
+  assert.strictEqual(p.state.activeCatalog, 'mine');
+  assert.strictEqual(p.el('ced-state').textContent, '', 'a successful save shows nothing');
+});
+
+test('Cancel drops only the open item\'s edits; a wrong field is said under it and nothing is kept', async () => {
+  const p = loadPage({ editor: true });
+  p.run('QuoteCatalog.openEditor()');
+  await row(p, 1);
+  form(p, { price: '0' });
+  await press(p, 'edsave');                           // kept: 0 is a price (no charge)
+  await row(p, 2);
+  form(p, { description: 'Changed then cancelled' });
+  await press(p, 'edcancel');
+  await row(p, 3);
+  form(p, { price: '-5', currency: 'dollars', link: 'ftp://x' });
+  assert.strictEqual(await (async () => { await press(p, 'edsave'); return p.el('cf-price-err').hidden; })(), false);
+  assert.strictEqual(p.el('cf-currency-err').hidden, false);
+  assert.strictEqual(p.el('cf-link-err').hidden, false);
+  assert.strictEqual(p.el('cf-link').attrs['aria-invalid'], 'true');
+  await press(p, 'edcancel');
+  await press(p, 'save');
+  const m = mine(p), g = p.json('GENERAL_CATALOG');
+  assert.strictEqual(m.items[1].price, 0, 'a genuine zero stays zero');
+  assert.strictEqual(m.items[2].description, g[2].description, 'cancelled');
+  assert.strictEqual(m.items[3].price, g[3].price, 'refused');
+});
+
+test('a new item is added on Save changes; the list filters by price, VAT basis and text, and says when nothing matches', async () => {
+  const p = loadPage({ editor: true });
+  p.run('QuoteCatalog.openEditor()');
+  await press(p, 'add');
+  form(p, { description: 'Site survey', category: 'Surveys', price: '', currency: 'MXN' });
+  await press(p, 'edsave');
+  await change(p, 'ced-fprice', 'request');
+  const html = p.el('ced-rows').innerHTML;
+  assert.ok(html.includes('Site survey') && html.includes('On request'));
+  assert.ok(!html.includes('General IT Consulting'), 'priced items filtered out');
+  const onRequest = p.run('GENERAL_CATALOG.filter((i) => i.price == null).length') + 1;
+  assert.strictEqual(p.el('ced-found').textContent, onRequest + ' / 56 items');
+  modalOf(p).fire('input', { target: { id: 'ced-q', value: 'zzzz' } });
+  await tick();
+  assert.ok(p.el('ced-rows').innerHTML.includes('No items match'), 'no match is not an empty catalog');
+  await press(p, 'clearf');
+  assert.ok(p.el('ced-rows').innerHTML.includes('General IT Consulting'));
+  assert.ok(p.el('ced-cats-nav').innerHTML.includes('Surveys'), 'the new category is in the rail');
+});
+
+test('a file that cannot be read changes nothing and says so; a good one replaces the copy after a count', async () => {
+  const p = loadPage({ editor: true });
+  p.run('QuoteCatalog.openEditor("import")');
+  p.run('QuoteCatalog.importInEditor("not,a\\ncatalog", "x.csv")');
+  assert.ok(p.el('ced-imp-msg').textContent.includes('Nothing was changed'));
+  assert.ok(p.el('ced-count').textContent.startsWith('55 '));
+  p.run('QuoteCatalog.importInEditor("description,price,currency\\nÚnico,0,JPY\\nOtro,,EUR\\n", "y.csv")');
+  assert.ok(p.el('ced-imp-msg').textContent.includes('2'));
+  await press(p, 'save');
+  assert.deepStrictEqual(mine(p).items.map((i) => [i.description, i.price, i.currency]), [['Único', 0, 'JPY'], ['Otro', null, 'EUR']]);
+});
+
+test('CSV and JSON round trips keep blanks, zero, accents, currencies and the VAT basis', () => {
+  const p = loadPage();
+  const items = [
+    { category: 'Redes', description: 'Instalación, "rápida"', provider: 'Ñandú', price: 0, currency: 'MXN', vatStripped: true, note: 'línea 1', link: 'https://a.example/x?y=1' },
+    { category: 'Wi-Fi', description: 'Site survey', provider: '', price: null, currency: 'USD', vatStripped: false, note: '', link: '' },
+    { category: 'Wi-Fi', description: '設置作業', provider: '', price: 1234.5, currency: 'JPY', vatStripped: false, note: '', link: '' },
+  ];
+  p.run(`globalThis.rt = ${JSON.stringify(items)}`);
+  const csv = p.json('QuoteCatalog.parseAny(QuoteCatalog.toCSV(rt), "c").items');
+  const json = p.json('QuoteCatalog.parseAny(QuoteCatalog.toJSON({ name: "c", items: rt }), "c").items');
+  for (const back of [csv, json]) assert.deepStrictEqual(back, items);
+  assert.ok(p.run('QuoteCatalog.toCSV(rt)').split('\r\n')[0].endsWith('category,description,provider,price,currency,vat_included,note,link'));
+});
+
+test('hiding a category in the workspace is saved with the catalog', async () => {
+  const p = loadPage({ editor: true });
+  p.run('QuoteCatalog.openEditor()');
+  modalOf(p).fire('click', { target: { closest: (s) => (s === '[data-ced-hide]' ? { dataset: { cedHide: 'Licensing' } } : null) } });
+  await tick();
+  assert.ok(p.el('ced-cats-nav').innerHTML.includes('is-hidden'));
+  await press(p, 'save');
+  assert.ok(mine(p).hiddenCategories.includes('Licensing'));
+});
