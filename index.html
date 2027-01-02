@@ -3526,14 +3526,21 @@
       if (focusId) setTimeout(function () { var f = $(focusId); if (f) f.focus(); }, 30);
     }
     function closeSettings() { modalClose($('settingsDlg')); }
+    // the menu's Theme: on to the next theme, as the mark does
     function toggleTheme() {
       var sw = $('ctSwitch');
       if (sw) sw.click();
       setTimeout(labelIcons, 50);
     }
+    // set() names the theme; the switch only goes on to the next of three (Gold, White & Gold, Colourful)
+    function setTheme(v) {
+      if (window.CarinoTheme && CarinoTheme.set) CarinoTheme.set(v);
+      else { var sw = $('ctSwitch'); if (sw) sw.click(); }
+      setTimeout(labelIcons, 50);
+    }
     document.querySelectorAll('input[name="qTheme"]').forEach(function (r) {
       r.addEventListener('change', function () {
-        if (r.checked && window.CarinoTheme && CarinoTheme.current() !== r.value) toggleTheme();
+        if (r.checked && window.CarinoTheme && CarinoTheme.current() !== r.value) setTheme(r.value);
       });
     });
     $('qLang').addEventListener('change', function (e) { if (window.CarinoLang) CarinoLang.set(e.target.value); });
