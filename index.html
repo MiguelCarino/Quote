@@ -40,22 +40,24 @@
     <script src="carino-pdf.js" defer></script>
     <script src="carino-fx.js"></script>
     <!-- Theme before first paint, so neither theme flashes the other:
-         ?theme=gold|color (review links; not stored) > carino-theme cookie
+         ?theme=gold|white|color (review links; not stored) > carino-theme cookie
          (shared across *.carino.systems) > localStorage > Gold & Black. -->
     <meta name="theme-color" content="#050505" id="carinoThemeColor">
     <script>
     // @license magnet:?xt=urn:btih:0b31508aeb0634b347b8270c7bee4d411b5d4109&dn=agpl-3.0.txt AGPL-3.0-or-later
     (function () {
       var d = document.documentElement, t = null;
-      function pick(v) { return v === 'gold' ? 'gold' : (v === 'color' || v === 'colour') ? 'color' : null; }
+      function pick(v) { return v === 'gold' || v === 'white' ? v : (v === 'color' || v === 'colour') ? 'color' : null; }
       try { t = pick(new URLSearchParams(location.search).get('theme')); } catch (e) {}
       if (!t) { try { var m = document.cookie.match(/(?:^|;\s*)carino-theme=([^;]*)/); if (m) t = pick(decodeURIComponent(m[1])); } catch (e) {} }
       if (!t) { try { t = pick(localStorage.getItem('carino-theme')); } catch (e) {} }
       t = t || 'gold';
-      d.setAttribute('data-carino-theme', t);
+      // White & Gold: Colourful with a variant, always light (carino-theme.css)
+      d.setAttribute('data-carino-theme', t === 'white' ? 'color' : t);
+      if (t === 'white') { d.setAttribute('data-carino-variant', 'white'); if (d.getAttribute('data-theme') !== 'light') { d.setAttribute('data-theme', 'light'); d.setAttribute('data-carino-light', ''); } }
       var dark = d.getAttribute('data-theme') !== 'light' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
       var meta = document.getElementById('carinoThemeColor');
-      if (meta) meta.content = t === 'gold' ? '#050505' : (dark ? '#0e1420' : '#eef3fc');
+      if (meta) meta.content = t === 'gold' ? '#050505' : t === 'white' ? '#ffffff' : (dark ? '#0e1420' : '#eef3fc');
     })();
     // @license-end
     </script>
@@ -3524,14 +3526,21 @@
       if (focusId) setTimeout(function () { var f = $(focusId); if (f) f.focus(); }, 30);
     }
     function closeSettings() { modalClose($('settingsDlg')); }
+    // the menu's Theme: on to the next theme, as the mark does
     function toggleTheme() {
       var sw = $('ctSwitch');
       if (sw) sw.click();
       setTimeout(labelIcons, 50);
     }
+    // set() names the theme; the switch only goes on to the next of three (Gold, White & Gold, Colourful)
+    function setTheme(v) {
+      if (window.CarinoTheme && CarinoTheme.set) CarinoTheme.set(v);
+      else { var sw = $('ctSwitch'); if (sw) sw.click(); }
+      setTimeout(labelIcons, 50);
+    }
     document.querySelectorAll('input[name="qTheme"]').forEach(function (r) {
       r.addEventListener('change', function () {
-        if (r.checked && window.CarinoTheme && CarinoTheme.current() !== r.value) toggleTheme();
+        if (r.checked && window.CarinoTheme && CarinoTheme.current() !== r.value) setTheme(r.value);
       });
     });
     $('qLang').addEventListener('change', function (e) { if (window.CarinoLang) CarinoLang.set(e.target.value); });
